@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Collections • Pick a game!</title>
+  <meta name="description" content="Little games for little hands. Play Color Cars and learn colors with cheerful cars and spoken clues.">
+  <meta name="theme-color" content="#fff9ed">
+  <link rel="icon" href="assets/pad.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="assets/pad.svg" width="54" height="45" alt="">Game <span>Collections</span></div>
+    <button type="button" class="parents" onclick="document.getElementById('guide').showModal()">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C9 19 1 13 1 8C1 1 9 1 12 6C15 1 23 1 23 8C23 13 15 19 12 21Z" fill="#ff889a" stroke="currentColor" stroke-width="2"/></svg>
+      For parents
+    </button>
+  </header>
+  <main>
+    <div class="intro">
+      <svg class="star" aria-hidden="true" viewBox="0 0 150 130" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="rotate(-14 74 68)" stroke="#292343" stroke-width="4">
+          <path fill="#ffbc24" d="M70 17Q76 5 82 17L96 43L126 49Q139 52 129 63L108 84L111 111Q112 124 99 119L75 106L49 119Q36 125 38 109L42 83L20 61Q11 51 25 49L55 44Z"/>
+          <path fill="#ffdf58" stroke="none" d="M72 18Q76 10 80 18L94 45L122 50L100 76L102 109L74 96L41 112L44 82L22 59Q16 52 27 51L56 46Z"/>
+          <path d="M73 30L63 50L45 54" stroke="#fff4a0" stroke-width="6"/>
+          <path d="M59 68v5m31-5v5m-22 6q7 10 14 0" stroke-width="5"/>
+          <path d="M50 79h4m41 0h4" stroke="#ff846a" stroke-width="7"/>
+        </g>
+        <path d="M5 27l11 6M23 6l7 13M49 3L47 13" stroke="#ff9e23" stroke-width="6"/>
+      </svg>
+      <h1>Pick a <span>game!<svg viewBox="0 0 245 24" aria-hidden="true" preserveAspectRatio="none"><path d="M7 18Q99-2 238 12" fill="none" stroke="#ffbc29" stroke-linecap="round" stroke-width="11"/></svg></span></h1>
+      <svg class="plane" aria-hidden="true" viewBox="0 0 226 154" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M4 119C62 74 99 163 43 144C3 130 76 94 119 88" stroke="#7764be" stroke-width="4" stroke-dasharray="8 11"/>
+        <g stroke="#292343" stroke-width="4">
+          <path d="M82 42L212 8L164 117L141 76Z" fill="#72dfce"/>
+          <path d="M122 65L131 110L212 8Z" fill="#4496bb"/>
+          <path d="M131 110L144 77L162 91Z" fill="#4096bb"/>
+          <path d="M143 77L212 8L164 117Z" fill="#7aead5"/>
+          <path d="M109 44L153 32" stroke="white" stroke-width="6"/>
+        </g>
+      </svg>
+    </div>
+    <ul class="games" aria-label="All games">
+      <!-- Copy one list item for each new game. -->
+      <li>
+        <a class="card" href="games/color-cars/" aria-label="Play Color Cars">
+          <img class="cover" src="games/color-cars/cover.svg" width="1280" height="724" alt="">
+          <div class="details">
+            <div class="tags"><span>Ages 2+</span><span>Colors</span></div>
+            <h2>Color Cars</h2>
+            <p>Listen for a color, then tap the matching car!</p>
+            <span class="play"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5Q4 1 8 3L21 10Q24 12 21 14L8 21Q4 23 4 19Z" fill="currentColor"/></svg>Play</span>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </main>
+  <div class="floor" aria-hidden="true">
+    <svg viewBox="0 0 1500 180" preserveAspectRatio="none">
+      <path d="M0 34Q200-30 483 83T1010 78T1500 39V180H0Z" fill="#ded3ff"/>
+      <path d="M0 73Q216 187 553 110T1087 113T1500 66V180H0Z" fill="#c5b4fa"/>
+      <path d="M0 95Q216 209 553 132T1087 135T1500 88" stroke="#f7f1ff" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 15"/>
+    </svg>
+  </div>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog">
+      <h2 id="guide-title">For parents</h2>
+      <p>Try a round together. Say the color out loud and let your child tap the car.</p>
+      <p>Start with <strong>Unlimited</strong> for unhurried play. Each wrong tap costs one of three hearts. <strong>Timer</strong> adds a one-minute challenge.</p>
+      <p>Tap the color to hear it again. The speaker button turns sound on or off. Best scores stay in this browser.</p>
+      <button class="play" autofocus>Got it</button>
+    </form>
+  </dialog>
+</body>
+</html>

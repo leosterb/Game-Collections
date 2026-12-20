@@ -1,0 +1,28 @@
+# Game Collections
+
+A touch-friendly collection of HTML5 games. The site uses static files and relative links, so it works at a GitHub Pages project URL without a build step.
+
+## Color Cars
+
+Open the [game](games/color-cars/index.html), tap Play, and listen for a color. Tap the matching car to earn a star. Tap the color prompt to hear it again. A wrong choice costs one heart. Unlimited mode has no time limit. Timer mode lasts 60 seconds. Each mode saves its best score in the current browser when local storage is available.
+
+Use the grid button on the game's start screen to return to the library.
+
+## Run locally
+
+From the repository root, run `python3 -m http.server 8080 --bind 127.0.0.1` and open <http://127.0.0.1:8080/>.
+
+## Add another game
+
+1. Make a folder like `games/shape-match/`. Give it an `index.html`, a 16:9 cover illustration, and any local assets it needs.
+2. Put a link back to `../../` on the game's start screen. Use distinct local storage keys for its scores.
+3. In the root `index.html`, copy the entire `<li>` inside `<ul class="games">`. Change both paths, the accessible link name, tags, heading, and short instructions. The layout switches to a grid when the second game is added.
+4. Check the card, sound, game controls, and return link on a narrow phone and a desktop. Commit the folder and catalog change together.
+
+## Publish
+
+In GitHub, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose the branch containing the site and **/ (root)**, then save. Future pushes to the selected branch update the library. Keep `.nojekyll` at the repository root.
+
+## Credits
+
+The library uses Fredoka under the [SIL Open Font License](assets/Fredoka-OFL.txt). Color Cars includes its own font notices for Fredoka and Titan One. The spoken colors were synthesized with Piper using the en_US-lessac-medium voice.
