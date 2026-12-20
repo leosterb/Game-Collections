@@ -8,6 +8,10 @@ Open the [game](games/color-cars/index.html), tap Play, and listen for a color. 
 
 Use the grid button on the game's start screen to return to the library.
 
+## Animal Friends
+
+In [Animal Friends](games/animal-friends/index.html), listen for an animal name and tap the matching animal. The first prompt is “dog.” Each of the 12 animals is called once before the set reshuffles. Tap the prompt to repeat it. Muting the game replaces the speaker with a picture clue. Unlimited and 60-second games each start with three hearts and have their own best scores.
+
 ## Run locally
 
 From the repository root, run `python3 -m http.server 8080 --bind 127.0.0.1` and open <http://127.0.0.1:8080/>.
@@ -25,4 +29,4 @@ In GitHub, open **Settings → Pages**. Under **Build and deployment**, select *
 
 ## Credits
 
-The library uses Fredoka under the [SIL Open Font License](assets/Fredoka-OFL.txt). Color Cars includes its own font notices for Fredoka and Titan One. The spoken colors were synthesized with Piper using the en_US-lessac-medium voice.
+The library uses Fredoka under the [SIL Open Font License](assets/Fredoka-OFL.txt). Color Cars includes its own font notices for Fredoka and Titan One. The spoken colors and animal names were synthesized with Piper using the en_US-lessac-medium voice.
