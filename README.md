@@ -12,6 +12,12 @@ Use the grid button on the game's start screen to return to the library.
 
 In [Animal Friends](games/animal-friends/index.html), listen for an animal name and tap the matching animal. The first prompt is “dog.” Each of the 12 animals is called once before the set reshuffles. Tap the prompt to repeat it. Muting the game replaces the speaker with a picture clue. Unlimited and 60-second games each start with three hearts and have their own best scores.
 
+## Feed My Friends
+
+[Feed My Friends](games/feed-my-friends/index.html) pairs ten animals with favorite snacks. Choose one of three plates. Learning mode lets children try again and highlights the favorite after a miss. Challenge mode lasts 60 seconds or until three hearts run out. Each mode has its own local high score.
+
+Each animal has a favorite in the game. Animals can eat different things in real life. These pairings are for play, not feeding instructions.
+
 ## Run locally
 
 From the repository root, run `python3 -m http.server 8080 --bind 127.0.0.1` and open <http://127.0.0.1:8080/>.
@@ -29,4 +35,4 @@ In GitHub, open **Settings → Pages**. Under **Build and deployment**, select *
 
 ## Credits
 
-The library uses Fredoka under the [SIL Open Font License](assets/Fredoka-OFL.txt). Color Cars includes its own font notices for Fredoka and Titan One. The spoken colors and animal names were synthesized with Piper using the en_US-lessac-medium voice.
+The library uses Fredoka under the [SIL Open Font License](assets/Fredoka-OFL.txt). Color Cars includes its own font notices for Fredoka and Titan One. The spoken prompts and food names were synthesized with Piper using the en_US-lessac-medium voice.

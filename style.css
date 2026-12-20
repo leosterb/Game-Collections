@@ -172,3 +172,9 @@ dialog::backdrop {background: #261f477d; backdrop-filter: blur(5px)}
   .games li:not(:only-child) .tags {font-size: 12px}
   .games li:not(:only-child) .tags span {padding: .28em .64em}
 }
+@media (min-width: 1040px) {
+  main:has(.games li:nth-child(3)) {width: min(94%, 1220px)}
+  .games:has(li:nth-child(3)) {gap: clamp(16px, 2vw, 28px)}
+  .games:has(li:nth-child(3)) h2 {font-size: clamp(28px, 2.65vw, 35px)}
+  .games:has(li:nth-child(3)) p {font-size: clamp(16px, 1.38vw, 18px)}
+}
