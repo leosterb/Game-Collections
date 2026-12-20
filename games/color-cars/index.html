@@ -305,7 +305,10 @@ function enableAudio(){
   if(context.state==='suspended')context.resume();
  }catch{}
 }
+const activeTones=new Set();
 function silence(){
+ for(const osc of activeTones)osc.stop();
+ activeTones.clear();
  if(source)try{source.stop()}catch{}
  if(voice)voice.pause();
 }
@@ -319,11 +322,16 @@ function speak(){
   voice.play().catch(()=>{});
  }
 }
-function tone(pitch,end,length=.14,delay=0,vol=.105){
+function tone(pitch,end,length=.14,delay=0,vol=.105,wave="sine"){
  if(muted||!context)return;
  const start=context.currentTime+delay,osc=context.createOscillator(),amp=context.createGain();
+ osc.type=wave;
+ activeTones.add(osc);
+ osc.onended=()=>activeTones.delete(osc);
  osc.frequency.setValueAtTime(pitch,start);osc.frequency.exponentialRampToValueAtTime(end,start+length);
- amp.gain.setValueAtTime(.001,start);amp.gain.exponentialRampToValueAtTime(vol,start+.015);amp.gain.exponentialRampToValueAtTime(.001,start+length);
+ amp.gain.setValueAtTime(.001,start);amp.gain.exponentialRampToValueAtTime(vol,start+.015);
+ if(wave==="triangle")amp.gain.setValueAtTime(vol,start+length*.56);
+ amp.gain.exponentialRampToValueAtTime(.001,start+length);
  osc.connect(amp);amp.connect(context.destination);osc.start(start);osc.stop(start+length);
 }
 let timed=false,score=0,lives=3,remaining=60,state='menu',target='',bag=[],choices=[],locked=true,serial=0;
@@ -426,7 +434,10 @@ function tap(car,i){
   score++;tone(410,970,.16);tone(880,1220,.26,.094);
   later(timed?420:640,round);
  }else{
-  lives--;tone(290,124,.28);
+  lives--;
+  // Two soft, descending horn notes finish before the spoken hint repeats.
+  tone(590,495,.13,0,.15,"triangle");
+  tone(440,310,.19,.15,.15,"triangle");
   $('#game').classList.add('shake');setTimeout(()=>$('#game').classList.remove('shake'),350);
   if(lives===0)later(510,()=>end('Nice try!'));
   else{
