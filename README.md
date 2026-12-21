@@ -30,6 +30,18 @@ In [Car Wash](games/car-wash/index.html), scrub the mud, rinse away the foam, an
 
 Every clean car earns a star. A new car rolls in automatically. There are ten models, eight paint colors, and no time limit or penalties. The star count resets when you return to the menu and start again.
 
+## Mining Master
+
+[Mining Master](games/mining-master/index.html) is a portrait-first mining game for all ages. Time the swinging claw, then tap the mine, press the gold button, or use Space. The ring marks the first reachable item. A red ring warns that the weight exceeds your rope rating. A snap drops the item and replaces the rope for free. During a lift, TNT clears the load without awarding coins.
+
+Spend coins on equipment and new zones. Claw strength speeds up heavy loads, rope strength raises the safe weight, and income increases the payout. The claw changes design at every tenth strength level. The shop offers custom paint. Auto Miner operates only during active play. Menus and hidden tabs pause the simulation. There are no purchases with real money.
+
+Travel to earlier unlocked zones is free. The first 50 zones have individual names. Later pages remix them with new colors, increasing weights and payouts. Records shows lifetime totals and optional rebirth from zone 10. Rebirth requires confirmation, resets zone progress and equipment, and adds a permanent 50% income bonus. Saves stay in this browser.
+
+### Extending the mine
+
+The game is self-contained. In the WORLD section of its HTML, each row of `regions` contains the sky, vegetation and soil colors, a hue offset, six comma-separated mineral names and five zone names separated by vertical bars. Append rows to add regions without renumbering the original zones. The map length and page size follow the array. Adjust `ores` for base weights, payouts, sprite radii and artwork indices. Prices and earnings use integer arithmetic to support large balances.
+
 ## Run locally
 
 From the repository root, run `python3 -m http.server 8080 --bind 127.0.0.1` and open <http://127.0.0.1:8080/>.
