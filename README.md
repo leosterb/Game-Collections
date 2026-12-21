@@ -24,6 +24,12 @@ Each animal has a favorite in the game. Animals can eat different things in real
 
 Learning mode highlights the right balloon after a miss and allows unlimited tries. Challenge mode ends after 60 seconds or three misses. The browser saves a separate best score for each topic and mode when local storage is available.
 
+## Car Wash
+
+In [Car Wash](games/car-wash/index.html), scrub the mud, rinse away the foam, and blow the droplets dry. Tap, swipe, or hold anywhere on the car. The tool switches automatically. A pointing hand gives a hint after a short pause. Tap the spoken prompt to hear it again.
+
+Every clean car earns a star. A new car rolls in automatically. There are ten models, eight paint colors, and no time limit or penalties. The star count resets when you return to the menu and start again.
+
 ## Run locally
 
 From the repository root, run `python3 -m http.server 8080 --bind 127.0.0.1` and open <http://127.0.0.1:8080/>.
