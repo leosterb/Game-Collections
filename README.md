@@ -18,6 +18,12 @@ In [Animal Friends](games/animal-friends/index.html), listen for an animal name 
 
 Each animal has a favorite in the game. Animals can eat different things in real life. These pairings are for play, not feeding instructions.
 
+## Balloon Pop
+
+[Balloon Pop](games/balloon-pop/index.html) starts with numbers 1–10 in Learning mode. Pick ABC for uppercase letters A–Z or Mix for both. Listen for the prompt and tap one of three balloons. Tap the prompt to hear it again. Each correct pop earns one star.
+
+Learning mode highlights the right balloon after a miss and allows unlimited tries. Challenge mode ends after 60 seconds or three misses. The browser saves a separate best score for each topic and mode when local storage is available.
+
 ## Run locally
 
 From the repository root, run `python3 -m http.server 8080 --bind 127.0.0.1` and open <http://127.0.0.1:8080/>.
@@ -31,8 +37,8 @@ From the repository root, run `python3 -m http.server 8080 --bind 127.0.0.1` and
 
 ## Publish
 
-In GitHub, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose the branch containing the site and **/ (root)**, then save. Future pushes to the selected branch update the library. Keep `.nojekyll` at the repository root.
+This collection publishes from the root of the `gh-pages` branch. To set up another copy in GitHub, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose the branch containing the site and **/ (root)**, then save. Future pushes to the selected branch update the library. Keep `.nojekyll` at the repository root.
 
 ## Credits
 
-The library uses Fredoka under the [SIL Open Font License](assets/Fredoka-OFL.txt). Color Cars includes its own font notices for Fredoka and Titan One. The spoken prompts and food names were synthesized with Piper using the en_US-lessac-medium voice.
+The library uses Fredoka under the [SIL Open Font License](assets/Fredoka-OFL.txt). The game files include font notices for Fredoka and Titan One. The spoken prompts and food names were synthesized with Piper using the en_US-lessac-medium voice.
