@@ -2,6 +2,14 @@
 
 A touch-friendly collection of HTML5 games. The site uses static files and relative links, so it works at a GitHub Pages project URL without a build step.
 
+## Bahay Natin
+
+[Bahay Natin](games/bahay-natin/index.html) is a Filipino dollhouse with a bedroom, living room, kitchen and backyard. Tap a portrait to select a child. Drag the child or tap a room and then its floor. Choose Clothes for ten complete looks, individual garments, shoes, extras and colors. The original faces and hair stay fixed. Take a break hides a child until you tap their portrait again.
+
+Tap the lamp, TV, electric fan, refrigerator, rice cooker or watering can. Choose Arrange to swap two pieces of furniture by tapping or dragging them. The kitchen fixtures stay together in place. The question mark opens help and a furniture reset.
+
+Play locks editing and starts automatic walking, sitting, eating, watching TV, napping and watering the plants. The children find the furniture in its current location. Tap a portrait to follow that child, or swipe or select a room to explore freely. Edit stops everyone. Local saves preserve outfits, positions, furniture and appliance settings. Reopening starts in Edit. The game includes only original cartoon art.
+
 ## Color Cars
 
 Open the [game](games/color-cars/index.html), tap Play, and listen for a color. Tap the matching car to earn a star. Tap the color prompt to hear it again. A wrong choice costs one heart. Unlimited mode has no time limit. Timer mode lasts 60 seconds. Each mode saves its best score in the current browser when local storage is available.

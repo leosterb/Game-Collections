@@ -201,3 +201,14 @@ dialog::backdrop {background: #261f477d; backdrop-filter: blur(5px)}
   .games .tags span {padding: .28em .72em}
   .games .card {padding: 10px}
 }
+
+@media (min-width: 1240px) {
+  main {width: min(95%, 1400px)}
+  .games li {width: calc((100% - 3 * var(--gap)) / 4)}
+  .games .details {padding-inline: 1px}
+  .games .tags {font-size: 12px}
+  .games .tags span {padding: .35em .68em}
+  .games h2 {font-size: clamp(20px, 1.64vw, 24px)}
+  .games .play {font-size: 17px; padding: .64em .74em}
+  .games p {font-size: 14px}
+}
