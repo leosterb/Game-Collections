@@ -10,11 +10,19 @@ Turn the screen sideways to play in landscape. On short screens the portraits an
 
 Tap the lamp, TV, electric fan, refrigerator, rice cooker or watering can. Choose Arrange to swap two pieces of furniture by tapping or dragging them. The kitchen counter, sink and bathroom stay in place. The question mark opens help and a furniture reset.
 
-Press **Play** to watch the children look after themselves. Tap a portrait to follow one child and see their Food, Toilet and Sleep meters. Full bars mean they feel comfortable. Tap a meter to send the child to the table, private bathroom or bed early. They wait their turn if a spot is busy. They also visit the garden, water plants, rest and watch TV.
+Press **Play** to watch the children look after themselves. Tap a portrait to follow one child and see their Food, Toilet, Sleep, Bath and Fun meters. Full bars mean they feel comfortable. Tap a meter to send the child to the table, private bathroom or bed early. They wait their turn if a spot is busy. They also visit the garden, water plants, rest and watch TV.
 
 **Sam is one year old.** He toddles, plays with a rattle on his mat, eats in a high chair and naps with his teddy. Tap his **Diaper** meter for a private change in Banyo. You can find his duck bib under **Clothes → Extras**.
 
 Every meal leaves a plate at the sink. Footprints occasionally appear on the floor. The older children wash dishes and sweep automatically. If Sam is on his own, the house tidies itself after a few seconds. Tap **Chores** to find a helper. A star means the house is clean. The sink and the door marked CR are in **Banyo**.
+
+Tap **Family** to share a meal, watch cartoons, hug, dance to the radio or find a hidden child. Try **Baby Sam** for milk, crawling, walking practice, cuddles and following a sister. During Play, tap the toys, radio, kitchen appliances, tub, TV, hoop or bench swing to start an activity. The clock pauses during these activities. Use the back arrow to revisit the last page or the X to go home.
+
+**Map** leads to the sari-sari store, palengke, playground, school, beach and barangay fiesta. Try drawing on the school board, counting stars, going down the slide or hitting the palayok. Tap **Family → Garden** to plant carrots, water twice, then harvest. Carrots from the garden or market make two servings of soup. Plain rice is always available.
+
+**Pets** lets you choose and name a kitten or puppy. Save the name, then try feeding, washing and playing fetch. The pet follows the selected child in Play. Tap the clock to change the weather or time of day. A day takes four minutes of active house play. The lights and pajamas come on at night. Your daytime clothes return in the morning.
+
+Tap the **star counter** to spend play stars on pastel walls, an ube sofa, banderitas, toys and a Sunrise outfit. Tap owned items to use them again for free. Earn more stars by playing and helping at home. There are no real-money purchases.
 
 Tap **Edit** to stop the simulation. Time pauses while help is open, the game is hidden or the browser is closed. There are no penalties. The game reopens in Edit with needs, chores, outfits, positions and furniture saved in the same browser. Older saves keep the yard layout. Any unavailable garment or hairstyle switches to that child’s matching default. The game includes only original cartoon art.
 
