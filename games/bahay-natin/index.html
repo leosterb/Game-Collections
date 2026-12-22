@@ -154,7 +154,7 @@ article p{margin:0 0 .72em}article b{font-family:Fred,system-ui}
 @container (max-width:369px){.brand{gap:5px}h1{font-size:19px}#rooms svg{width:1.31em;height:1.31em}#mode{font-size:18px}.actions{gap:5px}.bar{gap:7px;padding:9px 10px 11px}.bar h2{font-size:18px}#tabs{gap:0;padding:2px}#tabs button{font-size:11px}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.rotor.on{animation:spin 4s infinite linear!important}}
 
-.location{position:absolute;right:-4px;top:-1px;background:#fffbee;border:1.5px solid var(--ink);border-radius:50%;width:calc(var(--h)*.32);height:calc(var(--h)*.32);padding:1px}
+.location{position:absolute;right:0;top:-1px;background:#fffbee;border:1.5px solid var(--ink);border-radius:50%;width:calc(var(--h)*.32);height:calc(var(--h)*.32);padding:1px}
 #world .rotor{transform-origin:0 0}
 @container (max-width:1020px) and (min-width:821px){main,dialog{--round:37px}#rooms button{font-size:13px}.actions{gap:5px}}
 
@@ -252,6 +252,94 @@ article p{margin:0 0 .72em}article b{font-family:Fred,system-ui}
  .mini{padding:.34em .55em}
  header{padding-block:3px 6px}
 }
+
+/* Show the selected child's needs in Play. Keep the edit controls in the same space. */
+.model{position:relative}
+#gender{position:absolute;left:9px;top:8px;font-size:13px;background:#fffaf0ef;border:1.5px solid #d8a25f;border-radius:15px;padding:3px 8px;z-index:1}
+#activity{font-size:clamp(14px,1.35cqw,19px);border:1.5px solid #add8ab;background:#ebf9df;padding:.6em .72em;text-align:center;line-height:1.15;max-width:12em}
+.playing footer{gap:clamp(10px,1.9cqw,27px)}
+@container (min-width:751px) and (orientation:landscape) and (min-height:566px){#activity{width:14cqw;min-height:3.6em;display:grid;place-items:center}}
+#care{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,.72cqw,10px);width:clamp(338px,38cqw,526px)}
+#care button{display:grid;grid-template-columns:auto auto;grid-template-rows:1fr auto;align-items:center;justify-content:center;column-gap:.32em;row-gap:4px;border:2px solid var(--ink);border-radius:16px;box-shadow:0 3px var(--ink);background:#fffdfa;padding:6px 7px 8px;min-width:0;font-size:clamp(13px,1.19cqw,17px)}
+#care svg{width:1.7em;height:1.7em}
+.track{grid-column:1/-1;width:100%;height:11px;display:block;border-radius:12px;overflow:hidden;background:#f1e6d7;border:1.5px solid #725246;min-width:3.9em}
+.track i{display:block;transition:width .24s linear;height:100%;background:#58c98c;border-radius:8px}
+[data-level=soon] i{background:#ffb735}
+[data-level=low] i{background:#f76c63}
+#care [aria-pressed=true]{background:#ffefbb;box-shadow:0 3px var(--ink),inset 0 0 0 2px #ffbd44}
+#care #tasks{position:relative;grid-template-columns:auto;grid-template-rows:auto auto;gap:1px;padding:4px 6px;justify-items:center;background:#d6f2fa}
+#tasks[data-job=tidy]{background:#e8f6d2!important}
+#tasks b{position:absolute;right:-4px;top:-6px;display:grid;place-items:center;width:1.65em;aspect-ratio:1;background:#ff946e;border:1.8px solid var(--ink);border-radius:50%;font-size:.86em}
+#tasks b:empty{display:none}
+#care [data-level=low]{border-color:#c64a41}
+.foam{animation:floatUp 1.3s ease-out infinite}
+.sweeping{animation:sweep .85s ease-in-out infinite alternate}
+.scrub{animation:scrub .55s ease-in-out infinite alternate}
+@keyframes floatUp{0%{opacity:0}16%{opacity:1}100%{transform:translate(12px,-45px);opacity:0}}
+@keyframes sweep{from{transform:rotate(-22deg)}to{transform:rotate(16deg)}}
+@keyframes scrub{from{transform:translate(0,5px)}to{transform:translate(9px,-4px)}}
+
+@container (max-width:980px){
+ #rooms button{padding-inline:.36em;font-size:13px;gap:3px}
+ #rooms svg{width:1.45em;height:1.45em}
+ #care{width:318px;gap:5px}
+ #care button{font-size:12px;padding:5px 4px 7px}
+ .playing #cast{gap:10px}
+}
+@container (max-width:860px) and (min-width:751px) and (orientation:landscape){
+ h1{display:none}
+ #rooms{gap:4px}
+}
+@container ((max-width:820px) and (orientation:portrait)) or ((max-width:750px) and (min-height:566px)){
+ #rooms{gap:4px}
+ #rooms button{font-size:clamp(10px,2.78cqw,16px);padding-inline:.1em;gap:2px}
+ .playing footer{display:grid;grid-template-columns:auto auto;gap:11px 5cqw;padding:9px 6px max(13px,var(--safe-bottom))}
+ #care{grid-column:1/-1;width:min(95cqw,475px);justify-self:center;gap:1.45cqw}
+ #care button{font-size:clamp(12px,3.35cqw,16px);border-radius:14px}
+ #activity{font-size:clamp(12px,3.35cqw,16px);width:34cqw;padding:.55em .4em;justify-self:center}
+ #cast{justify-self:center}
+ #cast button{min-height:44px}
+ .playing #cast{gap:2.55cqw}
+ #gender{top:4px;left:6px;font-size:11px;padding:2px 6px}
+}
+@container (max-width:369px){
+ #rooms button{font-size:10px;gap:1px}
+ #rooms svg{width:1.2em;height:1.2em}
+ #rooms{gap:3px}
+ #care button{font-size:11px}
+ #care svg{width:1.5em;height:1.5em}
+}
+@container (max-height:565px) and (orientation:landscape){
+ .playing footer{gap:1.65cqh}
+ .playing #cast{gap:1.5cqh 0}
+ #activity{font-size:clamp(11px,3.4cqh,15px);width:100%;max-width:none;min-height:2.25em;padding:.35em 1px;display:grid;place-items:center}
+ #care{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:2cqh 1.45cqh}
+ #care button{font-size:clamp(10px,3cqh,14px);padding:1.4cqh .25em;column-gap:2px;row-gap:1.35cqh;border-radius:12px}
+ #care svg{height:1.55em;width:1.55em}
+ .track{min-width:3.45em;height:2.7cqh}
+ #care #tasks{padding:2px;gap:0}
+ #rooms{gap:4px}
+ #rooms button{font-size:clamp(11px,1.56cqw,15px)}
+ #gender{top:3px;left:4px;font-size:11px;padding:2px 5px}
+}
+@container (max-height:565px) and (orientation:landscape) and (max-width:800px){
+ h1{display:none}
+ #rooms button{padding-inline:.32em}
+}
+@container (max-height:565px) and (orientation:landscape) and (max-width:710px){
+ #rooms button svg{display:none}
+}
+@container (max-height:565px) and (orientation:landscape) and (max-width:590px){
+ #rooms button{font-size:0;width:var(--round)}
+ #rooms button svg{display:block;width:68%;height:68%}
+}
+@container (max-height:340px) and (orientation:landscape){
+ #activity{font-size:10.5px;min-height:1.95em;padding:2px}
+ #care button{padding-block:1cqh;font-size:10px;column-gap:1px;row-gap:1cqh}
+ #care svg{width:1.38em;height:1.38em}
+ .playing footer{gap:1.35cqh}
+ #gender{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -268,7 +356,7 @@ article p{margin:0 0 .72em}article b{font-family:Fred,system-ui}
  </header>
  <section id="stage" aria-label="Dollhouse. Swipe to explore">
   <svg id="world" xmlns="http://www.w3.org/2000/svg" stroke="#392936" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round">
-   <g id="walls"></g><g id="items"></g><g id="people"></g><g id="guide" pointer-events="none"></g>
+   <g id="walls"></g><g id="items"></g><g id="mess" pointer-events="none"></g><g id="people"></g><g id="guide" pointer-events="none"></g>
   </svg>
   <button class="round edge" id="left" aria-label="Previous room"></button>
   <button class="round edge" id="right" aria-label="Next room"></button>
@@ -278,12 +366,13 @@ article p{margin:0 0 .72em}article b{font-family:Fred,system-ui}
   <div id="cast" role="group" aria-label="Characters"></div>
   <div id="tools"><button id="dress" class="tool"></button><button id="hair" class="tool"></button><button id="move" class="tool"></button></div>
   <div id="activity" hidden aria-live="polite"></div>
+  <div id="care" role="group" aria-label="Needs and chores" hidden></div>
  </footer>
 </main>
 <dialog id="wardrobe" aria-labelledby="ward-title">
  <div class="bar"><h2 id="ward-title">Closet</h2><button id="ward-play" class="pill"></button><button class="round close" aria-label="Close wardrobe"></button></div>
  <div id="outfits">
-  <section class="model"><div id="mirror"></div><div class="model-options"><button class="mini" id="original">Original</button><button class="mini" id="away">Take a break</button></div></section>
+  <section class="model"><span id="gender"></span><div id="mirror"></div><div class="model-options"><button class="mini" id="original">Original</button><button class="mini" id="away">Take a break</button></div></section>
   <div class="case">
    <nav id="tabs" aria-label="Outfits and hairstyles"></nav>
    <div id="choices"></div>
@@ -295,10 +384,12 @@ article p{margin:0 0 .72em}article b{font-family:Fred,system-ui}
  <div class="bar"><h2 id="help-title">Bahay Natin</h2><button aria-label="Close instructions" class="round close"></button></div>
  <article>
  <p><b>Explore.</b> Turn your device sideways for a wider view. If your screen is locked upright, tap the blue rotate button. Tap it again to turn back. Swipe left or right, or pick a room at the top. Tap a portrait to find a child.</p>
- <p><b>Dress up.</b> Select a child and tap Clothes. Choose a full outfit or mix pieces and colors. Tap Hair to try styles and colors. Original restores the first hairstyle or outfit for that child. Take a break hides a child. Tap their portrait to bring them back.</p>
+ <p><b>Dress up.</b> Select a child and tap Clothes. Choose a full outfit or mix pieces and colors. Each child has a girls’ or boys’ closet. Tap Hair to try styles and colors. Original restores the first hairstyle or outfit for that child. Take a break hides a child. Tap their portrait to bring them back.</p>
  <p><b>Move.</b> Drag a child or select one and tap the floor. Tap Arrange to move furniture. Drag one piece onto another or tap two spots to swap them, even in different rooms.</p>
  <p><b>Try things.</b> Tap the fan, TV, rice cooker, fridge, lamp or watering can. The wardrobe opens the clothes menu.</p>
- <p><b>Play.</b> Watch the children explore, rest, eat and watch TV. Tap Edit to stop them. Use the arrow keys to explore or press Space to switch modes when the floor has focus.</p>
+ <p><b>Play.</b> Tap a portrait to follow a child. Full bars mean they feel good. They eat, use the bathroom and sleep on their own. Tap a bar to guide them sooner. If someone is busy, they wait their turn.</p>
+ <p><b>Help out.</b> Each meal leaves a plate by the sink in Banyo. Muddy footprints appear indoors. The children share chores. Tap the chores button to find a helper. A star means everything is clean.</p>
+ <p><b>Pause.</b> Tap Edit to pause needs and chores. Time also stops when you leave the game. Use the arrow keys to explore or press Space to switch modes when the floor has focus.</p>
  <p id="storage"></p><button class="mini" id="restore">Put furniture back</button>
  </article>
 </dialog>
@@ -325,19 +416,34 @@ const cast=[
 const plant=g(0,0,both(p('M0 0Q-25-6-24-26Q-6-27 0 0Z','#3c9970')+p('M0-4Q-15-32-3-43Q8-37 0-4Z','#7abb55'))+p('M-14-6H14L10 15H-10Z','#e48753')+r(-16,-10,32,8,'#f9ba6d',2,2));
 
 const scales=[1.56,1.21,1.36,1.49];
-const looks=['City chic','Pearl','Track team','Rose','Pambahay','Sunny day','School','Playtime','Rainy day','Pajamas'];
+const looks=['City chic','Pearl','Track team','Rose','Pambahay','Sunny day','School','Playtime','Rainy day','Pajamas','Explorer','Hoops','School','Denim','Pajamas','Filipiniana','Barong'];
 const colors=['#f5657d','#fca746','#ffda4b','#72d997','#4cbfe9','#aa92f9','#fff9df','#424159'];
-const tops=['#30313c','#fffcf5','#fffaf0','#f9949d','#6ad7ba','#ffd751','#f5f4ff','#ff8957','#ffbb1c','#b099ea'];
-const bottoms=['#30313c','#fffaf0','#4e98da','#f9949d','#4385ab','#ffb853','#475485','#6d97de','#49b5ba','#9272ce'];
-const shoes=['#302d3e','#fff9ef','#fffcf4','#4a3c46','#39b68d','#f58a54','#3d3341','#f45154','#ffad26','#ffd4dc'];
+const tops=['#30313c','#fffcf5','#fffaf0','#f9949d','#6ad7ba','#ffd751','#f5f4ff','#ff8957','#ffbb1c','#b099ea','#e5aa56','#ec6853','#fffef6','#4484be','#88d9ec','#ff8996','#fffae3'];
+const bottoms=['#30313c','#fffaf0','#4e98da','#f9949d','#4385ab','#ffb853','#475485','#6d97de','#49b5ba','#9272ce','#739269','#384686','#314371','#353854','#457da9','#ad3956','#363848'];
+const shoes=['#302d3e','#fff9ef','#fffcf4','#4a3c46','#39b68d','#f58a54','#3d3341','#f45154','#ffad26','#ffd4dc','#a36438','#fdc745','#393750','#ffffff','#75d2f3','#eca753','#48372f'];
 const accessories=['None','Heart bag','Star pin','Scarf','Satchel','Bow'];
-const baseLook=n=>({pieces:[n,n,n,[0,0,0,0,2,1,4,0,3,5][n]],tints:[-1,-1,-1,-1]});
+const baseLook=n=>({pieces:[n,n,n,[0,0,0,0,2,1,4,0,3,5,4,0,0,2,0,0,0][n]],tints:[-1,-1,-1,-1]});
 const cloth=(w,k)=>colors[w.tints[k]]||[tops,bottoms,shoes,['#ffe9a1',pink,gold,'#f25e5e','#ae683d','#54c6ce']][k][w.pieces[k]];
 const heart=p('M0 7Q-11-1-7-5Q-3-9 0-4Q3-9 7-5Q11-1 0 7Z','#f86473',1.3);
 const star=p('M0-8L3-3L9-2L5 2L6 8L0 5L-6 8L-5 2L-9-2L-3-3Z',gold,1.2);
 const flower=many(5,k=>g(0,0,c(0,-4,3,white,0),1,72*k))+c(0,0,2.5,'#ff9a2e',0);
 // Styles 0–3 are the four original looks. Stable indices also identify saved hairstyles.
-const hairstyles=['Ponytail','Buns','Cap','Long','Bob','Braids','Swoop','Curls','Waves','Topknot'];
+const hairstyles=['Ponytail','Buns','Cap','Long','Bob','Braids','Swoop','Curls','Waves','Topknot','Side part','Spikes','Bucket hat','Twins','Ribbon','Fringe','Fade','Quiff','Ball cap','Shag'];
+// Stable item IDs keep old saves compatible. Everyday pieces can appear in both closets.
+const gender=['girl','girl','boy','girl'];
+const closets={
+ girl:{clothes:[0,1,3,4,5,6,7,8,9,15],hair:[0,1,3,4,5,8,9,13,14,15],extras:[0,1,2,3,4,5]},
+ boy:{clothes:[2,10,11,12,13,4,7,8,14,16],hair:[2,6,7,10,11,12,16,17,18,19],extras:[0,2,3,4]}
+};
+function choicesFor(i,category){
+ const choices=closets[gender[i]];
+ return category===5?choices.hair:category===4?choices.extras:choices.clothes;
+}
+function fitCloset(i,k){
+ const original=baseLook(i);
+ if(!choicesFor(i,5).includes(k.hair))k.hair=starterHair[i];
+ k.wear.pieces=k.wear.pieces.map((n,part)=>choicesFor(i,part+1).includes(n)?n:original.pieces[part]);
+}
 const starterHair=[5,9,6,8];
 const hairColors=['#282436','#684239','#a15435','#e4a14e','#d77495','#8672c9','#408b96','#e4dcdc'];
 const hairNames=['Midnight','Cocoa','Auburn','Honey','Rose','Lavender','Teal','Silver'];
@@ -387,6 +493,41 @@ function faceParts(i,style=starterHair[i],tone=-1){
    back=p('M-38-91Q-48-79-41-64C-61-48-39-44-46-32Q-50-16-29-19Q-22-10-8-19H12Q25-8 33-21Q53-16 45-36C36-49 61-51 41-70Q44-86 35-96Z',hair)+both(shine('M-41-55q-4 4-1 9m3 10q-3 8 3 9'));
    front=p('M-37-70Q-51-115-11-118Q5-124 15-115Q41-115 39-72L34-63Q28-73 27-85L14-101Q7-87-10-89L-6-95Q-17-88-28-86Z',hair)+shine('M-29-99q5-10 18-11m7-1 4 1')+g(30,-97,flower,1.45)+g(37,-87,flower,.8);
    break;
+  case 10:
+   front=p('M-35-68Q-47-91-30-105Q-21-120 3-118Q16-119 21-112Q44-109 36-70L27-86L21-102Q-3-86-27-90Z',hair)+shine('M-25-101q17 0 34-11')+p('M22-111l-2 9','none',2);
+   break;
+  case 11:
+   front=p('M-35-70L-44-95L-34-92L-38-112L-24-106L-22-120L-11-114L1-127L9-116L25-124L24-112L40-112L35-98L43-101L36-71L27-89L18-92L6-98L5-91L-7-94L-25-90Z',hair)+shine('M-21-100l9-4m6 0 6-6');
+   break;
+  case 12:
+   front=sweep+p('M-34-98L-28-119Q0-134 28-119L34-98Z','#7abba0')+
+    p('M-34-103Q0-110 34-103L45-93Q46-87 37-87Q-1-94-37-87Q-46-87-45-93Z','#62afa3')+
+    g(0,-113,star,.9)+p('M-29-98Q0-104 29-98','none',1.4);
+   break;
+  case 13:
+   back=both(p('M-27-102Q-57-117-53-78Q-48-65-58-53Q-43-49-36-62Q-27-77-27-102Z',hair)+shine('M-48-89q0-5 4-8')+c(-35,-94,6,pink,2));
+   front=part;
+   break;
+  case 14:
+   back=p('M-36-90Q-38-60-42-28Q0-17 42-28Q37-60 36-90Z',hair);
+   front=sweep+p('M-37-88Q-8-145 36-91Q-1-133-37-88Z','#eb678d',1.8)+g(23,-104,both(p('M0 0Q-16-16-13 6Q-12 10 0 0Z',pink,2))+c(0,0,4,red,1.4),1,22);
+   break;
+  case 15:
+   back=p('M-34-89Q-48-29-33-16H33Q48-29 34-89Z',hair);
+   front=p('M-35-59Q-50-120 0-120Q50-120 35-59L29-87L2-88L-1-99L-5-88L-29-87Z',hair)+shine('M-23-106q7-5 16-5')+both(g(29,-92,heart,.6));
+   break;
+  case 16:
+   front=p('M-35-72Q-40-111 0-110Q39-113 35-72L26-89Q0-99-26-89Z',hair)+p('M-33-99Q-41-120-22-117Q-15-125-2-118Q12-125 20-116Q39-120 32-99Q6-89-33-99Z',hair)+shine('M-27-108q10-4 16-3');
+   break;
+  case 17:
+   front=p('M-35-69Q-45-102-26-106Q-40-112-29-128Q-22-119-8-123Q28-132 25-109Q44-105 35-69L27-88L16-96Q-4-86-23-92Z',hair)+shine('M-20-112q11 1 26-5m5-1 2 1');
+   break;
+  case 18:
+   front=sweep+p('M-36-95Q-38-127 1-127Q34-127 37-96Z','#509ec7')+c(1,-127,3,ink,1.5)+g(0,-112,star,.86)+p('M-35-97Q-2-105 34-97L52-89Q52-83 34-87Q-3-94-35-91Z','#ee725e');
+   break;
+  case 19:
+   front=p('M-36-67Q-46-75-40-93L-47-90Q-44-112-26-113Q-17-126 8-116Q31-118 37-96L44-101Q45-89 39-81Q43-76 35-68L26-87L18-95L4-89L7-98L-15-87L-12-95L-28-87Z',hair)+shine('M-29-101q13-11 22-9');
+   break;
   case 9:
    back=p('M-18-108Q-32-123-17-129Q-7-137 3-131Q23-134 21-116Q20-105 7-102Z',hair)+shine('M-15-124q4-4 10-4')+r(-19,-118,39,10,mint,2,5);
    front=sweep+g(17,-113,both(p('M0 0Q-15-12-12 5Q-10 10 0 0Z',mint,1.9))+c(0,0,4,gold,1.6),.88,15);
@@ -395,9 +536,9 @@ function faceParts(i,style=starterHair[i],tone=-1){
  return {back,head:face+front};
 }
 function foot(j,tint){
- const boot=[0,1,8].includes(j),sneaker=[2,7].includes(j);
+ const boot=[0,1,8,10].includes(j),sneaker=[2,7,11,13].includes(j);
  return (boot?r(-8,j===1?2:-5,16,j===1?14:23,tint,2,3):'')+
- ([3,6,7].includes(j)?r(-6,1,12,13,white,1.7,2):'')+
+ ([3,6,7,11,12].includes(j)?r(-6,1,12,13,white,1.7,2):'')+
  r(-9,10,18,11,tint,2.1,5)+
  (j===1?r(-9,2,18,7,white,1.6,3):'')+
  (sneaker?p('M-6 12L0 17M0 12L7 17','none',1.4)+r(-8,18,16,3,white,1,1):'')+
@@ -407,10 +548,12 @@ function foot(j,tint){
  (boot?r(-5,6,3,6,'#ffffff61',0,1):'');
 }
 function leg(j,tint){
- if([2,7,8,9].includes(j))return r(-10,-18,20,30,tint,2,4)+r(-7,-12,3,17,'#ffffff41',0,1)+(j===9?g(1,2,star,.37):'');
+ if(j===10||j===11)return r(-10,-18,20,23,tint,2,4)+(j===10?r(-7,-11,14,9,'#8eaa72',1.3,2):r(-10,-2,20,4,white,1.4,2));
+ if([2,7,8,9,12,13,14,16].includes(j))return r(-10,-18,20,30,tint,2,4)+r(-7,-12,3,17,'#ffffff41',0,1)+(j===9?g(1,2,star,.37):'');
  return j===4?r(-10,-18,20,21,tint,2,4)+r(-10,-2,20,5,white,1.6,2):'';
 }
 function skirt(j,tint){
+ if(j===15)return p('M-15-36L-29-10Q0-3 29-10L15-36Z',tint)+p('M-26-16Q0-9 26-16','none',1.6)+many(5,i=>g((i-2)*9,-20,flower,.44));
  if(![0,1,3,5,6].includes(j))return r(-20,-38,40,14,tint,2,4);
  return p('M-16-36L-25-17Q0-9 25-17L16-36Z',tint)+
   (j===5?many(3,i=>g(i*14-14,-22,flower,.7)):both(p('M-13-30L-17-18M-4-29L-6-16','none',1.1)))+
@@ -421,6 +564,13 @@ function blouse(j,tint){
  const shirt=j===2?'#126057':j===3?ink:white;
  return p('M-17-51Q0-66 17-51L18-31Q0-27-18-31Z',jacket?shirt:tint)+
  (jacket?both(p('M-18-50L-10-54L-5-32L-18-29Z',tint)+p('M-13-50L-8-43L-13-39','none',1.6)+c(-13,-35,1.4,white,0)):
+ j===15?both(p('M-9-51Q-28-64-27-39L-16-35Z',tint,2)+p('M0-38L-14-47','none',1.3))+g(0,-39,flower,.92):
+ j===16?both(p('M0-49L-14-51L-7-43Z',white,1.3)+p('M-7-43V-33M-10-43V-33','#e4ba86',1.3))+many(3,n=>c(0,-44+5*n,1,'#91603b',0)):
+ j===10?both(r(-15,-43,12,9,'#f9d48c',1.4,2)+c(-9,-41,1,ink,0)):
+ j===11?p('M-16-48Q0-37 16-48M-15-34H15', 'none',2)+g(0,-40,star,.72):
+ j===12?both(p('M0-49L-14-51L-9-41Z',white,1.3))+p('M0-47V-31','none',1.5)+r(6,-40,8,6,'#77badf',1.6,1):
+ j===13?r(-6,-49,12,18,white,1.7,1)+both(p('M-5-48L-17-49L-11-42Z',tint,1.3)+c(-11,-38,1.6,gold,1)):
+ j===14?g(0,-39,c(0,0,7,'#ffda66',1.3)+c(3,-3,5.7,tint,0)+g(9,-4,star,.42)):
  j===1?r(-16,-36,32,5,'#ffda90',1,2)+many(3,k=>c(k*9-9,-41,1.9,'#f7be49',0)):
  j===2?p('M-14-54L-6-45L0-50L6-45L14-54',shirt)+r(-18,-34,36,6,'#226b59',1.4,2)+c(0,-40,1.6,ink,0):
  j===4?many(3,k=>r(-16,-44+k*6,32,3,white,0,1)):
@@ -443,8 +593,8 @@ function child(i,w=baseLook(i),pose='idle',style=starterHair[i],tone=-1){
  const seated=['sit','tv','eat'].includes(pose);
  const legs=many(2,k=>'<g class="leg l'+k+'">'+g(k?(seated?14:10):(seated?-14:-10),seated?-21:-18,
   r(-6,-12,12,29,skin,2,4)+leg(b,bc)+foot(f,cloth(w,2)),seated? .82:1,seated?(k?-21:21):0)+'</g>');
- const arms=many(2,k=>'<g class="arm a'+k+'">'+g(k?19:-19,-44,
-  r(-5,-5,10,20,skin,2,4)+r(-6,-9,13,[4,5,6,7].includes(j)?13:24,tc,2,6)+c(0,14,5.8,skin,2)+
+ const arms=many(2,k=>pose==='wash'||pose==='sweep'&&!k?'':'<g class="arm a'+k+'">'+g(k?19:-19,-44,
+  r(-5,-5,10,20,skin,2,4)+r(-6,-9,13,[4,5,6,7,10,11,12].includes(j)?13:24,tc,2,6)+c(0,14,5.8,skin,2)+
   (j===2?r(-6,-5,6,15,'#1b644f',0,3):''),
   1,pose==='eat'&&k?73:k?-19:19)+'</g>');
  return '<g class="doll">'+face.back+legs+arms+skirt(b,bc)+blouse(j,tc)+extra(a,cloth(w,3))+
@@ -471,7 +621,9 @@ function sample(tab,i,id,w,style,tone){
 
 
 // ROOMS
-const names=['Kwarto','Sala','Kusina','Bakuran'],roomText=['Bedroom','Living room','Kitchen','Backyard'];
+const names=['Kwarto','Sala','Kusina','Banyo','Bakuran'],roomText=['Bedroom','Living room','Kitchen','Wash area and bathroom','Backyard'];
+const roomIcons=['bed','room','pot','toilet','tree'];
+const lastRoom=names.length-1,worldWidth=names.length*500;
 const wood='#c77746',honey='#f7b869',teal='#378a8c',leaf='#53944c',cream='#fff3d5',red='#ef6958',sky='#7edffa',edge='#392936';
 const line=(d,color,width=2)=>'<path d="'+d+'" stroke="'+color+'" stroke-width="'+width+'" fill="none"/>';
 const fill=(d,f)=>p(d,f,0);
@@ -487,15 +639,16 @@ const defs='<defs>'+gradient('sky',sky,'#fff6cd')+gradient('sun','#fff7a3','#fff
  +gradient('yard','#8dcc56','#dced82')+gradient('lawn','#cbe776','#80c66a')+gradient('wood','#f2b67d','#ffd998')+
  gradient('pillow','#fffefa','#ffe2ae')+gradient('shine','#ffffff6e','#ffffff00')+
  '<pattern id="tiles" width="54" height="54" patternUnits="userSpaceOnUse">'+r(0,0,54,54,'#ffe9c3',0)+line('M0 54V0H54','#dcad81',3)+fill('M27 17L37 27L27 37L17 27Z','#f4d4af')+'</pattern>'+
+ '<pattern id="washTile" width="46" height="46" patternUnits="userSpaceOnUse">'+r(0,0,46,46,'#d7f4f6',0)+line('M0 46V0H46','#99cbd6',3.5)+fill('M23 12L34 23L23 34L12 23Z','#b0dfe5')+'</pattern>'+
  '<pattern id="weave" width="20" height="12" patternUnits="userSpaceOnUse">'+r(0,0,20,12,'#ffca6f',0)+line('M-5 0l10 10l10-10l10 10','#e99c50',3)+'</pattern></defs>';
 const cloud=p('M-80 0Q-87-12-55-16Q-41-50-17-35Q17-73 42-22Q74-28 84 0Z','#ffffef',0);
 function roofScene(){
- return r(-1700,-750,5400,1400,sky,0)+r(-1650,-285,5240,535,'url(#sky)',0)+c(1804,-77,97,'url(#sun)',0)+c(1804,-80,43,'#fff68b',0)+
- many(13,i=>g(i*184-33,-44-seeds(i,2)*110,cloud,.66+seeds(i,9)))+
- many(35,i=>c(i*58-60,110,56+seeds(i,3)*90,i%2?'#7cbf69':'#b3d969',0))+
- r(-5,-111,1509,125,'#b8493c',3,4)+
- many(34,i=>g(45*i,-110,r(-2,0,43,116,'#f57851',2,11)+r(2,5,7,95,'#ffac6c',0,3)+p('M32 8v89','#d35a41',1)))+
- r(-6,-118,1512,15,red,3,7)+r(0,-16,1500,17,wood,3,4);
+ return r(-1700,-750,5400,1400,sky,0)+r(-1650,-285,5240,535,'url(#sky)',0)+c(2304,-77,97,'url(#sun)',0)+c(2304,-80,43,'#fff68b',0)+
+ many(16,i=>g(i*184-33,-44-seeds(i,2)*110,cloud,.66+seeds(i,9)))+
+ many(45,i=>c(i*58-60,110,56+seeds(i,3)*90,i%2?'#7cbf69':'#b3d969',0))+
+ r(-5,-111,2009,125,'#b8493c',3,4)+
+ many(45,i=>g(45*i,-110,r(-2,0,43,116,'#f57851',2,11)+r(2,5,7,95,'#ffac6c',0,3)+p('M32 8v89','#d35a41',1)))+
+ r(-6,-118,2012,15,red,3,7)+r(0,-16,2000,17,wood,3,4);
 }
 function louver(x,y,w,h){
  const pane=r(0,0,w,h,'#96553d',3,4)+r(6,6,w-12,h-12,'url(#glass)',0,4)+
@@ -514,7 +667,17 @@ function mat(x,y,w,h,colors){
  return g(x,y,r(-w/2,-h/2,w,h,'url(#weave)',2,5)+both(many(3,i=>r(-w/2+5+i*11,-h/2+2,8,h-4,colors[i],0)))+
  many(4,i=>g((i-1.5)*35,0,p('M0-19L15 0L0 19L-15 0Z',colors[0],0)+p('M0-10L8 0L0 10L-8 0Z',colors[1],0))));
 }
+function washRoom(){
+ return r(0,0,500,280,'#b9dbf2',0)+many(13,j=>r(j*39,0,19,165,'#e5faff50',0))+
+  r(0,150,500,130,'url(#washTile)',0)+r(0,142,500,12,teal,2)+
+  r(0,275,500,225,'url(#washTile)',0)+r(0,265,500,16,'#76b7be',2)+
+  r(0,0,500,16,wood,2)+bothWalls()+r(0,498,500,23,'#c37d56',2)+
+  louver(40,40,150,93)+g(208,67,pot,.86)+r(184,81,50,9,honey,2,3)+
+  r(242,16,11,266,wood,2)+mat(366,338,178,46,[teal,'#fffcdd',pink]);
+}
+function bothWalls(){return r(0,0,12,281,wood,2)+r(488,0,12,281,wood,2)}
 function interior(i){
+ if(i===3)return washRoom();
  const paint=['#ffe0c0','#fff0c9','#9edecd'][i];
  const panels=r(0,0,500,310,paint,0)+many(16,n=>r(n*32,0,11,265,'#ffffff32',0))+
  r(0,202,500,72,i===1?'#efb976':'#ebad7e',2)+many(19,n=>line('M'+(n*27)+' 203v69','#b57856',1.6))+
@@ -545,7 +708,7 @@ function mangoTree(){
 }
 function garden(){
  return g(111,66,cloud,1.42)+
- many(5,i=>g(i*121+21,135,r(-56,0,105,98,cream,2)+p('M-68 0L-46-34H29L61 0Z',i%2?teal:red,2)+r(-43,15,37,41,sky,2)))+
+ many(5,i=>g(i*121+68,135,r(-56,0,105,98,cream,2)+p('M-68 0L-46-34H29L61 0Z',i%2?teal:red,2)+r(-43,15,37,41,sky,2)))+
  many(11,i=>c(i*50,213,41+seeds(i,6)*30,'#94c947',0))+
  r(0,229,700,323,'url(#lawn)',0)+many(16,i=>g(i*32,141,p('M0 96V9L14-2L27 9V96Z','#f6bb77',2)+line('M7 13v69','#ffda93',4)))+
  r(0,204,517,16,honey,2)+
@@ -556,15 +719,16 @@ function garden(){
  g(240,72,both(r(-18,0,14,31,cream,2,5)+r(-18,4,13,4,gold,0)),1,-12);
 }
 function background(){
- return defs+roofScene()+many(3,i=>g(i*500,0,interior(i)))+g(1500,0,garden())+r(1494,-17,18,302,wood,2,5)+
- r(-999,522,4000,700,'url(#yard)',0)+many(57,i=>g(38*i,578+seeds(i,2)*46,c(0,0,39,i%2?'#57af69':'#82c559',0)+g(-5,-26,flower,1.32)));
+ return defs+roofScene()+many(4,i=>g(i*500,0,interior(i)))+g(2000,0,garden())+r(1994,-17,18,302,wood,2,5)+
+ r(-999,522,4000,700,'url(#yard)',0)+many(70,i=>g(38*i,578+seeds(i,2)*46,c(0,0,39,i%2?'#57af69':'#82c559',0)+g(-5,-26,flower,1.32)));
 }
 
 
 // FURNITURE
 // The back strip holds the furniture. Every unit has the same width so it can trade places.
-const furniture=['bed','cabinet','tv','sofa','table','kitchen','plants','bench'];
-const titles=['Bed & lamp','Wardrobe','TV & fan','Sofa','Dining set','Kitchen','Potted garden','Bench'];
+const furniture=['bed','cabinet','tv','sofa','table','kitchen','sink','bath','plants','bench'];
+const titles=['Bed & lamp','Wardrobe','TV & fan','Sofa','Dining set','Kitchen','Sink','Private bathroom','Potted garden','Bench'];
+const fixedSlot=n=>n===5||n===6||n===7;
 const spot=i=>Math.floor(i/2)*500+(i%2?370:130);
 const baseline=309;
 const tvPicture=n=>n===0?r(-52,-32,104,65,ink,1,5)+fill('M-50 25L-19-30H10L-22 30H-49Z','#473e50'):
@@ -623,6 +787,8 @@ function furnish(id,a){
     p('M-40-121L-58-114V3L-40-6Z',mint):
     r(-43,-121,86,115,'#b4eadf',2,5)+r(-29,-111,8,43,white,2,3)+g(10,-79,r(-18,-21,36,42,cream,1.6,2)+g(0,0,star)+c(0,-20,4,red,1.5),1,8))),'Refrigerator');
  }
+ if(id==='sink')v=sinkBack+sinkFront(a.dishes||0,false);
+ if(id==='bath')v=bathDoor(!!a.busy);
  if(id==='plants'){
   v=object('water',g(-49,-26,plant,1.84)+g(-43,-57,pot,1.62)+g(27,-19,plant,1.4)+
    many(5,i=>g(-52+Math.sin(i*2)*33,-69-i*10,c(0,0,8,a.water?gold:'#a0d952',2)+e(-2,-2,2,3,white)))+
@@ -632,16 +798,53 @@ function furnish(id,a){
  return shadow(0,-1,114)+v;
 }
 
+// The wash area has its own sink next to the kitchen and a separate, private CR.
+const toiletSign=r(-17,-16,13,20,'#a0dcec',2.3,3)+r(-18,-17,15,4,white,1.8,2)+
+ p('M-12 0H15Q15 10 5 11L8 17H-11L-8 9Q-12 6-12 0Z',white,2.3)+r(-13,-3,30,5,'#8bcfe2',2,2);
+const textMark=(label,y,size,color=ink)=>'<text text-anchor="middle" y="'+y+'" font-family="Fred,sans-serif" font-size="'+size+'" font-weight="700" fill="'+color+'" stroke="none">'+label+'</text>';
+function bathDoor(busy){
+ const sign=busy?'#ffb590':'#9becac';
+ return r(-99,-244,196,244,wood,3,9)+r(-89,-235,176,236,'#ffda91',3,5)+
+  r(-76,-221,150,121,'#fff2cc',2,12)+g(0,-181,toiletSign,1.56)+textMark('CR',-118,31)+
+  r(-74,-83,146,72,honey,2,5)+many(4,j=>r(-57,-73+j*15,114,8,'#cc7f4a',1.3,3))+
+  r(51,-130,26,45,'#f6b059',2,10)+c(64,-111,11,white,2.3)+
+  r(-41,-108,82,27,sign,2.7,12)+textMark(busy?'Busy':'Free',-88,19)+
+  (busy?g(0,-260,group(c(0,0,22,white,2)+r(-10,-3,20,16,pink,2,4)+p('M-6-3V-9A6 6 0 0 1 6-9V-3')+c(0,4,2,ink,0),'class="bubble"')):'');
+}
+const sinkBack=r(-109,-90,218,92,teal,2.8,5)+
+ g(-72,-100,r(-23,-16,46,16,cream,2,4)+many(3,j=>c(j*13-14,-18,14,[pink,white,gold][j],1.8)))+
+ r(75,-137,22,38,'#fe9797',2,5)+r(79,-143,14,8,white,2,2)+p('M85-143v-5h13','none',3)+g(86,-119,flower);
+const faucet=line('M44-96v-33q0-17-17-17h-8q-15 0-15 17',edge,14)+
+ line('M44-96v-33q0-17-17-17h-8q-15 0-15 17','#9acada',9)+r(-4,-132,16,8,white,2,3)+r(34,-108,21,10,'#b3d8e7',2,3);
+const suds=many(7,i=>c(i*11-33,-104-(i%2)*6,7+i%4,'#efffff',1.5));
+function sinkFront(count,washing){
+ const stack=many(Math.min(count,5),j=>g(-78,-96-j*8,p('M-28-6H28L19 6H-19Z',j%2?'#ffbc77':white,2)+e(0,-5,21,4,'#d59a51')+e(-9,-6,5,2,'#a85a37')));
+ return both(r(-99,-68,96,64,'#7bd6c8',2.6,5)+c(-12,-41,4,white,2))+
+  r(-113,-101,226,24,white,3,6)+r(-56,-100,112,38,'#cbe4ec',2.6,8)+r(-49,-99,98,13,sky,1.7,4)+
+  r(51,-73,36,46,pink,2,4)+r(54,-40,30,6,white,0)+
+  (washing?g(33,0,faucet):faucet)+stack+(washing?line('M37-123v26','#68d5ff',7)+suds+many(5,i=>g(4+i*13,-117-(i%3)*6,
+   group(c(0,0,5+i%3,'#eafeff',1.3)+e(-2,-2,1.6,1.6,white),'class="foam" style="animation-delay:-'+i*.24+'s"'))):'');
+}
+const broom=r(-4,-124,8,94,'#ffcc69',2.6,4)+r(-6,-126,12,20,'#f79171',2,5)+
+ p('M-12-36H12L26 0Q0 6-26 0Z','#ffc859',2.5)+r(-15,-41,30,12,mint,2,4)+
+ many(5,i=>line('M'+((i-2)*4)+'-20l'+((i-2)*2)+' 20','#bd793e',1.8));
+const dirtArt=many(4,j=>g(j*23-34,j%2?9:-11,
+ r(-6,-12,13,16,'#91603b',0,6)+r(-5,6,11,7,'#91603b',0,3),1,-54+j*6))+
+ many(9,j=>e(seeds(j,8)*108-54,seeds(j,4)*46-23,2+j%3,1.7+j%3,'#ac7649'));
+
 
 // STATE
 const all=s=>[...document.querySelectorAll(s)];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const floorRoom=x=>clamp(Math.floor(x/500),0,3);
+const floorRoom=x=>clamp(Math.floor(x/500),0,lastRoom);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const storeKey='bahay-natin-v1';
+const needKeys=['eat','toilet','sleep'];
+const startingNeeds=i=>({eat:[37,81,72,94][i],toilet:[86,39,97,71][i],sleep:[89,72,51,92][i]});
+const newHome=()=>({dishes:0,dirt:null,dustIn:17});
 function initial(){
- return {selected:0,room:1,layout:[...furniture],mute:false,props:{lamp:false,tv:1,fan:false,rice:false,fridge:false,water:false},
- kids:cast.map((d,i)=>({x:[625,860,1120,1340][i],y:[415,445,403,448][i],dir:1,active:true,wear:baseLook(i),hair:starterHair[i],tone:-1}))};
+ return {home:newHome(),selected:0,room:1,layout:[...furniture],mute:false,props:{lamp:false,tv:1,fan:false,rice:false,fridge:false,water:false},
+ kids:cast.map((d,i)=>({x:[625,860,1120,1340][i],y:[415,445,403,448][i],dir:1,active:true,needs:startingNeeds(i),wear:baseLook(i),hair:starterHair[i],tone:-1}))};
 }
 let saved=true;
 function read(){
@@ -650,17 +853,32 @@ function read(){
   const s=JSON.parse(localStorage.getItem(storeKey));
   if(!s||s.kids.length!==4||!s.kids.some(k=>k.active))return clean;
   if(!Number.isInteger(s.selected)||!s.kids[s.selected]?.active||!names[s.room])return clean;
-  if(s.layout.length!==8||s.layout[5]!=='kitchen'||furniture.some(f=>!s.layout.includes(f)))return clean;
+  if(s.layout.length===8){
+   // The wash area was added before the backyard. Move existing yard contents with it.
+   s.layout.splice(6,0,'sink','bath');
+   if(s.room===3)s.room=lastRoom;
+   for(const k of s.kids)if(k.x>=1500)k.x+=500;
+  }
+  if(s.layout.length!==furniture.length||furniture.some((f,n)=>!s.layout.includes(f)||fixedSlot(n)&&s.layout[n]!==f))return clean;
+  const home=s.home||newHome();
+  s.home={
+   dishes:Number.isInteger(home.dishes)?clamp(home.dishes,0,99):0,
+   dirt:Number.isFinite(home.dirt)&&home.dirt>=90&&home.dirt<1950?home.dirt:null,
+   dustIn:Number.isFinite(home.dustIn)?clamp(home.dustIn,0,60):17
+  };
   if(![0,1,2].includes(s.props.tv))return clean;
   for(const [i,k] of s.kids.entries()){
-   // Upgrade older saves without touching existing clothing, positions or furniture.
+   const needs=startingNeeds(i);
+   for(const key of needKeys)if(Number.isFinite(k.needs?.[key]))needs[key]=clamp(k.needs[key],0,100);
+   k.needs=needs;
    if(!Number.isInteger(k.hair)||k.hair<0||k.hair>=hairstyles.length)k.hair=starterHair[i];
    if(!Number.isInteger(k.tone)||k.tone< -1||k.tone>=hairColors.length)k.tone=-1;
    if(!Number.isFinite(k.x)||!Number.isFinite(k.y)||![1,-1].includes(k.dir))return clean;
-   k.x=clamp(k.x,80,1920);k.y=clamp(k.y,baseline,469);
+   k.x=clamp(k.x,75,worldWidth-75);k.y=clamp(k.y,baseline,469);
    if(k.wear.pieces.length!==4||k.wear.tints.length!==4||
-    !k.wear.pieces.every((n,i)=>Number.isInteger(n)&&n>=0&&n<(i===3?6:10))||
+    !k.wear.pieces.every((n,i)=>Number.isInteger(n)&&n>=0&&n<(i===3?accessories.length:looks.length))||
     !k.wear.tints.every(n=>Number.isInteger(n)&&n>=-1&&n<colors.length))return clean;
+   fitCloset(i,k);
   }
   return s;
  }catch{saved=false;return clean}
@@ -685,6 +903,12 @@ function note(a,b,len=.13,delay=0,vol=.065,type='sine'){
 }
 function chime(){note(588,623);note(781,804,.19,.083)}
 const icons={
+ toilet:toiletSign,
+ eat:g(0,3,fruit,.58),
+ sleep:g(0,0,c(0,0,16,'#a88ce7',2.5)+p('M-9-6H2L-8 6H3M5-10H11L6-4H12',white,2.1)),
+ sweep:g(-6,16,broom,.285,28),
+ wash:r(-16,0,32,15,sky,2,5)+c(0,-4,13,white,2)+c(0,-4,8,'#b1eaf2',2)+c(-12,0,6,white,1.8)+c(8,5,7,white,1.8)+c(14,-12,5,'#ccfbff',1.7),
+ tidy:g(0,0,star,2),
  grid:many(4,i=>r(-17+19*(i%2),-17+19*Math.floor(i/2),15,15,ink,0,4)),
  rotate:g(0,0,r(-9,-14,18,28,white,3,4)+p('M-2 10h4','none',2.3),1,-43)+p('M-17 3Q-17 16-5 17l-4-5m4 5-6 2M17-3Q17-16 5-17l4 5m-4-5 6-2','none',3),
  sound:p('M-17-7H-10L1-16V16L-10 7H-17Z',ink)+p('M7-7Q13 0 7 7M13-13Q24 0 13 13','none',3.4),
@@ -712,23 +936,26 @@ function message(text,delay=1900){
  if(delay)toast=setTimeout(()=>$('#notice').hidden=true,delay);
 }
 function setView(x){
- camera=clamp(x,0,2000-span);
+ camera=clamp(x,0,worldWidth-span);
  el.world.setAttribute('viewBox',[camera,y0,span,height].join(' '));
- $('#left').hidden=camera<.5;$('#right').hidden=camera>1999.5-span;
+ $('#left').hidden=camera<.5;$('#right').hidden=camera>worldWidth-.5-span;
 }
 function navUpdate(){
  all('[data-room]').forEach((b,i)=>b.setAttribute('aria-pressed',state.room===i));
 }
 function navigate(i,target=null){
- state.room=clamp(i,0,3);
+ state.room=clamp(i,0,lastRoom);
  let x=(target??(state.room*500+250))-span/2;
  if(target===null&&state.room===1&&span>=940)x=1000-span/2;
  setView(x);navUpdate();
 }
 function sizeScene(){
  const ratio=el.stage.clientWidth/Math.max(1,el.stage.clientHeight);
- span=clamp(520*ratio,500,2000);
- height=clamp(span/ratio,520,1000);
+ // Reveal some roof, garden and neighboring rooms even in portrait.
+ const mobile=Math.min(el.stage.clientWidth,el.stage.clientHeight)<560;
+ const distance=mobile?608:575;
+ span=clamp(distance*ratio,mobile?618:580,worldWidth);
+ height=clamp(span/ratio,distance,1260);
  y0=-12-(height-520)*.60;
  navigate(state.room);
 }
@@ -737,9 +964,9 @@ function centerChild(i){
 }
 function renderFurniture(){
  const watching=runtime.some(a=>a.mode==='tv');
- const a={...state.props,tv:watching?state.props.tv||1:state.props.tv};
+ const a={...state.props,dishes:state.home.dishes,busy:runtime.some(a=>a.mode==='toilet'),tv:watching?state.props.tv||1:state.props.tv};
  $('#items').innerHTML=state.layout.map((id,i)=>{
-  const active=arrange&&i!==5;
+  const active=arrange&&!fixedSlot(i);
   const attr=active?'tabindex="0" role="button" aria-label="Move '+titles[furniture.indexOf(id)]+'"':'';
   const body=furnish(id,a);
   const highlight=active?r(-114,-206,228,232,i===picked?'#ffb23e80':'#fff6bb58',0,19)+
@@ -751,7 +978,7 @@ function renderFurniture(){
 }
 function drawPerson(i){
  const k=kids[i],a=runtime[i],root=$('#kid'+i);
- root.style.display=k.active?'':'none';
+ root.style.display=k.active&&a.mode!=='toilet'?'':'none';
  root.setAttribute('tabindex',k.active&&!playing&&!arrange?0:-1);
  root.setAttribute('aria-label',cast[i][0]+' · '+runtime[i].mode);
  const s=a.mode, z=scales[i], sleeping=s==='sleep',rest=['sit','eat','tv'].includes(s);
@@ -772,10 +999,22 @@ function drawPerson(i){
   }
   if(s==='tv')under=e(0,-9,64,17,'#bc6249')+e(0,-13,63,15,'#ffb868');
  }
- const symbol=({sit:heart,tv:r(-10,-7,20,13,teal,1.5,2)+r(-8,-5,16,8,sky,0)+p('M0 5v3m-4 0h8','none',1.7),eat:fruit,sleep:'<text x="-10" y="8" font-size="27" font-family="Fred" fill="#654169" stroke="none">Z</text>',water:flower})[s];
+ if(s==='wash'){
+  costume=g(-29,-136+47*z,doll,z);
+  const sleeve=cloth(k.wear,0);
+  const reach='M-53-130Q-60-100-20-104M-7-132Q10-134 10-116';
+  over=sinkFront(state.home.dishes,true)+line(reach,edge,19)+line(reach,sleeve,14)+group(g(-9,-109,c(0,0,17,white,2)+c(0,0,11,sky,1.8)+r(-4,-14,20,12,gold,1.6,4)+c(14,-9,7,cast[i][1],1.8)+c(-15,4,7,cast[i][1],1.8)),'class="scrub"');
+ }
+ if(s==='sweep'){
+  under=g(-41,-61,group(g(0,61,broom,1.04),'class="sweeping"'));
+  const grip='M'+(-16*z)+' '+(-42*z)+'L-41-60';
+  over=line(grip,edge,19)+line(grip,cloth(k.wear,0),14)+c(-41,-60,8.8,cast[i][1],2.4);
+ }
+ const onWay=s==='walk'&&a.goal?icons[a.goal.mode]:null;
+ const symbol=onWay||({sweep:icons.sweep,wash:icons.wash,sit:heart,tv:r(-10,-7,20,13,teal,1.5,2)+r(-8,-5,16,8,sky,0)+p('M0 5v3m-4 0h8','none',1.7),eat:fruit,sleep:'<text x="-10" y="8" font-size="27" font-family="Fred" fill="#654169" stroke="none">Z</text>',water:flower})[s];
  if(symbol){
-  const mark=g(0,0,symbol,s==='eat'? .44:s==='water'?1:s==='sleep'||s==='tv'?1:1.7);
-  over+=g(sleeping?-86:56,sleeping?-174:-z*111-28,group(c(0,0,21,white,2.4)+mark,'class="bubble"'));
+  const mark=g(0,0,symbol,onWay||s==='wash'||s==='sweep'? .77:s==='eat'? .44:s==='sit'?1.7:1);
+  over+=g(sleeping?-86:s==='wash'?69:56,sleeping?-174:s==='wash'?-223:-z*111-28,group(c(0,0,21,white,2.4)+mark,'class="bubble"'));
  }
  if(s==='water'){
   over+=g(-40,-47,wateringCan,1.1,-37)+many(4,j=>g(-85-j*7,-33-j*4,
@@ -790,7 +1029,7 @@ function drawPerson(i){
 }
 function position(i){
  const k=kids[i],a=runtime[i],step=a.mode==='walk'?Math.sin(a.phase):0;
- const facing=['sleep','eat','water'].includes(a.mode)?1:k.dir;
+ const facing=['sleep','eat','water','wash','sweep'].includes(a.mode)?1:k.dir;
  a.el.setAttribute('transform','translate('+k.x+' '+k.y+') scale('+facing+' 1)');
  if(a.mode==='walk'){
   const swing=reduce.matches?0:step;
@@ -821,7 +1060,7 @@ function controls(){
  $('#move').setAttribute('aria-pressed',arrange);$('#dress').disabled=$('#hair').disabled=arrange;
  $('#sound').innerHTML=icon(state.mute?'mute':'sound');
  $('#sound').setAttribute('aria-label',state.mute?'Unmute':'Mute');
- $('#activity').hidden=!playing;
+ $('#activity').hidden=$('#care').hidden=!playing;
  all('[data-person]').forEach((btn,i)=>{
   btn.setAttribute('aria-pressed',state.selected===i);
   btn.dataset.absent=!kids[i].active;
@@ -833,22 +1072,167 @@ function controls(){
 }
 
 
+// LIFE
+// Needs are comfort levels. 100 means satisfied. All timers count visible Play seconds.
+const meters={eat:'Food',toilet:'Toilet',sleep:'Sleep'};
+const durations={eat:5,toilet:4,sleep:8,wash:5,sweep:4.5};
+const drain={eat:.57,toilet:.46,sleep:.38};
+const activityNames={eat:'to the table',toilet:'to the CR',sleep:'to bed',wash:'to the sink',sweep:'to clean'};
+const isTask=mode=>Object.hasOwn(durations,mode);
+const openJob=mode=>mode==='sweep'?state.home.dirt!==null:mode==='wash'&&state.home.dishes>0;
+const jobs=()=>['wash','sweep'].filter(openJob);
+const available=i=>kids[i].active&&!isTask(runtime[i].goal?.mode);
+const owner=mode=>runtime.findIndex(a=>a.goal?.mode===mode);
+const needOrder=k=>needKeys.filter(key=>k.needs[key]<=40).sort((a,b)=>k.needs[a]-k.needs[b]);
+
+function initCare(){
+ $('#care').innerHTML=needKeys.map(key=>
+  '<button class="meter" data-need="'+key+'">'+icon(key)+'<span>'+meters[key]+
+  '</span><span class="track"><i></i></span></button>').join('')+
+  '<button id="tasks"><span>Chores</span><b></b></button>';
+ all('[data-need]').forEach(btn=>btn.onclick=()=>requestNeed(btn.dataset.need));
+ $('#tasks').onclick=()=>requestChore();
+}
+function updateCare(){
+ if(!playing)return;
+ const k=kids[state.selected],a=runtime[state.selected];
+ for(const btn of all('[data-need]')){
+  const key=btn.dataset.need,n=Math.round(k.needs[key]),on=a.goal?.mode===key||a.request===key;
+  const flag=n<=20?'low':n<=40?'soon':'good';
+  const id=n+'-'+on;
+  if(btn.dataset.id===id)continue;
+  btn.dataset.id=id;btn.dataset.level=flag;
+  btn.querySelector('i').style.width=n+'%';
+  btn.setAttribute('aria-pressed',on);
+  btn.title=meters[key]+' · '+n+'%';
+  btn.setAttribute('aria-label',btn.title);
+ }
+ const b=$('#tasks'),todo=jobs(),first=todo[0]||'tidy',count=state.home.dishes+Number(openJob('sweep'));
+ const label=[state.home.dishes+' dirty '+(state.home.dishes===1?'plate':'plates'),openJob('sweep')?'muddy floor':'clean floor'].join(', ');
+ if(b.title!==label){
+  b.title=label;b.setAttribute('aria-label','Chores, '+label);
+  b.querySelector('svg')?.remove();b.insertAdjacentHTML('afterbegin',icon(first));
+  b.querySelector('span').textContent=count?'Chores':'Clean';
+  b.querySelector('b').textContent=count||'';b.dataset.job=first;
+ }
+}
+function renderDirt(){
+ $('#mess').innerHTML=openJob('sweep')?g(state.home.dirt,430,dirtArt,1.18):'';
+}
+function requestNeed(mode){
+ if(!playing)return;
+ const i=state.selected,a=runtime[i];
+ follow=i;centerChild(i);
+ if(a.goal?.mode===mode)return;
+ a.request=mode;
+ const pending=owner(mode)!==-1||!available(i);
+ planCare();
+ if(pending)message(cast[i][0]+' will go next',1400);
+ report();note(630,790);
+}
+function requestChore(mode){
+ if(!playing)return;
+ const todo=jobs();
+ if(!todo.length){message('All clean!',1400);chime();return}
+ mode??=todo.find(m=>owner(m)<0)||todo.find(m=>owner(m)!==state.selected)||todo[0];
+ if(!openJob(mode))return;
+ let i=owner(mode);
+ if(i<0){
+  const selected=state.selected;
+  if(available(selected)&&!runtime[selected].request&&!needOrder(kids[selected]).length)startTrip(selected,taskGoal(mode));
+  else planCare();
+  i=owner(mode);
+ }
+ if(i<0){message('Everyone is busy. Cleanup is next!',1800);return}
+ chooseKid(i);
+}
+function taskGoal(mode){
+ if(mode==='sweep')return {slot:'floor',mode,x:state.home.dirt+48,y:422};
+ const id={eat:'table',sleep:'bed',toilet:'bath',wash:'sink'}[mode];
+ const slot=state.layout.indexOf(id);
+ return {slot,mode,x:spot(slot)-(mode==='eat'?35:0),y:baseline};
+}
+// A trip reserves its station until completion. Personal needs come before chores.
+// If a station is occupied, the child can idle nearby without taking another long trip.
+function planCare(){
+ const ready=runtime.map((_,i)=>i).filter(available);
+ const rank=i=>runtime[i].request?-1:Math.min(...Object.values(kids[i].needs));
+ ready.sort((a,b)=>rank(a)-rank(b));
+ for(const i of ready){
+  const a=runtime[i];
+  const list=a.request?[a.request]:needOrder(kids[i]);
+  if(!list.length)continue;
+  const mode=list.find(key=>owner(key)===-1);
+  if(mode){a.request=null;startTrip(i,taskGoal(mode))}
+ }
+ for(const mode of jobs()){
+  if(owner(mode)!==-1)continue;
+  const goal=taskGoal(mode);
+  const score=i=>Math.abs(kids[i].x-goal.x)+(runtime[i].recent||0)*30;
+  const helpers=ready.filter(i=>available(i)&&!runtime[i].request&&!needOrder(kids[i]).length);
+  helpers.sort((a,b)=>score(a)-score(b));
+  if(helpers.length)startTrip(helpers[0],goal);
+ }
+}
+function updateHome(dt){
+ const home=state.home;
+ if(home.dirt===null&&(home.dustIn-=dt)<=0){
+  const room=Math.floor(Math.random()*lastRoom);
+  home.dirt=room*500+105+Math.floor(Math.random()*235);
+  home.dustIn=0;renderDirt();
+ }
+ kids.forEach((k,i)=>{
+  if(!k.active)return;
+  const a=runtime[i];
+  a.recent=Math.max(0,(a.recent||0)-dt);
+  for(const key of needKeys){
+   if(a.mode===key){
+    const part=clamp(1-a.wait/durations[key],0,1);
+    k.needs[key]=a.start+(100-a.start)*part;
+   }else k.needs[key]=Math.max(0,k.needs[key]-dt*drain[key]*(1+i*.034));
+  }
+ });
+}
+function complete(i,mode){
+ const k=kids[i],home=state.home;
+ if(needKeys.includes(mode))k.needs[mode]=100;
+ if(mode==='eat'){
+  home.dishes=Math.min(99,home.dishes+1);
+  k.needs.toilet=Math.max(0,k.needs.toilet-7);
+  renderFurniture();
+ }else if(mode==='wash'){
+  // Plates arriving mid-wash belong to the next batch.
+  home.dishes=Math.max(0,home.dishes-runtime[i].batch);renderFurniture();
+ }else if(mode==='sweep'){
+  home.dirt=null;home.dustIn=25+Math.random()*21;renderDirt();
+ }
+ if(mode==='wash'||mode==='sweep')runtime[i].recent=30;
+ if(state.selected===i||mode==='wash'||mode==='sweep'){
+  note(659,784,.14,0,.038);note(880,988,.16,.095,.032);
+ }
+ saveGame();
+}
+
+
 // WALK
 // The walk controller is the only writer of positions in Play mode.
 // The front walkway always stays clear. Furniture carries its own activity anchor.
-const actionAt={bed:'sleep',sofa:'sit',tv:'tv',table:'eat',bench:'sit',plants:'water'};
-const verbs={idle:'resting',walk:'walking',sleep:'napping',tv:'watching TV',eat:'eating',sit:'sitting',water:'watering'};
+const actionAt={sofa:'sit',tv:'tv',bench:'sit',plants:'water'};
+const verbs={idle:'resting',walk:'walking',sleep:'napping',tv:'watching TV',eat:'eating',sit:'sitting',water:'watering',wash:'washing up',sweep:'sweeping',toilet:'in the CR'};
 const doors=new Map();
 let clock=0,frameId=0,lastFrame=0;
 function report(){
  const i=state.selected;
- const text=cast[i][0]+' · '+verbs[runtime[i].mode];
+ const a=runtime[i];
+ const action=a.mode==='walk'&&activityNames[a.goal?.mode]||verbs[a.mode];
+ const text=cast[i][0]+' · '+action;
+ updateCare();
  if($('#activity').textContent!==text)$('#activity').textContent=text;
  kids.forEach((k,j)=>{
   const pin=$('[data-person="'+j+'"] .location');
   const location=floorRoom(k.x);
   if(pin.dataset.spot!=location){
-   pin.dataset.spot=location;pin.innerHTML=icon(['bed','room','pot','tree'][location]);
+   pin.dataset.spot=location;pin.innerHTML=icon(roomIcons[location]);
    pin.parentElement.setAttribute('title',cast[j][0]+' · '+names[location]);
   }
  });
@@ -856,21 +1240,25 @@ function report(){
 function switchPose(i,mode){
  const a=runtime[i],was=a.mode;
  a.mode=mode;drawPerson(i);
- if(was==='tv'||mode==='tv')renderFurniture();
+ if(was==='tv'||mode==='tv'||was==='toilet'||mode==='toilet')renderFurniture();
  report();
 }
 function destination(i){
  const a=runtime[i],k=kids[i],room=floorRoom(k.x);
+ if(a.request||needOrder(k).length){
+  if(a.mode!=='idle')switchPose(i,'idle');
+  a.wait=.45;return;
+ }
  const options=state.layout.map((id,n)=>({slot:n,mode:actionAt[id],x:spot(n)+(id==='tv'?-55:id==='table'?-35:id==='plants'?70:0),
   y:id==='tv'?365:id==='plants'?346:baseline,room:Math.floor(n/2)}))
  .filter(v=>v.mode&&!runtime.some((other,j)=>i!==j&&other.goal?.slot===v.slot));
- const preferred=['tv','sit','eat','sleep'][i];
+ const preferred=['tv','sit','water','sit'][i];
  const first=options.find(v=>v.mode===preferred);
  const near=options.filter(v=>v.room===room&&v.slot!==a.previous);
  let goal;
- if(!a.turn&&first&&Math.abs(k.x-first.x)>28)goal=first;
+ if(!a.turn&&first&&Math.abs(k.x-first.x)>28&&Math.abs(k.x-first.x)<900)goal=first;
  else if(a.turn%3===1||!a.turn){
-  const adjacent=room===3?2:room===0?1:room+(Math.random()>.5?1:-1);
+  const adjacent=room===lastRoom?lastRoom-1:room===0?1:room+(Math.random()>.5?1:-1);
   const candidates=options.filter(v=>v.room===adjacent);
   goal=candidates[Math.floor(Math.random()*candidates.length)];
   if(!goal)goal={x:adjacent*500+235,y:385+i*20,mode:'idle'};
@@ -881,6 +1269,11 @@ function destination(i){
   goal=vacant[Math.floor(Math.random()*vacant.length)]||options.find(v=>Math.abs(k.x-v.x)>60);
  }
  if(!goal){a.wait=.75;return}
+ startTrip(i,goal);
+}
+function startTrip(i,goal){
+ const a=runtime[i],k=kids[i];
+ freeDoors(i);
  a.goal=goal;a.turn++;
  const lane=376+i*26;
  a.path=[{x:k.x,y:lane},{x:goal.x,y:lane},{x:goal.x,y:goal.y}];
@@ -892,9 +1285,9 @@ function freeDoors(i){
 function moveStep(i,dt){
  const k=kids[i],a=runtime[i],next=a.path[0];
  const dx=next.x-k.x,dy=next.y-k.y,dist=Math.hypot(dx,dy);
- const amount=Math.min(dist,dt*[91,78,85,94][i]);
+ const amount=Math.min(dist,dt*[122,105,115,126][i]);
  if(dx){
-  const boundary=clamp(Math.round(k.x/500),1,3)*500;
+  const boundary=clamp(Math.round(k.x/500),1,lastRoom)*500;
   if(Math.abs(k.x-boundary)<57){
    const owner=doors.get(boundary);
    if(owner!=null&&owner!==i)return;
@@ -910,7 +1303,9 @@ function moveStep(i,dt){
   a.path.shift();
   if(!a.path.length){
    freeDoors(i);a.previous=a.goal.slot;
-   a.wait=a.goal.mode==='idle'?1.2+Math.random()*1.5:3.1+Math.random()*2.5;
+   a.start=k.needs[a.goal.mode];
+   a.batch=state.home.dishes;
+   a.wait=durations[a.goal.mode]||(a.goal.mode==='idle'?1.2+Math.random()*1.5:3.1+Math.random()*2.5);
    switchPose(i,a.goal.mode);
    return;
   }
@@ -919,19 +1314,33 @@ function moveStep(i,dt){
 }
 function advance(dt){
  if(!playing||document.hidden||el.info.open)return;
+ const tick=clock;
  clock+=dt;
+ updateHome(dt);
+ if(tick===0||Math.floor(clock*4)!==Math.floor(tick*4))planCare();
+ if(Math.floor(clock/5)!==Math.floor(tick/5))saveGame();
  kids.forEach((k,i)=>{
   if(!k.active)return;
   const a=runtime[i];
   if(a.mode==='walk')moveStep(i,dt);
-  else if((a.wait-=dt)<=0){a.goal=null;destination(i)}
+  else if((a.wait-=dt)<=0){
+   const mode=a.mode;
+   if(isTask(mode))complete(i,mode);
+   a.goal=null;
+   if(isTask(mode)){
+    switchPose(i,'idle');a.wait=.65;
+   }else destination(i);
+  }
   else if(a.mode==='eat'){a.phase+=dt*3.9;position(i)}
  });
  sortPeople();
- if(playing&&Math.floor(10*clock)!==Math.floor(10*(clock-dt)))report();
+ if(playing&&Math.floor(4*clock)!==Math.floor(4*tick))report();
  if(follow!=null){
   const x=kids[follow].x;
-  if(x-camera<105||camera+span-x<105)setView(camera+clamp(x-camera-span/2,-dt*153,dt*153));
+  if(!drag){
+   const margin=Math.min(span*.35,240);
+   if(x-camera<margin||camera+span-x<margin)setView(camera+clamp(x-camera-span/2,-dt*185,dt*185));
+  }
   if(state.room!==floorRoom(x)){state.room=floorRoom(x);navUpdate()}
  }
 }
@@ -945,7 +1354,9 @@ function modeSwitch(){
  if(el.ward.open)el.ward.close();
  picked=null;follow=null;arrange=false;playing=!playing;
  cancelAnimationFrame(frameId);doors.clear();message('');
- runtime.forEach((a,i)=>{Object.assign(a,{mode:'idle',previous:null,turn:0,goal:null,path:[],wait:.1+i*.36,phase:0})});
+ runtime.forEach((a,i)=>{Object.assign(a,{mode:'idle',previous:null,turn:0,goal:null,request:null,path:[],wait:.1+i*.36,phase:0})});
+ clock=0;
+ if(playing&&floorRoom(kids[state.selected].x)===state.room)follow=state.selected;
  renderFurniture();renderPeople();controls();report();saveGame();
  if(playing){chime();lastFrame=performance.now();frameId=requestAnimationFrame(loop)}
  else note(539,384);
@@ -965,12 +1376,17 @@ function redress(){
  $('#ward-title').textContent=cast[i][0]+'’s closet';
  const hair=tab===5;
  $('#mirror').innerHTML=svg(child(i,w,'idle',k.hair,k.tone),'-67 -138 134 150');
+ $('#gender').textContent=gender[i]==='boy'?'Boy':'Girl';
  $('#original').textContent=hair?'Original hair':'Original outfit';
  const shades=hair?hairColors:colors;
  const tint=hair?k.tone:w.tints[tab-1];
  $('#away').disabled=kids.filter(k=>k.active).length<=1;
  $('#tabs').innerHTML=[0,5,1,2,3,4].map(j=>'<button aria-pressed="'+(j===tab)+'" data-tab="'+j+'">'+tabs[j]+'</button>').join('');
- $('#choices').innerHTML=(hair?hairstyles:tab===4?accessories:looks).map((name,j)=>{
+ const list=choicesFor(i,tab);
+ const columns=list.length<=4?list.length:Math.ceil(list.length/2);
+ $('#choices').style.gridTemplateColumns='repeat('+columns+',minmax(0,1fr))';
+ $('#choices').innerHTML=list.map(j=>{
+  const name=(hair?hairstyles:tab===4?accessories:looks)[j];
   const label=tab===0||tab>=4?name:name+' '+tabs[tab].toLowerCase();
   const chosen=hair?k.hair===j:tab===0?JSON.stringify(w)===JSON.stringify(baseLook(j)):w.pieces[tab-1]===j;
   return '<button data-item="'+j+'" aria-label="'+label+'" aria-pressed="'+chosen+'">'+sample(tab,j,i,w,k.hair,k.tone)+(tab===0||tab>=4?name:'')+'</button>';
@@ -985,6 +1401,7 @@ el.ward.addEventListener('click',ev=>{
  if(b.dataset.tab!=null){tab=+b.dataset.tab;note(608,740)}
  else if(b.dataset.item!=null){
   const n=+b.dataset.item;
+  if(!choicesFor(i,tab).includes(n))return;
   if(tab===5)k.hair=n;
   else if(!tab)k.wear=baseLook(n);
   else{w.pieces[tab-1]=n;w.tints[tab-1]=-1}
@@ -1046,7 +1463,7 @@ function organize(){
  message(arrange?'Tap two pieces to swap them':'',2200);note(445,680);
 }
 function trade(i){
- if(i===5){message('The fridge and counter stay here');return}
+ if(fixedSlot(i)){message('The kitchen and plumbing stay here');return}
  if(picked===null){picked=i;message('Choose another piece, in any room',2300);note(460,614)}
  else if(picked===i){picked=null;message('')}
  else{
@@ -1111,17 +1528,17 @@ el.world.addEventListener('pointermove',ev=>{
   else if(left>el.stage.clientWidth-30)setView(camera+8);
  }
  if(d.kind==='kid'){
-  kids[d.n].x=clamp(d.startX+pt.x-d.point.x,55,1945);
+  kids[d.n].x=clamp(d.startX+pt.x-d.point.x,75,worldWidth-75);
   kids[d.n].y=clamp(d.startY+pt.y-d.point.y,190,470);
   position(d.n);$('#people').append(runtime[d.n].el);$('#people').dataset.order='';
- }else if(d.kind==='piece'&&d.n!==5){
+ }else if(d.kind==='piece'&&!fixedSlot(d.n)){
   const next=pieceAt(pt);
-  $('#guide').innerHTML=(next!=null&&next!==5?g(spot(next),baseline,r(-112,-205,224,237,'#ffee9066',4,12)):'')+
+  $('#guide').innerHTML=(next!=null&&!fixedSlot(next)?g(spot(next),baseline,r(-112,-205,224,237,'#ffee9066',4,12)):'')+
     g(pt.x,pt.y+45,furnish(state.layout[d.n],state.props),.69,-5);
  }else{
   // World coordinates already account for camera panning and rotation.
   setView(camera+d.point.x-pt.x);
-  state.room=camera<1?0:camera>=2000-span-1?3:floorRoom(camera+span/2);navUpdate();
+  state.room=camera<1?0:camera>=worldWidth-span-1?lastRoom:floorRoom(camera+span/2);navUpdate();
  }
 });
 el.world.addEventListener('pointerup',ev=>{
@@ -1130,7 +1547,10 @@ el.world.addEventListener('pointerup',ev=>{
  drag=null;
  const pt=coords(ev);
  $('#guide').replaceChildren();
- if(!playing){
+ if(playing&&!d.moved){
+  if(state.home.dirt!==null&&Math.abs(pt.x-state.home.dirt)<85&&Math.abs(pt.y-427)<65)requestChore('sweep');
+  else if(pt.x>1500&&pt.x<1750&&pt.y>125&&pt.y<311&&state.home.dishes)requestChore('wash');
+ }else if(!playing){
   if(d.kind==='kid'){
    const k=kids[d.n];
    if(d.moved){floorPlace(d.n,k.x,k.y);note(498,389)}
@@ -1140,9 +1560,9 @@ el.world.addEventListener('pointerup',ev=>{
    }
   }else if(d.kind==='piece'){
    if(!d.moved)trade(d.n);
-   else if(d.n!==5){
+   else if(!fixedSlot(d.n)){
     const slot=pieceAt(pt);picked=null;
-    if(slot!==null&&slot!==5&&slot!==d.n){picked=d.n;trade(slot)}else renderFurniture();
+    if(slot!==null&&!fixedSlot(slot)&&slot!==d.n){picked=d.n;trade(slot)}else renderFurniture();
    }
   }else if(!d.moved&&!arrange){
    if(d.obj)interact(d.obj);
@@ -1165,7 +1585,7 @@ function setPortrait(id){
  return '<button data-person="'+id+'"><span class="face" style="--color:'+cast[id][4]+'">'+portrait(id,kids[id].hair,kids[id].tone)+'</span><span class="location" hidden></span>'+cast[id][0]+'</button>';
 }
 $('#walls').innerHTML=background();
-$('#rooms').innerHTML=names.map((n,i)=>'<button title="'+roomText[i]+'" data-room="'+i+'">'+icon(['bed','room','pot','tree'][i])+n+'</button>').join('');
+$('#rooms').innerHTML=names.map((n,i)=>'<button title="'+roomText[i]+'" data-room="'+i+'">'+icon(roomIcons[i])+n+'</button>').join('');
 $('#cast').innerHTML=many(4,setPortrait);
 $('#people').innerHTML=many(4,i=>'<g data-kid="'+i+'" id="kid'+i+'" role="button"></g>');
 all('[data-person]').forEach((btn,i)=>btn.onclick=()=>chooseKid(i));
@@ -1178,7 +1598,7 @@ for(const d of all('dialog'))d.addEventListener('click',ev=>{
  if(ev.target===d&&(ev.clientX<b.left||ev.clientX>b.right||ev.clientY<b.top||ev.clientY>b.bottom))d.close();
 });
 $('#left').innerHTML=$('#right').innerHTML=icon('next');
-$('#left').onclick=()=>visit(Math.max(0,state.room-1));$('#right').onclick=()=>visit(Math.min(3,state.room+1));
+$('#left').onclick=()=>visit(Math.max(0,state.room-1));$('#right').onclick=()=>visit(Math.min(lastRoom,state.room+1));
 if($('.library'))$('.library').innerHTML=icon('grid');
 $('#ward-play').innerHTML=icon('play')+'Play';
 $('#mode').onclick=$('#ward-play').onclick=modeSwitch;
@@ -1234,7 +1654,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 addEventListener('pagehide',()=>{cancelDrag();saveGame()});
 el.stage.addEventListener('contextmenu',ev=>ev.preventDefault());
-controls();renderFurniture();renderPeople();sizeScene();
+initCare();controls();renderFurniture();renderPeople();renderDirt();sizeScene();
 </script>
 <!-- Fredoka font license
 Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)

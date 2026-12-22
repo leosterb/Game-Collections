@@ -4,13 +4,17 @@ A touch-friendly collection of HTML5 games. The site uses static files and relat
 
 ## Bahay Natin
 
-[Bahay Natin](games/bahay-natin/index.html) is a Filipino dollhouse with a bedroom, living room, kitchen and backyard. Tap a portrait to select a child. Drag the child or tap a room and then its floor. Choose Clothes for ten complete looks, individual garments, shoes, extras and colors. Choose Hair for ten hairstyles and eight hair colors. Faces stay fixed. Each child keeps their hair when changing outfits. Original hair restores their first hairstyle and natural color. Take a break hides a child until you tap their portrait again.
+[Bahay Natin](games/bahay-natin/index.html) is a Filipino dollhouse with a bedroom, living room, kitchen, wash area with a private bathroom, and backyard. Tap a portrait to select a child. Drag the child or tap a room and then its floor. Choose Clothes for ten complete looks, individual garments, shoes, extras and colors. Choose Hair for ten hairstyles and eight hair colors. Thia, Abby and Tara use the girls’ closet. Sam uses the boys’ closet. Each has its own hairstyles and outfits, with some shared everyday basics. Faces stay fixed. Each child keeps their hair when changing outfits. Original hair restores their first hairstyle and natural color. Take a break hides a child until you tap their portrait again.
 
 Turn the screen sideways to play in landscape. On short screens the portraits and tools move to the side. If rotation is locked, tap the blue rotate button in portrait mode and tap it again to switch back.
 
-Tap the lamp, TV, electric fan, refrigerator, rice cooker or watering can. Choose Arrange to swap two pieces of furniture by tapping or dragging them. The kitchen fixtures stay together in place. The question mark opens help and a furniture reset.
+Tap the lamp, TV, electric fan, refrigerator, rice cooker or watering can. Choose Arrange to swap two pieces of furniture by tapping or dragging them. The kitchen counter, sink and bathroom stay in place. The question mark opens help and a furniture reset.
 
-Play locks editing and starts automatic walking, sitting, eating, watching TV, napping and watering the plants. The children find the furniture in its current location. Tap a portrait to follow that child, or swipe or select a room to explore freely. Edit stops everyone. Local saves preserve hair, outfits, positions, furniture and appliance settings. Reopening starts in Edit. The game includes only original cartoon art.
+Press **Play** to watch the children look after themselves. Tap a portrait to follow one child and see their Food, Toilet and Sleep meters. Full bars mean they feel comfortable. Tap a meter to send the child to the table, private bathroom or bed early. They wait their turn if a spot is busy. They also visit the garden, water plants, rest and watch TV.
+
+Every meal leaves a plate at the sink. Footprints occasionally appear on the floor. The children wash dishes and sweep automatically. Tap **Chores** to find a helper. A star means the house is clean. The sink and the door marked CR are in **Banyo**.
+
+Tap **Edit** to stop the simulation. Time pauses while help is open, the game is hidden or the browser is closed. There are no penalties. The game reopens in Edit with needs, chores, outfits, positions and furniture saved in the same browser. Older saves keep the yard layout. Any unavailable garment or hairstyle switches to that child’s matching default. The game includes only original cartoon art.
 
 ## Color Cars
 
