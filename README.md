@@ -12,7 +12,9 @@ Tap the lamp, TV, electric fan, refrigerator, rice cooker or watering can. Choos
 
 Press **Play** to watch the children look after themselves. Tap a portrait to follow one child and see their Food, Toilet and Sleep meters. Full bars mean they feel comfortable. Tap a meter to send the child to the table, private bathroom or bed early. They wait their turn if a spot is busy. They also visit the garden, water plants, rest and watch TV.
 
-Every meal leaves a plate at the sink. Footprints occasionally appear on the floor. The children wash dishes and sweep automatically. Tap **Chores** to find a helper. A star means the house is clean. The sink and the door marked CR are in **Banyo**.
+**Sam is one year old.** He toddles, plays with a rattle on his mat, eats in a high chair and naps with his teddy. Tap his **Diaper** meter for a private change in Banyo. You can find his duck bib under **Clothes → Extras**.
+
+Every meal leaves a plate at the sink. Footprints occasionally appear on the floor. The older children wash dishes and sweep automatically. If Sam is on his own, the house tidies itself after a few seconds. Tap **Chores** to find a helper. A star means the house is clean. The sink and the door marked CR are in **Banyo**.
 
 Tap **Edit** to stop the simulation. Time pauses while help is open, the game is hidden or the browser is closed. There are no penalties. The game reopens in Edit with needs, chores, outfits, positions and furniture saved in the same browser. Older saves keep the yard layout. Any unavailable garment or hairstyle switches to that child’s matching default. The game includes only original cartoon art.
 

@@ -388,6 +388,7 @@ article p{margin:0 0 .72em}article b{font-family:Fred,system-ui}
  <p><b>Move.</b> Drag a child or select one and tap the floor. Tap Arrange to move furniture. Drag one piece onto another or tap two spots to swap them, even in different rooms.</p>
  <p><b>Try things.</b> Tap the fan, TV, rice cooker, fridge, lamp or watering can. The wardrobe opens the clothes menu.</p>
  <p><b>Play.</b> Tap a portrait to follow a child. Full bars mean they feel good. They eat, use the bathroom and sleep on their own. Tap a bar to guide them sooner. If someone is busy, they wait their turn.</p>
+ <p><b>Sam is one.</b> He toddles, plays with his rattle and naps with his teddy. Tap Diaper for a private change in Banyo. The older children help with chores. If Sam plays alone, the house tidies itself or you can tap Chores.</p>
  <p><b>Help out.</b> Each meal leaves a plate by the sink in Banyo. Muddy footprints appear indoors. The children share chores. Tap the chores button to find a helper. A star means everything is clean.</p>
  <p><b>Pause.</b> Tap Edit to pause needs and chores. Time also stops when you leave the game. Use the arrow keys to explore or press Space to switch modes when the floor has focus.</p>
  <p id="storage"></p><button class="mini" id="restore">Put furniture back</button>
@@ -410,20 +411,21 @@ const white='#fffdf4',ink='#332c3b',pink='#ff9fa8',gold='#ffb837',mint='#53b9a6'
 const cast=[
  ['Thia','#eda67a','#30313c',white,'#d7e3fa','Braids, black jacket and skirt, tall boots'],
  ['Abby','#f6bf95','#fffcf5','#fff8eb','#fbe4b1','Topknot, shimmery white set, soft boots'],
- ['Sam','#ebad7f','#fffaf0','#126057','#cceee4','Short swoop, green trim and blue pants'],
+ ['Sam','#ebad7f','#fffaf0','#126057','#cceee4','One year old, soft curl, green trim and blue pants'],
  ['Tara','#f6b489','#f9949d',ink,'#ffd9dd','Waves, pink jacket and skirt, black shoes']
 ];
 const plant=g(0,0,both(p('M0 0Q-25-6-24-26Q-6-27 0 0Z','#3c9970')+p('M0-4Q-15-32-3-43Q8-37 0-4Z','#7abb55'))+p('M-14-6H14L10 15H-10Z','#e48753')+r(-16,-10,32,8,'#f9ba6d',2,2));
 
-const scales=[1.56,1.21,1.36,1.49];
+const SAM=2;
+const scales=[1.56,1.21,.98,1.49];
 const looks=['City chic','Pearl','Track team','Rose','Pambahay','Sunny day','School','Playtime','Rainy day','Pajamas','Explorer','Hoops','School','Denim','Pajamas','Filipiniana','Barong'];
 const colors=['#f5657d','#fca746','#ffda4b','#72d997','#4cbfe9','#aa92f9','#fff9df','#424159'];
 const tops=['#30313c','#fffcf5','#fffaf0','#f9949d','#6ad7ba','#ffd751','#f5f4ff','#ff8957','#ffbb1c','#b099ea','#e5aa56','#ec6853','#fffef6','#4484be','#88d9ec','#ff8996','#fffae3'];
 const bottoms=['#30313c','#fffaf0','#4e98da','#f9949d','#4385ab','#ffb853','#475485','#6d97de','#49b5ba','#9272ce','#739269','#384686','#314371','#353854','#457da9','#ad3956','#363848'];
 const shoes=['#302d3e','#fff9ef','#fffcf4','#4a3c46','#39b68d','#f58a54','#3d3341','#f45154','#ffad26','#ffd4dc','#a36438','#fdc745','#393750','#ffffff','#75d2f3','#eca753','#48372f'];
-const accessories=['None','Heart bag','Star pin','Scarf','Satchel','Bow'];
-const baseLook=n=>({pieces:[n,n,n,[0,0,0,0,2,1,4,0,3,5,4,0,0,2,0,0,0][n]],tints:[-1,-1,-1,-1]});
-const cloth=(w,k)=>colors[w.tints[k]]||[tops,bottoms,shoes,['#ffe9a1',pink,gold,'#f25e5e','#ae683d','#54c6ce']][k][w.pieces[k]];
+const accessories=['None','Heart bag','Star pin','Scarf','Satchel','Bow','Duck bib'];
+const baseLook=n=>({pieces:[n,n,n,[0,0,6,0,2,1,4,0,3,5,4,0,0,2,0,0,0][n]],tints:[-1,-1,-1,-1]});
+const cloth=(w,k)=>colors[w.tints[k]]||[tops,bottoms,shoes,['#ffe9a1',pink,gold,'#f25e5e','#ae683d','#54c6ce','#81dfea']][k][w.pieces[k]];
 const heart=p('M0 7Q-11-1-7-5Q-3-9 0-4Q3-9 7-5Q11-1 0 7Z','#f86473',1.3);
 const star=p('M0-8L3-3L9-2L5 2L6 8L0 5L-6 8L-5 2L-9-2L-3-3Z',gold,1.2);
 const flower=many(5,k=>g(0,0,c(0,-4,3,white,0),1,72*k))+c(0,0,2.5,'#ff9a2e',0);
@@ -433,7 +435,7 @@ const hairstyles=['Ponytail','Buns','Cap','Long','Bob','Braids','Swoop','Curls',
 const gender=['girl','girl','boy','girl'];
 const closets={
  girl:{clothes:[0,1,3,4,5,6,7,8,9,15],hair:[0,1,3,4,5,8,9,13,14,15],extras:[0,1,2,3,4,5]},
- boy:{clothes:[2,10,11,12,13,4,7,8,14,16],hair:[2,6,7,10,11,12,16,17,18,19],extras:[0,2,3,4]}
+ boy:{clothes:[2,10,11,12,13,4,7,8,14,16],hair:[2,6,7,10,11,12,16,17,18,19],extras:[0,2,3,4,6]}
 };
 function choicesFor(i,category){
  const choices=closets[gender[i]];
@@ -450,7 +452,11 @@ const hairNames=['Midnight','Cocoa','Auburn','Honey','Rose','Lavender','Teal','S
 function faceParts(i,style=starterHair[i],tone=-1){
  const skin=cast[i][1],hair=hairColors[tone]||(i===1?'#50312d':'#35252b');
  const shine=d=>'<path d="'+d+'" stroke="#fff3dc" stroke-opacity=".23" stroke-width="3.3"/>';
- const face='<g class="features">'+both(c(-34,-71,8,skin))+
+ const face=i===SAM?'<g class="features">'+both(c(-35,-68,7.5,skin))+
+  p('M-36-74Q-36-109 0-109Q36-109 36-74Q40-47 0-46Q-40-47-36-74Z',skin,2.6)+
+  both(e(-23,-62,8,4.7,'#f08a74')+'<g class="eyes">'+e(-15,-71,5.3,7,'#37262e')+c(-16.5,-73,2,white,0)+'</g>'+p('M-19-82q5-3 9 0','none',2))+
+  p('M-6-61Q0-59 6-61Q5-54 0-54Q-5-54-6-61Z','#a34d44',1.65)+r(-2,-60,4,3,white,0,1)+'</g>':
+  '<g class="features">'+both(c(-34,-71,8,skin))+
   r(-35,-108,70,61,skin,2.6,29)+
   both(e(-23,-65,7,3.8,'#ee8874')+'<g class="eyes">'+e(-15,-73,4.6,6.6,'#37262e')+c(-16.5,-75.5,1.7,white,0)+'</g>'+p('M-19-84q5-3 9 0','none',2))+
   p('M-5-63q5 6 10 0','none',2.3)+'</g>';
@@ -483,7 +489,7 @@ function faceParts(i,style=starterHair[i],tone=-1){
    break;
   }
   case 6:
-   front=p('M-35-69Q-47-88-32-104L-41-106Q-34-116-14-116Q-11-123-4-126L-2-119Q20-128 35-111Q49-93 35-69L28-89L19-96Q11-88-4-90L2-97Q-10-86-26-90Z',hair)+shine('M-18-108q13 1 25-7m6 0 4 1');
+   front=p('M-36-70Q-44-108-9-113Q-22-124-8-128Q2-131 5-122Q-4-126-3-119Q-1-115 9-114Q42-109 36-70L28-87Q12-89 9-99Q6-91-10-89Q-5-95-8-97Q-12-88-27-88Z',hair)+shine('M-28-98q6-7 15-8');
    break;
   case 7:
    back=p('M-35-90C-49-86-48-70-38-66Q-43-50-24-50H24Q43-50 38-66C48-70 49-86 35-90Z',hair);
@@ -580,25 +586,35 @@ function blouse(j,tint){
  j===8?r(-2,-49,4,18,white,1.4)+both(p('M-16-38l9 2','none',1.5)):
  g(0,-39,both(r(-4,-9,3,7,white,1,1))+c(0,1,6,white,1)+both(c(-2,0,.9,ink,0)),.91));
 }
+const duck=c(1,-2,4.6,gold,1.15)+p('M-6 0Q-6 6 0 6Q6 6 6 1L2 0Z',gold,1)+p('M4-3L8-2L4 0Z','#f17748',.9)+c(2,-3,1,ink,0);
 function extra(j,tint){
  return ['',p('M-13-52L17-20','none',2)+g(15,-25,r(-10,-7,20,15,tint,1.7,5)+g(0,0,heart,.65)),
  g(10,-39,p('M0-7L2-2L7-2L4 2L5 7L0 4L-5 7L-4 2L-7-2L-2-2Z',tint,1.4)),
  p('M0-46L10-28L17-33L8-48Z',tint,1.6)+r(-17,-51,34,8,tint,1.7,4),
  p('M16-52L-14-24','none',3.5)+r(-25,-31,23,17,tint,2,3)+p('M-24-26L-14-22L-3-26','none',1.5)+c(-14,-23,1.6,gold,0),
- g(0,-45,both(p('M0 0L-9-5V5Z',tint,1.5))+c(0,0,2.5,tint,1.5))][j];
+ g(0,-45,both(p('M0 0L-9-5V5Z',tint,1.5))+c(0,0,2.5,tint,1.5)),
+ p('M-14-51L-10-34Q0-25 10-34L14-51Z',tint,1.65)+g(0,-39,duck,.92)][j];
 }
 function child(i,w=baseLook(i),pose='idle',style=starterHair[i],tone=-1){
  const face=faceParts(i,style,tone);
  const [j,b,f,a]=w.pieces,skin=cast[i][1],tc=cloth(w,0),bc=cloth(w,1);
- const seated=['sit','tv','eat'].includes(pose);
+ const baby=i===SAM,playingToy=pose==='toy';
+ const seated=playingToy||['sit','tv','eat'].includes(pose);
  const legs=many(2,k=>'<g class="leg l'+k+'">'+g(k?(seated?14:10):(seated?-14:-10),seated?-21:-18,
-  r(-6,-12,12,29,skin,2,4)+leg(b,bc)+foot(f,cloth(w,2)),seated? .82:1,seated?(k?-21:21):0)+'</g>');
+  r(-6,-12,12,29,skin,2,4)+leg(b,bc)+foot(f,cloth(w,2)),seated? .82:1,seated?(k?-21:21):baby?(k?-6:6):0)+'</g>');
  const arms=many(2,k=>pose==='wash'||pose==='sweep'&&!k?'':'<g class="arm a'+k+'">'+g(k?19:-19,-44,
-  r(-5,-5,10,20,skin,2,4)+r(-6,-9,13,[4,5,6,7,10,11,12].includes(j)?13:24,tc,2,6)+c(0,14,5.8,skin,2)+
+  r(-5,-5,10,20,skin,2,4)+r(-6,-9,13,[4,5,6,7,10,11,12].includes(j)?13:24,tc,2,6)+
+  (playingToy&&k?g(0,14,rattle,1.22,116):'')+c(0,14,5.8,skin,2)+
   (j===2?r(-6,-5,6,15,'#1b644f',0,3):''),
-  1,pose==='eat'&&k?73:k?-19:19)+'</g>');
- return '<g class="doll">'+face.back+legs+arms+skirt(b,bc)+blouse(j,tc)+extra(a,cloth(w,3))+
- '<g class="head">'+face.head+'</g></g>';
+  baby? .93:1,pose==='eat'&&k?73:playingToy&&k?-71:
+  (k?-1:1)*(baby?(pose==='walk'?79:36):19))+'</g>');
+ const body=legs+arms+skirt(b,bc)+blouse(j,tc)+extra(a,cloth(w,3));
+ const head='<g class="head">'+face.head+'</g>';
+ if(baby){
+  // Keep the feet anchored and the head full size on Sam's shorter frame.
+  return '<g class="doll baby">'+g(0,10,face.back)+'<g transform="scale(1 .78)">'+body+'</g>'+g(0,10,head)+'</g>';
+ }
+ return '<g class="doll">'+face.back+body+head+'</g>';
 }
 function portrait(i,style=starterHair[i],tone=-1){
  const face=faceParts(i,style,tone);
@@ -616,7 +632,7 @@ function sample(tab,i,id,w,style,tone){
  }
  if(tab===2){const bc=tint||bottoms[i];return svg(both(g(-10,-18,leg(i,bc)))+skirt(i,bc),'-34 -56 68 68')}
  if(tab===3)return svg(both(g(-11,0,foot(i,tint||shoes[i]),1,6)),'-28 -21 56 56');
- return svg(i?extra(i,tint||cloth({pieces:[0,0,0,i],tints:[]},3)):c(0,-40,17,'none',3)+p('M-12-28L12-52','none',3),i===5?'-18 -63 36 36':'-33 -70 66 66');
+ return svg(i?extra(i,tint||cloth({pieces:[0,0,0,i],tints:[]},3)):c(0,-40,17,'none',3)+p('M-12-28L12-52','none',3),i===6?'-20 -60 40 40':i===5?'-18 -63 36 36':'-33 -70 66 66');
 }
 
 
@@ -832,6 +848,17 @@ const dirtArt=many(4,j=>g(j*23-34,j%2?9:-11,
  r(-6,-12,13,16,'#91603b',0,6)+r(-5,6,11,7,'#91603b',0,3),1,-54+j*6))+
  many(9,j=>e(seeds(j,8)*108-54,seeds(j,4)*46-23,2+j%3,1.7+j%3,'#ac7649'));
 
+// Sam's play mat, plush bear, rattle and booster seat are drawn in his local space.
+const teddy=both(c(-13,-19,7,'#c98455',2)+c(-13,-19,3.5,'#ffcb91',0))+
+ r(-12,-2,24,25,'#c98455',2,10)+e(0,12,7,8,'#ffdc9d')+
+ both(c(-13,7,5.5,'#cb8853',1.9)+c(-10,19,6.6,'#cb8853',1.9)+c(-10,19,3,'#ffe0a4',0))+
+ r(-17,-23,34,28,'#db9659',2.1,13)+both(c(-7,-12,2,ink,0))+e(0,-6,7,5,cream)+e(0,-8,3,2,ink)+g(0,6,heart,.62);
+const playMat=e(0,1,84,20,'#388f88')+e(0,-2,84,19,'#7cdaca')+e(0,-2,74,15,'#fff6ce')+both(g(56,-1,star,.64));
+const rattle=r(-3,-20,6,26,'#ffcc4e',2,3)+c(0,-20,11,'#ee7665',2.2)+p('M-10-24Q0-20 10-24L10-17Q0-13-10-17Z','#ffe793',1.4)+c(-3,-26,2,white,0);
+const highChair=r(-49,-157,98,102,'#ed9756',3,22)+r(-42,-150,84,88,'#ffdb79',2,19)+both(r(-45,-98,13,24,honey,2,5));
+const diaper=r(-17,-13,34,11,white,2.4,4)+p('M-16-4H16Q15 13 0 14Q-15 13-16-4Z','#bfe8fa',2.3)+
+ both(p('M-15 1Q-6 1-7 11','none',2))+g(0,2,heart,.64);
+
 
 // STATE
 const all=s=>[...document.querySelectorAll(s)];
@@ -903,7 +930,7 @@ function note(a,b,len=.13,delay=0,vol=.065,type='sine'){
 }
 function chime(){note(588,623);note(781,804,.19,.083)}
 const icons={
- toilet:toiletSign,
+ toilet:toiletSign,diaper,
  eat:g(0,3,fruit,.58),
  sleep:g(0,0,c(0,0,16,'#a88ce7',2.5)+p('M-9-6H2L-8 6H3M5-10H11L6-4H12',white,2.1)),
  sweep:g(-6,16,broom,.285,28),
@@ -981,18 +1008,23 @@ function drawPerson(i){
  root.style.display=k.active&&a.mode!=='toilet'?'':'none';
  root.setAttribute('tabindex',k.active&&!playing&&!arrange?0:-1);
  root.setAttribute('aria-label',cast[i][0]+' · '+runtime[i].mode);
- const s=a.mode, z=scales[i], sleeping=s==='sleep',rest=['sit','eat','tv'].includes(s);
+ const baby=i===SAM,s=a.mode, z=scales[i], sleeping=s==='sleep',rest=['sit','eat','tv'].includes(s);
  const selected=!playing&&i===state.selected;
- const ring=selected?e(0,0,73,15,'#f8ffae')+e(0,0,64,11,'#fe9d26')+e(0,0,55,8,'#fff5bf'):'';
+ const ring=selected?g(0,0,e(0,0,73,15,'#f8ffae')+e(0,0,64,11,'#fe9d26')+e(0,0,55,8,'#fff5bf'),baby? .74:1):'';
  const doll=child(i,k.wear,s,k.hair,k.tone);
  let under='',over='',costume=g(0,0,doll,z);
  if(sleeping){
-  costume=g(39,-88,doll,1.12,-90);
+  costume=baby?g(11,-90,doll,z,-90):g(39,-88,doll,1.12,-90);
   over=r(-19,-115,85,62,mint,2,12)+r(-19,-116,12,64,'#b1f4d5',2,5)+g(9,-83,flower,1.7);
+  if(baby)over+=g(34,-102,teddy,.8,12);
+ }else if(s==='toy'){
+  under=playMat;
+  over=g(-48,-19,teddy,1,7);
  }else if(rest){
-  const seatY=s==='tv'?-10:-38;
+  const seatY=s==='tv'?-10:s==='eat'&&baby?-77:-38;
   costume=g(0,seatY,doll,z*.91);
   if(s==='eat'){
+   if(baby)under=highChair;
    const spoon=g(0,0,line('M20 22L-1 0',edge,6)+line('M20 22L-1 0',white,2.5)+
     e(0,0,9,5,ink)+e(0,-1,7,4,white)+c(16,16,6.6,cast[i][1],2.3));
    over=g(35,0,tableFront)+group(spoon,'class="spoon"');
@@ -1010,11 +1042,11 @@ function drawPerson(i){
   const grip='M'+(-16*z)+' '+(-42*z)+'L-41-60';
   over=line(grip,edge,19)+line(grip,cloth(k.wear,0),14)+c(-41,-60,8.8,cast[i][1],2.4);
  }
- const onWay=s==='walk'&&a.goal?icons[a.goal.mode]:null;
+ const onWay=s==='walk'&&a.goal?icons[baby&&a.goal.mode==='toilet'?'diaper':a.goal.mode]:null;
  const symbol=onWay||({sweep:icons.sweep,wash:icons.wash,sit:heart,tv:r(-10,-7,20,13,teal,1.5,2)+r(-8,-5,16,8,sky,0)+p('M0 5v3m-4 0h8','none',1.7),eat:fruit,sleep:'<text x="-10" y="8" font-size="27" font-family="Fred" fill="#654169" stroke="none">Z</text>',water:flower})[s];
  if(symbol){
   const mark=g(0,0,symbol,onWay||s==='wash'||s==='sweep'? .77:s==='eat'? .44:s==='sit'?1.7:1);
-  over+=g(sleeping?-86:s==='wash'?69:56,sleeping?-174:s==='wash'?-223:-z*111-28,group(c(0,0,21,white,2.4)+mark,'class="bubble"'));
+  over+=g(sleeping?-86:s==='wash'?69:56,sleeping?-174:s==='wash'?-223:baby&&s==='eat'?-174:-z*111-28,group(c(0,0,21,white,2.4)+mark,'class="bubble"'));
  }
  if(s==='water'){
   over+=g(-40,-47,wateringCan,1.1,-37)+many(4,j=>g(-85-j*7,-33-j*4,
@@ -1033,14 +1065,20 @@ function position(i){
  a.el.setAttribute('transform','translate('+k.x+' '+k.y+') scale('+facing+' 1)');
  if(a.mode==='walk'){
   const swing=reduce.matches?0:step;
-  a.body.setAttribute('transform','translate(0 '+(-Math.abs(swing)*4.1)+')');
+  const baby=i===SAM;
+  a.body.setAttribute('transform','translate(0 '+(-Math.abs(swing)*(baby?2.6:4.1))+') rotate('+(baby?3.2*swing:0)+')');
   for(let n=0;n<4;n++){
    const side=n%2?1:-1;
-   a.limbs[n].setAttribute('transform','rotate('+(n<2?22:-15)*side*swing+' '+side*(n<2?10:19)+' '+(n<2?-27:-47)+')');
+   const angle=n<2?(baby?15:22):(baby?-8:-15);
+   a.limbs[n].setAttribute('transform','rotate('+angle*side*swing+' '+side*(n<2?10:19)+' '+(n<2?-27:-47)+')');
   }
+ }else if(a.mode==='toy'){
+  const wave=reduce.matches?0:Math.sin(a.phase);
+  a.limbs[3].setAttribute('transform','rotate('+(wave*19)+' 19 -44)');
+  a.body.setAttribute('transform','rotate('+(wave*1.7)+')');
  }else if(a.mode==='eat'){
   const t=reduce.matches?0:(1+Math.sin(a.phase))*.5;
-  const h=63*scales[i]*.91+38;
+  const h=i===SAM?77+50*scales[i]*.91:63*scales[i]*.91+38;
   a.spoon.setAttribute('transform','translate('+(-6+t*7)+' '+(-96-(h-96)*t)+') rotate('+(t*-34)+')');
   a.limbs[3].setAttribute('transform','rotate('+(20+t*65)+' 19 -45)');
  }
@@ -1082,6 +1120,18 @@ const isTask=mode=>Object.hasOwn(durations,mode);
 const openJob=mode=>mode==='sweep'?state.home.dirt!==null:mode==='wash'&&state.home.dishes>0;
 const jobs=()=>['wash','sweep'].filter(openJob);
 const available=i=>kids[i].active&&!isTask(runtime[i].goal?.mode);
+const canHelp=i=>i!==SAM&&kids[i].active;
+const samAlone=()=>!kids.some((_,i)=>canHelp(i));
+let tidyWait=0;
+function tidyForSam(){
+ state.home.dishes=0;
+ if(openJob('sweep')){
+  state.home.dirt=null;state.home.dustIn=25+Math.random()*21;
+ }
+ tidyWait=0;
+ renderDirt();renderFurniture();updateCare();saveGame();
+ message('All tidy!',1000);chime();
+}
 const owner=mode=>runtime.findIndex(a=>a.goal?.mode===mode);
 const needOrder=k=>needKeys.filter(key=>k.needs[key]<=40).sort((a,b)=>k.needs[a]-k.needs[b]);
 
@@ -1096,6 +1146,14 @@ function initCare(){
 function updateCare(){
  if(!playing)return;
  const k=kids[state.selected],a=runtime[state.selected];
+ const diaperTime=state.selected===SAM;
+ const bathroom=$('[data-need="toilet"]');
+ const labelText=diaperTime?'Diaper':meters.toilet;
+ if(bathroom.querySelector('span').textContent!==labelText){
+  bathroom.querySelector('span').textContent=labelText;
+  bathroom.querySelector('svg').outerHTML=icon(diaperTime?'diaper':'toilet');
+  delete bathroom.dataset.id;
+ }
  for(const btn of all('[data-need]')){
   const key=btn.dataset.need,n=Math.round(k.needs[key]),on=a.goal?.mode===key||a.request===key;
   const flag=n<=20?'low':n<=40?'soon':'good';
@@ -1104,7 +1162,7 @@ function updateCare(){
   btn.dataset.id=id;btn.dataset.level=flag;
   btn.querySelector('i').style.width=n+'%';
   btn.setAttribute('aria-pressed',on);
-  btn.title=meters[key]+' · '+n+'%';
+  btn.title=(key==='toilet'?labelText:meters[key])+' · '+n+'%';
   btn.setAttribute('aria-label',btn.title);
  }
  const b=$('#tasks'),todo=jobs(),first=todo[0]||'tidy',count=state.home.dishes+Number(openJob('sweep'));
@@ -1134,12 +1192,13 @@ function requestChore(mode){
  if(!playing)return;
  const todo=jobs();
  if(!todo.length){message('All clean!',1400);chime();return}
+ if(samAlone()){tidyForSam();return}
  mode??=todo.find(m=>owner(m)<0)||todo.find(m=>owner(m)!==state.selected)||todo[0];
  if(!openJob(mode))return;
  let i=owner(mode);
  if(i<0){
   const selected=state.selected;
-  if(available(selected)&&!runtime[selected].request&&!needOrder(kids[selected]).length)startTrip(selected,taskGoal(mode));
+  if(canHelp(selected)&&available(selected)&&!runtime[selected].request&&!needOrder(kids[selected]).length)startTrip(selected,taskGoal(mode));
   else planCare();
   i=owner(mode);
  }
@@ -1169,13 +1228,18 @@ function planCare(){
   if(owner(mode)!==-1)continue;
   const goal=taskGoal(mode);
   const score=i=>Math.abs(kids[i].x-goal.x)+(runtime[i].recent||0)*30;
-  const helpers=ready.filter(i=>available(i)&&!runtime[i].request&&!needOrder(kids[i]).length);
+  const helpers=ready.filter(i=>canHelp(i)&&available(i)&&!runtime[i].request&&!needOrder(kids[i]).length);
   helpers.sort((a,b)=>score(a)-score(b));
   if(helpers.length)startTrip(helpers[0],goal);
  }
 }
 function updateHome(dt){
  const home=state.home;
+ // A solo session has no older child available. The house tidies itself after a short delay.
+ if(samAlone()&&(home.dishes||openJob('sweep'))){
+  tidyWait+=dt;
+  if(tidyWait>=9)tidyForSam();
+ }else tidyWait=0;
  if(home.dirt===null&&(home.dustIn-=dt)<=0){
   const room=Math.floor(Math.random()*lastRoom);
   home.dirt=room*500+105+Math.floor(Math.random()*235);
@@ -1189,7 +1253,7 @@ function updateHome(dt){
    if(a.mode===key){
     const part=clamp(1-a.wait/durations[key],0,1);
     k.needs[key]=a.start+(100-a.start)*part;
-   }else k.needs[key]=Math.max(0,k.needs[key]-dt*drain[key]*(1+i*.034));
+   }else k.needs[key]=Math.max(0,k.needs[key]-dt*drain[key]*(i===SAM&&key==='sleep'?1.38:1+i*.034));
   }
  });
 }
@@ -1224,7 +1288,9 @@ let clock=0,frameId=0,lastFrame=0;
 function report(){
  const i=state.selected;
  const a=runtime[i];
- const action=a.mode==='walk'&&activityNames[a.goal?.mode]||verbs[a.mode];
+ const changing=a.mode==='toilet'||a.mode==='walk'&&a.goal?.mode==='toilet';
+ const action=i===SAM&&changing?'diaper time':a.mode==='toy'?'playing':
+   a.mode==='walk'&&(activityNames[a.goal?.mode]||(i===SAM?'toddling':''))||verbs[a.mode];
  const text=cast[i][0]+' · '+action;
  updateCare();
  if($('#activity').textContent!==text)$('#activity').textContent=text;
@@ -1249,10 +1315,17 @@ function destination(i){
   if(a.mode!=='idle')switchPose(i,'idle');
   a.wait=.45;return;
  }
+ // Sam sits on his play mat between short trips, leaving the furniture free.
+ if(i===SAM&&a.turn%2===0){
+  const free=[110,236,388].map(x=>room*500+x)
+   .filter(x=>kids.every((o,j)=>j===i||!o.active||Math.abs(o.x-x)>99));
+  const x=free.find(x=>Math.abs(x-k.x)>66)??free[0]??room*500+240;
+  startTrip(i,{x,y:436,mode:'toy'});return;
+ }
  const options=state.layout.map((id,n)=>({slot:n,mode:actionAt[id],x:spot(n)+(id==='tv'?-55:id==='table'?-35:id==='plants'?70:0),
   y:id==='tv'?365:id==='plants'?346:baseline,room:Math.floor(n/2)}))
- .filter(v=>v.mode&&!runtime.some((other,j)=>i!==j&&other.goal?.slot===v.slot));
- const preferred=['tv','sit','water','sit'][i];
+ .filter(v=>v.mode&&(i!==SAM||v.mode==='sit')&&!runtime.some((other,j)=>i!==j&&other.goal?.slot===v.slot));
+ const preferred=['tv','sit','toy','sit'][i];
  const first=options.find(v=>v.mode===preferred);
  const near=options.filter(v=>v.room===room&&v.slot!==a.previous);
  let goal;
@@ -1285,7 +1358,7 @@ function freeDoors(i){
 function moveStep(i,dt){
  const k=kids[i],a=runtime[i],next=a.path[0];
  const dx=next.x-k.x,dy=next.y-k.y,dist=Math.hypot(dx,dy);
- const amount=Math.min(dist,dt*[122,105,115,126][i]);
+ const amount=Math.min(dist,dt*[122,105,86,126][i]);
  if(dx){
   const boundary=clamp(Math.round(k.x/500),1,lastRoom)*500;
   if(Math.abs(k.x-boundary)<57){
@@ -1296,7 +1369,7 @@ function moveStep(i,dt){
   k.dir=dx<0?-1:1;
  }
  if(dist>.01){
-  k.x+=dx*amount/dist;k.y+=dy*amount/dist;a.phase+=amount*.139;
+  k.x+=dx*amount/dist;k.y+=dy*amount/dist;a.phase+=amount*(i===SAM? .19:.139);
  }
  if(dist<=amount+.01){
   k.x=next.x;k.y=next.y;
@@ -1305,7 +1378,7 @@ function moveStep(i,dt){
    freeDoors(i);a.previous=a.goal.slot;
    a.start=k.needs[a.goal.mode];
    a.batch=state.home.dishes;
-   a.wait=durations[a.goal.mode]||(a.goal.mode==='idle'?1.2+Math.random()*1.5:3.1+Math.random()*2.5);
+   a.wait=a.goal.mode==='toy'?6.5:durations[a.goal.mode]||(a.goal.mode==='idle'?1.2+Math.random()*1.5:3.1+Math.random()*2.5);
    switchPose(i,a.goal.mode);
    return;
   }
@@ -1331,7 +1404,7 @@ function advance(dt){
     switchPose(i,'idle');a.wait=.65;
    }else destination(i);
   }
-  else if(a.mode==='eat'){a.phase+=dt*3.9;position(i)}
+  else if(a.mode==='eat'||a.mode==='toy'){a.phase+=dt*(a.mode==='toy'?5.7:3.9);position(i)}
  });
  sortPeople();
  if(playing&&Math.floor(4*clock)!==Math.floor(4*tick))report();
@@ -1376,7 +1449,7 @@ function redress(){
  $('#ward-title').textContent=cast[i][0]+'’s closet';
  const hair=tab===5;
  $('#mirror').innerHTML=svg(child(i,w,'idle',k.hair,k.tone),'-67 -138 134 150');
- $('#gender').textContent=gender[i]==='boy'?'Boy':'Girl';
+ $('#gender').textContent=i===SAM?'Boy · 1 year old':gender[i]==='boy'?'Boy':'Girl';
  $('#original').textContent=hair?'Original hair':'Original outfit';
  const shades=hair?hairColors:colors;
  const tint=hair?k.tone:w.tints[tab-1];
