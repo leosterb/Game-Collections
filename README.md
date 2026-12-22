@@ -4,11 +4,13 @@ A touch-friendly collection of HTML5 games. The site uses static files and relat
 
 ## Bahay Natin
 
-[Bahay Natin](games/bahay-natin/index.html) is a Filipino dollhouse with a bedroom, living room, kitchen and backyard. Tap a portrait to select a child. Drag the child or tap a room and then its floor. Choose Clothes for ten complete looks, individual garments, shoes, extras and colors. The original faces and hair stay fixed. Take a break hides a child until you tap their portrait again.
+[Bahay Natin](games/bahay-natin/index.html) is a Filipino dollhouse with a bedroom, living room, kitchen and backyard. Tap a portrait to select a child. Drag the child or tap a room and then its floor. Choose Clothes for ten complete looks, individual garments, shoes, extras and colors. Choose Hair for ten hairstyles and eight hair colors. Faces stay fixed. Each child keeps their hair when changing outfits. Original hair restores their first hairstyle and natural color. Take a break hides a child until you tap their portrait again.
+
+Turn the screen sideways to play in landscape. On short screens the portraits and tools move to the side. If rotation is locked, tap the blue rotate button in portrait mode and tap it again to switch back.
 
 Tap the lamp, TV, electric fan, refrigerator, rice cooker or watering can. Choose Arrange to swap two pieces of furniture by tapping or dragging them. The kitchen fixtures stay together in place. The question mark opens help and a furniture reset.
 
-Play locks editing and starts automatic walking, sitting, eating, watching TV, napping and watering the plants. The children find the furniture in its current location. Tap a portrait to follow that child, or swipe or select a room to explore freely. Edit stops everyone. Local saves preserve outfits, positions, furniture and appliance settings. Reopening starts in Edit. The game includes only original cartoon art.
+Play locks editing and starts automatic walking, sitting, eating, watching TV, napping and watering the plants. The children find the furniture in its current location. Tap a portrait to follow that child, or swipe or select a room to explore freely. Edit stops everyone. Local saves preserve hair, outfits, positions, furniture and appliance settings. Reopening starts in Edit. The game includes only original cartoon art.
 
 ## Color Cars
 
