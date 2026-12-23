@@ -4,6 +4,10 @@ A touch-friendly collection of HTML5 games. The site uses static files and relat
 
 ## Bahay Natin
 
+**[Download the Android APK](https://raw.githubusercontent.com/leosterb/Game-Collections/main/downloads/Bahay-Natin-Android.apk)** · Test build 1.0.1 · Android 8.0 or later
+
+The APK installed on an Android 15 emulator, but WebView crashed during startup. Gameplay on a phone is still unverified. You can also [play in your browser](https://leosterb.github.io/Game-Collections/games/bahay-natin/). The app and browser keep separate saves.
+
 [Bahay Natin](games/bahay-natin/index.html) is a Filipino dollhouse with a bedroom, living room, kitchen, wash area with a private bathroom, and backyard. Tap a portrait to select a child. Drag the child or tap a room and then its floor. Choose Clothes for ten complete looks, individual garments, shoes, extras and colors. Choose Hair for ten hairstyles and eight hair colors. Thia, Abby and Tara use the girls’ closet. Sam uses the boys’ closet. Each has its own hairstyles and outfits, with some shared everyday basics. Faces stay fixed. Each child keeps their hair when changing outfits. Original hair restores their first hairstyle and natural color. Take a break hides a child until you tap their portrait again.
 
 Turn the screen sideways to play in landscape. On short screens the portraits and tools move to the side. If rotation is locked, tap the blue rotate button in portrait mode and tap it again to switch back.
