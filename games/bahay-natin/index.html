@@ -526,7 +526,7 @@ article p{margin:0 0 .72em}article b{font-family:Fred,system-ui}
 
 
 /* A single action bar takes the place of the normal footer in both layouts. */
-.choosing footer>:not(#tray),.away #world>:not(#street,#neighbors,#event),.away .edge,.busy .edge,.stowed{display:none!important}
+.choosing footer>:not(#tray),.away #world>:not(#street,#neighbors,#event,#gains),.away .edge,.busy .edge,.stowed{display:none!important}
 .busy #rooms{pointer-events:none;opacity:.66}
 .away #world #walls{display:block!important;visibility:hidden}
 .away #stage{background:#8adff8}
@@ -621,10 +621,98 @@ article p{margin:0 0 .72em}article b{font-family:Fred,system-ui}
 }
 @media(prefers-reduced-motion:no-preference){
  .movieKid{animation:enjoy 2.2s ease-in-out infinite}
- .secondReel{animation:films 12s steps(1) infinite}
+ .secondReel{animation:films 15s steps(1) infinite}
  .waiting .head{animation:nod 2.3s ease-in-out infinite alternate}
  @keyframes enjoy{0%,80%,100%{transform:rotate(-3deg)}85%,94%{transform:translateY(-6px) rotate(3deg)}90%{transform:translateY(0)}}
  @keyframes films{0%,75%{opacity:0}35%{opacity:1}}
+}
+
+
+/* The family can be checked from home, on a trip or during a task. */
+#daybar #bag{background:#ffdbb1}
+#daybar #status{background:#fffefa}
+#daybar #status[aria-expanded=true]{background:#abedd4}
+#daybar{max-width:98%;z-index:3}
+.playing #daybar button{padding-inline:.48em}
+#check,#reading{position:absolute;top:60px;left:50%;translate:-50%;padding:12px 15px;border:2.5px solid var(--ink);border-radius:20px;background:#fffaf0;box-shadow:0 4px #37283d,0 8px 22px #673d3433;max-width:96%;max-height:calc(100% - 73px);overflow-y:auto}
+#check{width:390px;z-index:5}
+#reading{width:min(90%,600px);background:#fff8db;text-align:center;line-height:1.24;z-index:2}
+#reading strong{color:#79529d;font-size:clamp(14px,1.5cqw,19px)}
+#reading small{background:#f9dc96;border-radius:20px;padding:3px 10px;margin-left:10px;font-size:14px}
+#reading p{margin-top:.28em;font-size:clamp(17px,2cqw,24px)}
+#checkKids,.statusTop{display:flex;align-items:center;gap:6px}
+#checkKids{margin-right:auto}
+#check button{border:2px solid var(--ink);background:#fde2d7;box-shadow:0 2px var(--ink);border-radius:50%;width:clamp(32px,10.8cqw,45px);height:auto;aspect-ratio:1;overflow:hidden}
+#check button[aria-pressed=true]{background:#92edba;outline:3px solid #ffb449}
+#check #pause{background:#ffdf92;width:auto;aspect-ratio:auto;padding:.6em .7em;border-radius:30px;font-size:clamp(12px,3.1cqw,16px)}
+#check #pause svg,#check #dismiss svg{width:1.2em;height:1.2em}
+#checkName{display:block;margin:12px 0 6px;text-align:center;font-size:18px}
+#checkStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 11px;font-size:14px}
+#checkStats span{float:right;color:#68505a}
+#checkStats .track{margin-top:3px;height:10px}
+#checkStats [data-stat=health] .track i{background:#f98399}
+.paused #world *{animation-play-state:paused!important}
+.paused #check #pause{background:#97ebc0}
+.paused #stage{box-shadow:inset 0 0 0 4px #ffbb55}
+#tray #bagWho{overflow:hidden;background:#a9e1fe}
+#tray.back #bagWho svg{rotate:0deg}
+#shopGrid.shopFood em{display:block;font-style:normal;font-size:.78em;margin-top:.28em}
+#shopGrid.shopFood small{padding-inline:6px}
+#shopGrid.shopFood svg{width:clamp(36px,6cqw,66px)}
+#shopGrid.shopFood button{gap:1px}
+@container (max-width:750px){
+ .playing #daybar button{font-size:clamp(11px,2.91cqw,15px);padding-inline:.28em;gap:.08em}
+ .playing #daybar{gap:.85cqw}
+ .playing:not(.away):not(.busy) #daybar :is(#together,#town,#paws,#bag){font-size:clamp(10px,2.72cqw,14px);width:11.35cqw;padding:2px;flex-shrink:0;flex-direction:column;justify-content:center;border-radius:14px}
+ .playing:not(.away):not(.busy) #daybar :is(#together,#town,#paws,#bag) svg{width:clamp(19px,5.5cqw,30px);height:auto}
+ #shopGrid.shopFood button{font-size:clamp(12px,3.4cqw,16px)}
+ #shopTabs button{font-size:clamp(11px,2.8cqw,15px)}
+ #checkStats{font-size:clamp(11px,3.48cqw,14px)}
+ #check,#reading{padding:10px 12px}
+}
+@container (max-width:365px){
+ #check,#reading{padding:8px}
+ #checkKids,.statusTop{gap:4px}
+ #checkStats{gap:6px}
+ #tray.satchel .trayTitle b{font-size:14px}
+ #tray.satchel .opts button{font-size:10.5px}
+ #tray.satchel .opts svg{width:21px}
+}
+@container (max-height:565px) and (orientation:landscape){
+ #reading,#check{top:calc(9.4cqh + 12px);max-height:calc(100% - 10cqh - 21px);padding:7px 11px;border-radius:14px}
+ #reading{width:90%;max-width:610px}
+ #reading strong,#reading small{font-size:clamp(11px,3.6cqh,16px)}
+ #reading p{font-size:clamp(13px,4.2cqh,19px);margin-top:2px}
+ #check button{width:clamp(28px,9.8cqh,40px)}
+ #check #pause,#checkStats{font-size:clamp(11px,3.7cqh,14px)}
+ #checkName{margin:7px 0 5px;font-size:clamp(13px,4cqh,17px)}
+ #checkStats{gap:6px 12px}
+ #tray.satchel .trayTitle{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:9px;text-align:center;row-gap:4px}
+ #tray.satchel .trayTitle>div{grid-column:1/-1}
+ #tray.satchel .trayTitle button{justify-self:center}
+ #tray.satchel .opts{max-height:calc(100% - 23cqh)}
+ #tray.satchel .opts button{height:16cqh}
+ #tray.satchel .opts svg{width:6.6cqh}
+ #shopGrid.shopFood svg{width:11cqh}
+ #shopGrid.shopFood button{font-size:clamp(12px,3.4cqh,16px)}
+}
+
+@container (max-width:435px){
+ .playing #daybar button{font-size:clamp(10px,2.8cqw,13px)}
+ .playing #daybar button:has(.bigTotal) svg{width:1.25em;height:1.25em}
+ .playing #daybar .bigTotal{font-size:.92em}
+ .playing #daybar{gap:.65cqw}
+}
+@container (max-height:565px) and (orientation:landscape){
+ .playing:not(.away):not(.busy) #daybar :is(#together,#town,#paws,#bag){flex-direction:column;gap:0;border-radius:12px;font-size:clamp(9px,2.9cqh,13px);width:clamp(33px,7.5cqw,59px);padding:2px}
+ .playing:not(.away):not(.busy) #daybar :is(#together,#town,#paws,#bag) svg{width:clamp(16px,5.5cqh,26px);height:auto}
+ .playing #daybar button{font-size:clamp(10px,3.2cqh,14px);padding-inline:.25em}
+ .playing #daybar{gap:.6cqw}
+}
+@container (max-height:660px) and (orientation:portrait){
+ #reading{width:94%;padding:6px 8px;top:54px}
+ #reading p{font-size:clamp(14px,4.2cqw,16px);line-height:1.14}
+ #reading strong,#reading small{font-size:12px}
 }
 </style>
 </head>
@@ -643,7 +731,7 @@ article p{margin:0 0 .72em}article b{font-family:Fred,system-ui}
  </header>
  <section id="stage" aria-label="Dollhouse. Swipe to explore">
   <svg id="world" xmlns="http://www.w3.org/2000/svg" stroke="#392936" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round">
-   <g id="walls"></g><g id="items"></g><g id="extras"></g><g id="light" pointer-events="none"></g><g id="mess" pointer-events="none"></g><g id="people"></g><g id="pet"></g><g id="street"></g><g id="neighbors"></g><g id="event"></g><g id="spark" pointer-events="none"></g><g id="guide" pointer-events="none"></g>
+   <g id="walls"></g><g id="items"></g><g id="extras"></g><g id="light" pointer-events="none"></g><g id="mess" pointer-events="none"></g><g id="people"></g><g id="pet"></g><g id="street"></g><g id="neighbors"></g><g id="event"></g><g id="spark" pointer-events="none"></g><g id="gains" pointer-events="none"></g><g id="guide" pointer-events="none"></g>
   </svg>
   <button class="round edge" id="left" aria-label="Previous room"></button>
   <button class="round edge" id="right" aria-label="Next room"></button>
@@ -652,8 +740,15 @@ article p{margin:0 0 .72em}article b{font-family:Fred,system-ui}
    <button id="together" aria-label="Family time"></button>
    <button id="town" aria-label="Explore the neighborhood"></button>
    <button id="paws" aria-label="Pets"></button>
+   <button id="bag" hidden aria-label="Food and medicine bag"></button>
+   <button id="status" aria-controls="check" aria-expanded="false" hidden></button>
    <button id="shop" aria-label="Star shop"></button>
   </div>
+  <aside id="reading" aria-live="polite" hidden></aside>
+  <aside id="check" aria-label="Family status" hidden>
+   <div class="statusTop"><div id="checkKids"></div><button id="pause"></button><button id="dismiss" aria-label="Close status"></button></div>
+   <strong id="checkName"></strong><div id="checkStats"></div>
+  </aside>
   <div id="notice" role="status" hidden></div>
  </section>
  <footer>
@@ -687,7 +782,10 @@ article p{margin:0 0 .72em}article b{font-family:Fred,system-ui}
  <p><b>Move.</b> Drag a child or select one and tap the floor. Tap Arrange to move furniture. Drag one piece onto another or tap two spots to swap them, even in different rooms.</p>
  <p><b>Try things.</b> Tap the fan, TV, rice cooker, fridge, lamp or watering can. The wardrobe opens the clothes menu.</p>
  <p><b>Play.</b> Tap a portrait to follow a child. Full bars mean they feel good. They eat, use the bathroom and sleep on their own. Tap a bar to guide them sooner. If someone is busy, they wait their turn.</p>
- <p><b>Family time.</b> In Play, tap the sofa or TV and choose Watch movie. The children walk over and sit together. The countdown starts when everyone arrives. Let the activity finish to earn stars. Stop or Edit ends it early without a reward.</p>
+ <p><b>Status.</b> Tap Status during Play to check any child’s meters and current activity. You can pause while you look. Closing Status resumes the game. A full day takes eight minutes at home.</p>
+ <p><b>Food &amp; care.</b> In Play, open Bag and tap the portrait to switch children. Select food or medicine, buy one with stars, then choose Serve or Call nurse. The whole family shares one bag. Sleeping also restores Health. Meals at home are always available for free.</p>
+ <p><b>Church.</b> Tap Map, then Church. Choose Read together for a verse from the World English Bible. Tap Done when you finish. Your place is saved through all 50 readings.</p>
+ <p><b>Family time.</b> In Play, tap the sofa or TV and choose Watch movie. The children walk over and sit together. The countdown starts when everyone arrives. At the end, look for the stat changes above each child. Only completed activities earn stars. Stop or Edit ends it early without a reward.</p>
  <p><b>Explore.</b> Tap Map and pick a destination. When the family gets there, tap a child and choose an activity. At the playground you can also tap the slide or swing. Tap Home to return. At school, draw with a finger, then tap Done.</p>
  <p><b>Activities.</b> Tap Family for meals, cuddles, play and more. Try the toys, radio, TV, kitchen, bath, swing, hoop or garden. Pick carrots or buy them at the palengke to make soup.</p>
  <p><b>Edit.</b> Tap the clock to set the time or weather. The paw lets you adopt and name a pet. In Play, tap the paw to feed, bathe or play with your pet. Time passes on its own around the house.</p>
@@ -1231,18 +1329,170 @@ const images={beachBall,castle:g(0,18,sandIcon(),.31),heart:g(0,0,heart,2.2),hyg
  milk,dance:music,ball,blocks:g(0,8,cubes,.58),cat:g(0,19,animal('cat'),.53),dog:g(0,19,animal('dog'),.53),juice,
  garden:g(0,7,plant,.59),swing:g(0,18,swingFrame+swingSeat,.14),hoop:g(0,19,hoop,.21),fruit:mango,rice:g(0,3,bowl,.68),veggie:g(0,3,veg,.9),pan:g(0,8,burner,.49),
  water:g(0,0,wateringCan,.5),bath:g(0,10,tub,.19),bunny:g(0,5,bunny,.57),teddy:g(0,0,teddy,.77),toy:g(0,14,toyBox,.36),paint:pen,flower:c(0,0,20,mint,2)+g(0,0,flower,2.12),
- school:g(0,0,block('A',mint)),beach:sunHat,store:g(0,0,nut,.85),market:g(0,3,veg,.88),fiesta:g(0,-17,parol,.38),park:p('M-21 13Q-6 12 6-15H19V19H13V-10H9Q-5 19-21 19Z',red,2)+line('M5-17h13',teal,4),tv:g(0,0,tvPicture(1),.37),bear:g(0,0,tvPicture(2),.37)};
+ school:g(0,0,block('A',mint)),beach:sunHat,store:g(0,0,nut,.85),market:g(0,3,veg,.88),lantern:g(0,-17,parol,.38),park:p('M-21 13Q-6 12 6-15H19V19H13V-10H9Q-5 19-21 19Z',red,2)+line('M5-17h13',teal,4),tv:g(0,0,tvPicture(1),.37),bear:g(0,0,tvPicture(2),.37)};
 
+
+
+// SUPPLIES
+// The shop, the pantry and the table all use these same little illustrations.
+const bagArt=r(-17,-11,34,31,'#ffbb68',2.6,7)+p('M-8-9v-3a8 8 0 0 1 16 0v3','none',3)+g(0,5,heart,1.4);
+const careKit=r(-8,-18,16,10,white,2.5,3)+r(-19,-12,38,30,mint,2.5,6)+
+ r(-18,-9,36,10,'#a0f1d4',0,4)+c(0,3,11,white,1.6)+g(0,3,heart,1.1);
+const statusHeart=g(0,2,heart,2.5)+line('M-16 0H-6L-2-7L3 6L7-1H15',white,3);
+const friesArt=many(6,i=>g(-13+5.4*i,0,r(-2.9,-16-i%3*2,6,21,gold,1.6,2),1,(i-2.5)*5))+
+ p('M-19-6Q0 4 19-6L14 19H-14Z',red,2.4)+g(0,8,star,.95);
+const burgerArt=r(-18,6,36,12,'#ffb55b',2,6)+r(-20,1,40,10,'#96502e',2,5)+
+ p('M-17 0H18L6 9L-14 5Z','#ffd442',1.5)+p('M-17-7Q-26 5-14 2Q-8 8-3 2Q4 7 10 1Q23 8 18-7Z','#93d851',2)+
+ p('M-19-5C-18-23 18-23 19-5Q16-1-19-3Z','#ffb059',2.2)+many(5,i=>e(-10+5*i,-9-i%2*3,1.65,1,white));
+const pizzaArt=g(0,0,p('M-17-13Q0-22 17-13L0 20Z','#ffda57',2.5)+
+ p('M-17-9Q0-17 17-9Q24-11 17-16Q0-23-18-15Q-22-12-17-9Z','#f39a49',2.2)+
+ c(-6,-5,4,red,1.2)+c(6,-5,3.65,red,1.2)+c(0,6,3.6,red,1.2)+e(1,-9,1.7,2.1,leaf),1,17);
+const chocolateArt=g(0,0,r(-12,-19,24,38,'#7c453b',2.4,3)+many(4,n=>r(-10+10*n%20,-17+9*Math.floor(n/2),9,8,'#c67b54',1.5,1.7))+
+ p('M-14-2L14-6V18H-14Z','#d9e8fc',2)+p('M-14 2L14-3V19H-14Z',rose,2.2)+g(0,9,star,1),1,20);
+const bananaArt=g(0,0,p('M-17-5Q-17 0-13 6Q-6 15 7 3Q14-2 11-13L15-18L18-14L16-9Q24 12 0 17Q-19 20-20-4Z','#ffe357',2.5)+line('M-10 11Q5 16 12 3','#f5b437',2.4),1,-8);
+const noodlesArt=e(0,8,21,10,white)+e(0,9,18,7,rose)+many(4,i=>e(-10+i*6,1-i%2*5,9,8,gold))+
+ many(4,i=>line('M-15 '+(4-i*2)+'q5 -9 12 -2t15 0','#ec8934',2))+
+ g(0,-8,p('M-11 0Q-10-8 0-6Q9-9 13-1V3Q7 0 4 5Q0 7-2 1Q-12 9-11 0Z',red,1.5)+g(0,-4,leafPair(),.7));
+function leafPair(){return p('M0 1Q-10 1-10-8Q-1-9 0 1Q2-10 12-8Q10 1 0 1Z','#62b568',1.5)}
+const haloArt=p('M-14-4H14L9 19H-9Z','#b487eb',2.2)+r(-12,1,24,6,pink,0)+r(-10,10,20,5,gold,0)+
+ line('M10-6L16-18',ink,3.2)+c(0,-10,10,'#9973cb',2)+c(-10,-6,6,'#fff0bd',1.7)+c(10,-5,6,'#aef2c6',1.6)+r(-16,-5,32,6,white,2,3)+e(-3,-14,3,2,'#dec2fc');
+const chickenArt=g(0,0,p('M-4 1H4V11Q14 16 4 20L0 18Q-8 22-8 15L-4 11Z',white,2.1)+
+ p('M-8 5C-9-3-21-16-6-19Q6-22 11-14C17-5 7-3 7 5Q0 13-8 5Z','#de8040',2.3)+e(-4,-12,5,3,gold),1,42);
+const pantry={
+ riceBox:['Rice',2,g(0,3,bowl,.67),{eat:30}],
+ pizza:['Pizza',6,pizzaArt,{eat:55,fun:15}],
+ burger:['Burger',5,burgerArt,{eat:50,fun:10}],
+ fries:['Fries',3,friesArt,{eat:20,fun:15}],
+ medicine:['Medicine',8,careKit,{health:40}],
+ chocolate:['Chocolate',3,chocolateArt,{eat:10,fun:25}],
+ chicken:['Chicken',5,chickenArt,{eat:60}],
+ pasta:['Spaghetti',5,noodlesArt,{eat:50,fun:10}],
+ banana:['Banana',2,bananaArt,{eat:25}],
+ halo:['Halo-halo',4,haloArt,{eat:20,fun:25}]
+};
+const productKeys=Object.keys(pantry);
+const emptyBag=()=>Object.fromEntries(productKeys.map(id=>[id,0]));
+Object.assign(images,{bag:bagArt,status:statusHeart,health:careKit,
+ pause:r(-12,-14,9,28,ink,0,3)+r(3,-14,9,28,ink,0,3)},
+ Object.fromEntries(productKeys.map(id=>[id,pantry[id][2]])));
+
+
+
+// CHAPEL
+// A little stone church and plaza. All readings are bundled with the game.
+const bibleArt=r(-15,-18,30,36,'#8357ad',2.4,5)+r(-13,10,27,6,white,1.6,2)+
+ p('M6 13H11V21L8 18L6 21Z',red,1.4)+line('M0-11V5M-6-6H6',gold,3.5);
+const chapelArt=r(-15,0,30,19,'#ffe9a6',2.5,2)+p('M-20 1L0-14L20 1Z',red)+p('M-5 19V12A5 5 0 0 1 5 12V19Z',wood)+p('M0-21V-11M-5-18H5','none',3);
+Object.assign(images,{church:chapelArt,read:bibleArt});
+function parish(){
+ const sill='#d98f67',stone='#ffe4ac',trim='#fff7d6',roof='#e76e54';
+ const cross=g(0,0,line('M0-28V0M-10-19H10',ink,9)+line('M0-28V0M-10-19H10',gold,4.6));
+ const glass=p('M-19 4V-57A19 19 0 0 1 19-57V4Z','#74d5e5',3)+
+  p('M0-64L14-36L0-8L-14-36Z','#ae94ef',2)+line('M-19-36H19M0-75V2',ink,2)+c(0,-36,7,'#ffe77f',2)+r(-24,-1,48,8,trim,2,2);
+ const belfry=r(-48,-161,96,163,stone,3,3)+r(-38,-244,76,84,stone,3,3)+
+  p('M-27-166V-196A27 27 0 0 1 27-196V-166Z','#804745',3)+
+  g(0,-217,anim('swayPot',c(0,46,6,gold,2)+p('M-19 43Q-11 38-12 21A12 12 0 0 1 12 21Q11 36 19 43Z',gold,2.4)))+
+  r(-52,-169,104,11,sill,2,2)+r(-47,-248,94,12,trim,2,3)+p('M-51-246L0-290L51-246Z',roof,3)+g(0,-289,cross)+g(0,-44,glass);
+ const nave=r(-145,-139,290,142,stone,3)+r(-150,-154,300,17,trim,3,3)+
+  p('M-161-152L0-246L161-152Z',stone,3)+p('M-176-151L0-258L176-151L165-141L0-239L-165-141Z',roof,3)+g(0,-254,cross)+
+  g(0,-187,c(0,0,25,trim,2)+many(8,n=>g(0,0,e(0,-12,5,10,n%2?rose:aqua),1,n*45))+c(0,0,7,gold,1.7))+
+  both(g(95,-33,glass)+r(124,-138,18,140,trim,2)+r(120,-138,26,9,sill,2))+
+  p('M-56 0V-69A56 56 0 0 1 56-69V0Z',trim,3)+p('M-47 0V-69A47 47 0 0 1 47-69V0Z',wood,3)+
+  p('M0-115V1','none',3)+both(r(8,-57,30,45,sill,2,3)+c(9,-62,4,gold,1.8))+
+  r(-152,-7,304,14,trim,2,3)+r(-165,5,330,14,sill,2,3);
+ return r(0,0,640,332,'url(#sky)',0)+g(82,48,cloud)+g(544,35,daySun,1.5)+
+  r(0,182,640,150,'#f3cd92',0)+many(15,i=>c(45*i,173,48,i%2?'#6eb45c':'#88d073',0))+
+  g(320,259,nave)+g(528,252,belfry,.93)+g(-328,-27,mangoTree())+
+  bothGardens()+many(10,j=>e(j*68,310+5*(j%3),14,3,'#dda971'));
+}
+function bothGardens(){
+ return g(320,265,both(g(189,-9,plant,1.64)+g(254,0,plant,1.4)+g(210,-25,flower,1.55)+g(230,-12,flower,1.2)));
+}
+function parishActivity(j){
+ const reading=j.action==='readVerse',n=j.ids.length;
+ const pew=r(-n*63,-106,n*126,105,wood,3,12)+r(-n*63,-44,n*126,47,honey,3,10);
+ const pages=p('M0 0L-27-7V17L0 23L27 17V-7Z','#8e63b4',2)+
+  p('M0-4Q-8-11-23-11V12Q-10 12 0 17Q9 12 23 12V-11Q11-11 0-4Z',white,2)+line('M0-4V16',ink,1.7)+
+  both(line('M6-3l12-3M6 2l12-3M6 7l12-3','#c4845d',2));
+ return g(320,reading?394:368,(reading?pew:'')+j.ids.map((i,k)=>g(centered(n,k,120),reading?-34:0,
+  g(0,0,anim(reading?'waiting':'wave',actor(i,reading?'sit':'wave'),-k*.3),scales[i]*.87)+
+  (reading?g(0,i===SAM?-28:-45,anim('movieKid',pages,-k*.41),i===SAM?.68:1):g(0,-90,noteStars,.7)))).join(''));
+}
+function presentVerse(){
+ const n=state.life.verse,[reference,words]=readings[n];
+ $('#reading').hidden=false;
+ $('#reading').innerHTML='<strong>'+reference+' · WEB</strong><small>'+(n+1)+' / '+readings.length+'</small><p>'+words+'</p>';
+ $('#special').innerHTML=button('amen','Done','done','disabled');
+}
+
+
+
+// VERSES
+// World English Bible (public domain). Source: https://ebible.org/web/
+const readings=[
+ ["1 John 4:19", "We love him, because he first loved us."],
+ ["Psalm 118:24", "This is the day that Yahweh has made. We will rejoice and be glad in it!"],
+ ["Matthew 5:9", "Blessed are the peacemakers, for they shall be called children of God."],
+ ["Genesis 1:1", "In the beginning, God created the heavens and the earth."],
+ ["Psalm 56:3", "When I am afraid, I will put my trust in you."],
+ ["Luke 6:31", "As you would like people to do to you, do exactly so to them."],
+ ["1 Thessalonians 5:16", "Always rejoice."],
+ ["1 Corinthians 16:14", "Let all that you do be done in love."],
+ ["John 15:12", "This is my commandment, that you love one another, even as I have loved you."],
+ ["Psalm 119:105", "Your word is a lamp to my feet, and a light for my path."],
+ ["Matthew 5:8", "Blessed are the pure in heart, for they shall see God."],
+ ["Psalm 100:2", "Serve Yahweh with gladness. Come before his presence with singing."],
+ ["Philippians 4:13", "I can do all things through Christ who strengthens me."],
+ ["Psalm 136:1", "Give thanks to Yahweh, for he is good, for his loving kindness endures forever."],
+ ["Matthew 7:7", "Ask, and it will be given you. Seek, and you will find. Knock, and it will be opened for you."],
+ ["1 Thessalonians 5:17", "Pray without ceasing."],
+ ["Psalm 150:6", "Let everything that has breath praise Yah! Praise Yah!"],
+ ["Proverbs 3:5", "Trust in Yahweh with all your heart, and don’t lean on your own understanding."],
+ ["Psalm 34:14", "Depart from evil, and do good. Seek peace, and pursue it."],
+ ["1 John 4:11", "Beloved, if God loved us in this way, we also ought to love one another."],
+ ["Matthew 5:14", "You are the light of the world. A city located on a hill can’t be hidden."],
+ ["Psalm 46:1", "God is our refuge and strength, a very present help in trouble."],
+ ["Proverbs 16:24", "Pleasant words are a honeycomb, sweet to the soul, and health to the bones."],
+ ["Hebrews 13:8", "Jesus Christ is the same yesterday, today, and forever."],
+ ["Psalm 145:9", "Yahweh is good to all. His tender mercies are over all his works."],
+ ["John 13:35", "By this everyone will know that you are my disciples, if you have love for one another."],
+ ["Matthew 5:7", "Blessed are the merciful, for they shall obtain mercy."],
+ ["Psalm 37:3", "Trust in Yahweh, and do good. Dwell in the land, and enjoy safe pasture."],
+ ["Philippians 4:5", "Let your gentleness be known to all men. The Lord is at hand."],
+ ["Psalm 121:2", "My help comes from Yahweh, who made heaven and earth."],
+ ["1 Corinthians 13:13", "But now faith, hope, and love remain—these three. The greatest of these is love."],
+ ["Psalm 19:1", "The heavens declare the glory of God. The expanse shows his handiwork."],
+ ["Psalm 9:1", "I will give thanks to Yahweh with my whole heart. I will tell of all your marvelous works."],
+ ["Psalm 133:1", "See how good and how pleasant it is for brothers to live together in unity!"],
+ ["Psalm 147:3", "He heals the broken in heart, and binds up their wounds."],
+ ["Romans 12:15", "Rejoice with those who rejoice. Weep with those who weep."],
+ ["Psalm 4:8", "In peace I will both lay myself down and sleep, for you alone, Yahweh, make me live in safety."],
+ ["John 14:1", "Don’t let your heart be troubled. Believe in God. Believe also in me."],
+ ["1 John 3:18", "My little children, let’s not love in word only, or with the tongue only, but in deed and truth."],
+ ["Psalm 136:26", "Oh give thanks to the God of heaven, for his loving kindness endures forever."],
+ ["Ephesians 6:1", "Children, obey your parents in the Lord, for this is right."],
+ ["Psalm 100:5", "For Yahweh is good. His loving kindness endures forever, his faithfulness to all generations."],
+ ["Psalm 47:1", "Oh clap your hands, all you nations. Shout to God with the voice of triumph!"],
+ ["Psalm 63:3", "Because your loving kindness is better than life, my lips shall praise you."],
+ ["Psalm 103:8", "Yahweh is merciful and gracious, slow to anger, and abundant in loving kindness."],
+ ["Psalm 145:18", "Yahweh is near to all those who call on him, to all who call on him in truth."],
+ ["Genesis 1:3", "God said, “Let there be light,” and there was light."],
+ ["Proverbs 10:12", "Hatred stirs up strife, but love covers all wrongs."],
+ ["Psalm 119:114", "You are my hiding place and my shield. I hope in your word."],
+ ["Psalm 25:4", "Show me your ways, Yahweh. Teach me your paths."]
+];
 
 
 // RHYTHM
 // Save only durable progress. Travel, poses and shared activities restart safely in Edit.
-const freshLife=()=>({time:68,stars:6,day:1,rain:0,wet:0,owned:[],decor:[],pet:null,stock:{veg:1,mango:1,meal:0},crop:0,steps:0});
+const freshLife=()=>({time:68,stars:6,day:1,bag:emptyBag(),verse:0,rain:0,wet:0,owned:[],decor:[],pet:null,stock:{veg:1,mango:1,meal:0},crop:0,steps:0});
 function restoreLife(v){
  const out=freshLife();
  if(!v||typeof v!=='object')return out;
  for(const key of ['time','stars','day','wet','rain','crop','steps'])if(Number.isFinite(v[key]))out[key]=Math.max(0,v[key]);
  out.time%=240;
+ if(Number.isInteger(v.verse)&&v.verse>=0)out.verse=v.verse%readings.length;
+ for(const key of productKeys)if(Number.isInteger(v.bag?.[key]))out.bag[key]=clamp(v.bag[key],0,99);
  for(const k in out.stock)if(Number.isInteger(v.stock?.[k]))out.stock[k]=clamp(v.stock[k],0,99);
  for(const k of ['owned','decor'])if(Array.isArray(v[k]))out[k]=v[k].filter(n=>typeof n==='string');
  if(['cat','dog'].includes(v.pet?.type)&&typeof v.pet.name==='string')out.pet={type:v.pet.type,name:v.pet.name.slice(0,16)};
@@ -1260,6 +1510,7 @@ let skyFrame='',petX=0,petY=0,socialIn=12,cryIn=0;
 function stars(n){
  state.life.stars+=n;
  $('#points').textContent=state.life.stars;
+ $('#points').classList.toggle('bigTotal',state.life.stars>=1000);
 }
 function homeExtras(){
  const extras=[wallDetails()];
@@ -1404,7 +1655,7 @@ const startingNeeds=i=>({eat:[37,81,72,94][i],toilet:[86,39,97,71][i],sleep:[89,
 const newHome=()=>({dishes:0,dirt:null,dustIn:17});
 function initial(){
  return {life:freshLife(),home:newHome(),selected:0,room:1,layout:[...furniture],mute:false,props:{lamp:false,tv:1,fan:false,rice:false,fridge:false,water:false},
- kids:cast.map((d,i)=>({x:[625,860,1120,1340][i],y:[415,445,403,448][i],dir:1,active:true,needs:startingNeeds(i),wear:baseLook(i),hair:starterHair[i],tone:-1}))};
+ kids:cast.map((d,i)=>({x:[625,860,1120,1340][i],y:[415,445,403,448][i],dir:1,active:true,needs:startingNeeds(i),health:80,wear:baseLook(i),hair:starterHair[i],tone:-1}))};
 }
 let saved=true;
 function read(){
@@ -1433,6 +1684,7 @@ function read(){
    const needs=startingNeeds(i);
    for(const key of needKeys)if(Number.isFinite(k.needs?.[key]))needs[key]=clamp(k.needs[key],0,100);
    k.needs=needs;
+   k.health=Number.isFinite(k.health)?clamp(k.health,0,100):80;
    if(!Number.isInteger(k.hair)||k.hair<0||k.hair>=hairstyles.length)k.hair=starterHair[i];
    if(!Number.isInteger(k.tone)||k.tone< -1||k.tone>=hairColors.length)k.tone=-1;
    if(!Number.isFinite(k.x)||!Number.isFinite(k.y)||![1,-1].includes(k.dir))return clean;
@@ -1815,6 +2067,7 @@ function updateHome(dt){
   if(!k.active)return;
   const a=runtime[i];
   a.recent=Math.max(0,(a.recent||0)-dt);
+  k.health=Math.max(30,k.health-dt*.115);
   for(const key of needKeys){
    if(a.mode===key){
     const part=clamp(1-a.wait/durations[key],0,1);
@@ -1825,7 +2078,14 @@ function updateHome(dt){
 }
 function complete(i,mode){
  const k=kids[i],home=state.home;
- if(needKeys.includes(mode))k.needs[mode]=100;
+ const updates=[];
+ if(needKeys.includes(mode)){
+  updates.push([mode,100-Math.round(runtime[i].start)]);
+  k.needs[mode]=100;
+ }
+ if(mode==='sleep')updates.push(...increase(i,{health:12}));
+ if(mode==='wash'||mode==='sweep')updates.push(...increase(i,{fun:8}));
+ showGain(i,updates);
  if(runtime[i].direct===mode){
   runtime[i].direct=null;
   reward(i,mode==='wash'||mode==='sweep'?2:1);
@@ -1954,7 +2214,7 @@ function moveStep(i,dt){
    a.batch=state.home.dishes;
    a.wait=a.goal.mode==='toy'?6.5:durations[a.goal.mode]||(a.goal.mode==='idle'?1.2+Math.random()*1.5:3.1+Math.random()*2.5);
    if(a.goal.until)a.wait=Math.max(2.6,a.goal.until-clock);
-   if(['toy','dance','wave','hug','tv','water'].includes(a.goal.mode))k.needs.fun=Math.min(100,k.needs.fun+14);
+
    if(i===SAM&&a.goal.mode==='toy')soundBaby();
    switchPose(i,a.goal.mode);
    return;
@@ -1963,11 +2223,15 @@ function moveStep(i,dt){
  position(i);
 }
 function advance(dt){
- if(!playing||document.hidden||el.info.open||book.open)return;
+ if(!playing||paused||document.hidden||el.info.open||book.open)return;
+ floatGains(dt);
+ if(!$('#check').hidden)refreshStatus();
  if(job||outing){advanceAction(dt);return}
+ if(trayPage==='pantry')return;
+ // The home clock and needs advance at half speed. Walking and tasks slow more gently.
  const tick=clock;
- clock+=dt;
- tickLife(dt);updateHome(dt);
+ tickLife(dt*.5);updateHome(dt*.5);
+ dt*=.75;clock+=dt;
  if(tick===0||Math.floor(clock*4)!==Math.floor(tick*4))planCare();
  if(Math.floor(clock/5)!==Math.floor(tick/5))saveGame();
  kids.forEach((k,i)=>{
@@ -1977,6 +2241,7 @@ function advance(dt){
   else if((a.wait-=dt)<=0){
    const mode=a.mode;
    if(isTask(mode))complete(i,mode);
+   else if(['toy','dance','wave','hug','tv','water'].includes(mode))showGain(i,increase(i,{fun:14}));
    a.goal=null;
    if(isTask(mode)){
     switchPose(i,'idle');a.wait=.65;
@@ -2002,7 +2267,7 @@ function loop(now){
 }
 function modeSwitch(){
  if(book.open)return;
- cancelDrag();endSession();
+ closeStatus();clearGains();cancelDrag();endSession();
  if(el.ward.open)el.ward.close();
  picked=null;follow=null;arrange=false;playing=!playing;
  cancelAnimationFrame(frameId);doors.clear();message('');
@@ -2084,7 +2349,7 @@ el.ward.addEventListener('click',ev=>{
 
 // TOWN
 // Activity scenes use one 640 × 332 stage and a shared set of actors and props.
-const places={store:'Sari-sari store',market:'Palengke',park:'Playground',school:'School',beach:'Beach',fiesta:'Barangay fiesta'};
+const places={store:'Sari-sari store',market:'Palengke',park:'Playground',school:'School',beach:'Beach',church:'Church'};
 const placeNames=Object.keys(places);
 const trike=both(c(-49,0,18,ink)+c(-49,0,9,white,2))+p('M-66-11L-51-52H21L48-14L32 0H-41Z',red,3)+
  r(-50,-81,63,59,cream,3,6)+r(-42,-70,44,36,sky,2,4)+r(-56,-89,93,14,teal,3,6)+p('M50-4L33-54H62','none',7)+c(52,-42,10,gold)+
@@ -2099,15 +2364,15 @@ function villageRoad(){
  many(8,i=>r(i*86,207,42,4,cream,0))+anim('passing',g(0,212,trike,.75))+
  g(573,264,anim('peck',hen),1.12)+g(516,292,animal('cat'),.84);
 }
-const pantry=(v,n=4)=>many(n,k=>g(k*30,0,v,.86,k%2?9:-9));
+const shelfRow=(v,n=4)=>many(n,k=>g(k*30,0,v,.86,k%2?9:-9));
 function stall(kind){
- const shop=kind==='store',fiesta=kind==='fiesta';
+ const shop=kind==='store';
  const shelves=many(2,i=>g(38,115+i*62,r(-13,27,273,10,wood,2,3)+
-   (shop?pantry(i?milk:juice)+g(122,0,pantry(i?nut:g(0,0,bowl,.75))):g(0,8,pantry(i?veg:mango))+g(131,4,pantry(i?nut:veg)))));
+   (shop?shelfRow(i?milk:juice)+g(122,0,shelfRow(i?nut:g(0,0,bowl,.75))):g(0,8,shelfRow(i?veg:mango))+g(131,4,shelfRow(i?nut:veg)))));
  return g(13,0,r(3,55,308,245,'#9f6551',3,6)+r(13,75,288,138,'#694842',2,8)+shelves+
   r(-4,219,322,83,honey,3,6)+many(10,i=>r(5+i*31,235,24,58,wood,1.5,5))+r(-10,211,334,25,cream,3,6)+
   many(10,i=>r(i*33-9,21,33,55,i%2?white:shop?rose:mint,2,13))+r(-12,8,336,39,shop?'#fa695d':teal,3,9)+
-  g(154,36,textMark(fiesta?'Kainan':places[kind],0,27,white)));
+  g(154,36,textMark(places[kind],0,27,white)));
 }
 function plot(n,s=1){
  return g(0,0,r(-115,-18,230,41,wood,2.5,12)+r(-106,-13,212,28,'#905744',2,10)+many(4,i=>g(-76+50*i,-2,
@@ -2138,9 +2403,7 @@ function spotArt(place,act){
  if(place==='beach')return sea();
  if(place==='garden'||place==='park')return r(0,0,640,332,'url(#sky)',0)+g(167,67,cloud)+g(341,35,daySun,1.3)+g(0,10,garden(),.95)+
  g(153,0,mangoTree())+(place==='park'?g(170,273,slide)+(act==='hoops'?g(526,290,hoop,1.3):g(467,273,swingFrame+(act==='swing'?'':swingSeat))):g(492,309,anim('peck',hen),1.3));
- if(place==='fiesta')return villageRoad()+g(0,32,bunting(19,640))+g(34,18,parol,.9)+g(595,21,parol,.91)+
-   g(320,37,r(-152,-31,304,46,rose,3,14)+textMark('Maligayang Pista!',1,30,white))+
-   g(112,198,r(-95,-8,190,78,red,2.6,5)+r(-102,-18,204,21,cream,3,6)+g(0,-40,fruit,1.6)+both(g(65,-29,bowl,1.1))+g(0,33,star,2.6));
+ if(place==='church')return parish();
  if(placeNames.includes(place))return villageRoad()+stall(place)+g(565,220,taho,.9);
  const room=({cook:2,food:2,table:2,bath:3,baby:0,toy:0})[place]??1;
  return g(0,-61,interior(room),1.28)+
@@ -2148,7 +2411,7 @@ function spotArt(place,act){
  room===0?g(470,248,furnish('cabinet',{}),1.16)+g(158,251,furnish('bed',{}),1.29):g(138,234,sinkBack+sinkFront(0,false)));
 }
 function miniPlace(id){
- const scene=spotArt(id)+(id==='beach'?g(415,305,sandcastle,1.39):id==='school'?g(227,199,textMark('ABC',0,107,white)):id==='fiesta'?g(481,212,parol,1.1):'');
+ const scene=spotArt(id)+(id==='beach'?g(415,305,sandcastle,1.39):id==='school'?g(227,199,textMark('ABC',0,107,white)):'');
  return svg(scene,'0 0 640 332');
 }
 
@@ -2164,7 +2427,7 @@ function visitor(i,x,y,pose='idle',size=1,cls=''){
 function lineup(mode='wave',count=family()){
  return count.map((i,j)=>visitor(i,320+(j-(count.length-1)/2)*144,290+(j%2)*18,mode,1.09)).join('');
 }
-const foodImage=id=>({mango,veggie:veg,veggies:veg,taho:juice,juice,milk,nut,juiceDrink:juice,milkDrink:milk,fruit:mango,snack:mango}[id]||bowl);
+const foodImage=id=>pantry[id]?.[2]||({mango,veggie:veg,veggies:veg,taho:juice,juice,milk,nut,juiceDrink:juice,milkDrink:milk,fruit:mango,snack:mango}[id]||bowl);
 function feed(i,x,kind,sc){
  const baby=i===SAM,drink=['milk','milkDrink','juice','juiceDrink','taho'].includes(kind);
  const tint=cloth(dressed(i),0),height=baby?48:61;
@@ -2242,7 +2505,7 @@ function performanceArt(act){
  let art='';
  switch(act){
  case 'hug':case 'carry':case 'follow':art=togetherPose(act);break;
- case 'dance':case 'disco':art=lineup('dance')+g(309,219,noteStars,1.12)+g(329,294,anim('beat',radio),1.41);break;
+ case 'dance':art=lineup('dance')+g(309,219,noteStars,1.12)+g(329,294,anim('beat',radio),1.41);break;
  case 'wave':case 'laugh':art=lineup(act==='wave'?'wave':'hug')+g(325,199,loveBurst);if(act==='laugh')art=anim('giggle',art)+g(326,54,textMark('Ha ha ha!',0,31));break;
  case 'hide':
   art=visitor(hiddenKid,[126,318,508][secretSlot],267,'idle',.94)+many(3,j=>g(126+j*191,254,
@@ -2262,7 +2525,6 @@ function performanceArt(act){
  case 'swim':case 'castle':art=seaGame(act);break;
  case 'draw':case 'count':case 'friend':art=classGame(act);break;
  case 'swing':case 'hoops':case 'slide':art=outsideGame(act);break;
- case 'palo':art=visitor(i,383,311,'wave',1.1)+g(504,7,p('M0 0V91','none',4)+anim('swayPot',g(0,123,r(-37,-31,74,69,wood,4,21)+r(-44,-35,88,15,honey,2,6)+g(0,7,flower,1.67))))+g(421,219,anim('tapPot',r(-5,-111,12,114,gold,3,5)));break;
  case 'buyVeg':case 'buyMango':case 'browse':
   art=visitor(i,415,308,'wave',1.13)+g(470,291,anim('bubble',g(0,-41,act==='buyMango'?mango:act==='buyVeg'?veg:fruit)+r(-48,-32,96,43,'url(#weave)',3,9)+r(-51,-40,102,14,honey,2,4)));break;
  default:art=meal(act);break;
@@ -2293,7 +2555,7 @@ const prints={
  sprouts:['Leaves',g(22,22,fill('M0 7Q-18 8-16-7Q-2-6 0 7M0 7Q4-11 16-9Q18 4 0 7','#489c7f86'))]
 };
 const goods=[
- ['sofa','Ube sofa','room',6],['garland','Banderitas','fiesta',4],['sunrise','Sunrise outfit','clothes',5],
+ ['sofa','Ube sofa','room',6],['garland','Banderitas','lantern',4],['sunrise','Sunrise outfit','clothes',5],
  ['bear','Plush bunny','bunny',3],['ballToy','Beach ball','beachBall',3],['flowers','Flower pots','flower',4],
  ['starsLamp','Fairy lights','stars',5],['pictures','Family photos','heart',6]
 ];
@@ -2334,8 +2596,13 @@ function swatch(key){
 function drawShop(){
  const group=shopTab==='colors'?paints:shopTab==='patterns'?prints:null;
  const list=group?Object.entries(group).map(([key,[name]])=>[key,name,swatch(key),priceOf(key)]):goods;
- $('#shopTabs').innerHTML=[['colors','Wall colors'],['patterns','Patterns'],['things','Toys & decor']].map(([key,title])=>
+ $('#shopTabs').innerHTML=[['colors','Wall colors'],['patterns','Patterns'],['things','Toys & decor'],['supplies','Food &amp; care']].map(([key,title])=>
   '<button data-category="'+key+'" aria-pressed="'+(key===shopTab)+'">'+title+'</button>').join('');
+ if(shopTab==='supplies'){
+  $('#shopGrid').className='tiles shopFood';
+  $('#shopGrid').innerHTML=shopSupplies();
+  return;
+ }
  $('#shopGrid').className='tiles '+(group?'swatches':'');
  $('#shopGrid').innerHTML=list.map(([key,name,pic,price])=>{
   const on=group?chosenFinish(group)===key:equipped(key);
@@ -2373,11 +2640,11 @@ const actions={
  family:[['friends','Together','heart'],['table','Meals','rice'],['games','Play','ball'],['baby','Baby Sam','milk'],['garden','Garden','garden'],['bath','Bath','bath']],
  games:[['tv','Movies','tv'],['toy','Toys','toy'],['dance','Dance','dance'],['hide','Hide & seek','teddy'],['yard','Backyard','tree']],
  friends:[['movie','Watch movie','tv'],['hug','Cuddle','heart'],['wave','Wave','flower'],['laugh','Laugh','day'],['hide','Hide & seek','teddy']],
- table:[['familyMeal','Eat together','rice'],['food','Snacks','fruit'],['cook','Cook','pan']],
+ table:[['familyMeal','Eat together','rice'],['food','Snacks','fruit'],['cook','Cook','pan'],['pantry','Bag','bag']],
  tv:[['movie','Watch movie','tv'],['cars','Little car','tv'],['bears','Little bear','bear'],['hug','Cuddle','heart'],['laugh','Laugh','day']],
  dance:[['boogie','Dance','dance'],['wave','Wave','flower'],['laugh','Giggle','day']],
  baby:[['crawl','Crawl','toy'],['steps','First steps','day'],['milk','Milk','milk'],['carry','Carry','heart'],['follow','Follow','flower']],
- food:[['rice','Rice','rice'],['milkDrink','Milk','milk'],['juiceDrink','Juice','juice'],['fruit','Mango','fruit'],['plate','Soup','pan']],
+ food:[['riceBox','Rice','riceBox'],['milkDrink','Milk','milk'],['juiceDrink','Juice','juice'],['fruit','Mango','fruit'],['plate','Soup','pan']],
  cook:[['ricePot','Cook rice','rice'],['soup','Veggie soup','veggie'],['plate','Eat','pan'],['market','Market','market']],
  bath:[['bubbles','Splash!','hygiene']],
  toy:[['blocks','Stack','blocks'],['ball','Bounce','ball'],['bearToy','Teddy','teddy'],['rabbit','Bunny','bunny']],
@@ -2388,10 +2655,10 @@ const actions={
  yard:[['swing','Swing','swing'],['hoops','Shoot','hoop'],['garden','Garden','garden']],
  beach:[['swim','Swim','beach'],['castle','Build','castle']],
  school:[['count','Count','school'],['draw','Draw','paint'],['friend','Make a friend','heart']],
- fiesta:[['disco','Dance','dance'],['palo','Palayok','pot'],['familyMeal','Feast','rice']],
+ church:[['readVerse','Read together','read'],['hymn','Sing together','dance']],
  map:placeNames.map(id=>[id,places[id],id])
 };
-const weatherOptions=[['morning','Sunrise','day'],['noon','Afternoon','day'],['sunset','Sunset','fiesta'],['bedtime','Night','night'],['rain','Make rain','rain'],['clear','Clear sky','day']];
+const weatherOptions=[['morning','Sunrise','day'],['noon','Afternoon','day'],['sunset','Sunset','lantern'],['bedtime','Night','night'],['rain','Make rain','rain'],['clear','Clear sky','day']];
 function wallet(){
  stars(0);
  $('#balance').innerHTML=icon('stars')+state.life.stars;
@@ -2405,6 +2672,9 @@ function inventory(){
 }
 function say(s){$('#response').textContent=s}
 function refreshBook(){wallet();saveGame();updateCare()}
+function shopHint(){
+ return shopTab==='supplies'?'Tap to buy one. Open Bag in Play to use it.':'Mix a color and a pattern. Your decorations stay unlocked.';
+}
 function settings(id){
  if(playing||arrange||job||!['pets','shop','weather'].includes(id))return;
  hideTray();currentPage=id;
@@ -2414,7 +2684,7 @@ function settings(id){
  const l=state.life;
  if(id==='shop'){
   page.insertAdjacentHTML('afterbegin','<nav id="shopTabs"></nav><div id="shopGrid"></div>');
-  drawShop();say('Mix a color and a pattern. Your purchases stay unlocked.');
+  drawShop();say(shopHint());
  }else{
   const list=id==='weather'?weatherOptions:[['dog','Puppy','dog'],['cat','Kitten','cat']];
   page.insertAdjacentHTML('afterbegin','<div class="tiles">'+list.map(v=>button(...v)).join('')+'</div>');
@@ -2441,7 +2711,8 @@ function changeSetting(ev){
  if(!b)return;
  const id=b.dataset.do,l=state.life;
  if(currentPage==='shop'){
-  if(b.dataset.category){shopTab=b.dataset.category;drawShop();book.scrollTop=0}
+  if(b.dataset.category){shopTab=b.dataset.category;drawShop();say(shopHint());book.scrollTop=0}
+  else if(id?.startsWith('buy-'))purchase(id.slice(4));
   else if(id?.startsWith('shop-'))shopItem(id.slice(5));
  }else if(currentPage==='pets'&&['cat','dog'].includes(id))petName(id);
  else if(currentPage==='weather'&&weatherOptions.some(v=>v[0]===id)){
@@ -2461,7 +2732,10 @@ function syncBar(){
  $('#rooms').hidden=!!outing;$('#awayNav').hidden=!outing;
  $('#home').disabled=!!job;
  for(const b of all('[data-room]'))b.disabled=!!job;
- $('#together').hidden=$('#paws').hidden=!!outing;
+ $('#together').hidden=$('#paws').hidden=!!outing||!!job;
+ $('#town').hidden=!!job;
+ $('#status').hidden=!playing;
+ $('#bag').hidden=!playing||!!job||!!outing;
  document.body.classList.toggle('away',!!outing);
  document.body.classList.toggle('busy',!!job);
 }
@@ -2501,6 +2775,7 @@ function openPage(id,sub=false){
 }
 function cancelOrBack(){
  if(job){stopActivity();return}
+ if(trayPage==='pantry'&&product){product=null;renderBag();return}
  if(trail.length){
   const copy=trail.slice(),prev=copy.pop();openPage(prev);trail=copy;
   if(trail.length){$('#fold').innerHTML=icon('next');$('#fold').setAttribute('aria-label','Back');tray.className='back'}
@@ -2508,9 +2783,11 @@ function cancelOrBack(){
  else hideTray();
 }
 function pickAction(act){
- if(job||!trayPage)return;
+ if(job||!trayPage||paused)return;
+ if(trayPage==='pantry')return bagAction(act);
  const choice=menuChoices(trayPage).find(a=>a[0]===act);
  if(!choice)return;
+ if(act==='pantry'||act==='riceBox')return openBag(act==='riceBox'?act:null);
  if(trayPage==='map'||act==='market')return travel(act);
  if(Object.hasOwn(actions,act)||act==='garden')return openPage(act,true);
  beginAction(act,choice[1]);
@@ -2542,6 +2819,7 @@ function initBook(){
   const b=ev.target.closest('button');
   if(!b||b.disabled)return;
   if(b.id==='fold'||b.id==='stop')return cancelOrBack();
+  if(b.id==='bagWho')return bagAction('person');
   if(b.id==='swapKid'){const list=family();return selectVisitor(list[(list.indexOf(chosen())+1)%list.length])}
   if(job)return specialControl(b.dataset.do);
   pickAction(b.dataset.do);
@@ -2552,7 +2830,7 @@ function stopSong(){clearInterval(musicTimer)}
 function song(){
  stopSong();let n=0;
  const beat=()=>{
-  if(document.hidden)return;
+  if(document.hidden||paused||el.info.open)return;
   const f=[392,494,588,494,440,392,330,294,330,392,440,588,660,588,494,440][n++%16];
   note(f,f,.19,0,.04,'triangle');
   if(n%2)note(f/2,f/2,.29,0,.03);
@@ -2584,14 +2862,18 @@ function drawBoard(){
 // Only the completion transition may pay out or consume an ingredient.
 let job=null,outing=null;
 const films=['movie','cars','bears'];
-const groupActs=[...films,'familyMeal','boogie','wave','laugh','disco','hide'];
-const mealActs=['familyMeal','snack','taho','rice','plate','milk','milkDrink','juiceDrink','fruit'];
+const groupActs=[...films,'familyMeal','boogie','wave','laugh','hymn','readVerse','hide'];
+const mealActs=['familyMeal','snack','taho','rice','plate','milk','milkDrink','juiceDrink','fruit',...productKeys.filter(key=>key!=='medicine')];
 const charges={buyVeg:1,buyMango:1,snack:1,taho:1,buyBall:3};
-const lengthOf={movie:12,cars:10,bears:10,familyMeal:9,soup:8,ricePot:8,slide:8,swing:9,hoops:8,hide:6,draw:6,count:5,plant:5,watering:5,pick:6,buyVeg:4,buyMango:4,buyBall:4};
+const lengthOf={readVerse:8,hymn:9,movie:12,cars:10,bears:10,familyMeal:9,soup:8,ricePot:8,slide:8,swing:9,hoops:8,hide:6,draw:6,count:5,plant:5,watering:5,pick:6,buyVeg:4,buyMango:4,buyBall:4};
 const roomOf=id=>Math.floor(state.layout.indexOf(id)/2);
 const itemX=id=>spot(state.layout.indexOf(id));
 const centered=(n,index,gap)=>(index-(n-1)/2)*gap;
 function canStart(a){
+ if(productKeys.includes(a)){
+  if(!state.life.bag[a])return 'Buy one for your bag first.';
+  if(Object.keys(pantry[a][3]).every(k=>statValue(chosen(),k)>=100))return kidName(chosen())+' is all set!';
+ }
  if(state.life.stars<(charges[a]||0))return 'Play an activity to earn more stars.';
  if(a==='fruit'&&!state.life.stock.mango)return 'Find mangoes at the palengke.';
  if(a==='plate'&&!state.life.stock.meal)return 'Cook a meal first.';
@@ -2614,7 +2896,7 @@ function participants(action){
 }
 function homePlan(a,ids){
  const kitchen=['soup','ricePot'].includes(a),food=mealActs.includes(a);
- const at={crawl:'cabinet',steps:'cabinet',follow:'cabinet',carry:'cabinet',milk:'bed',bubbles:'bath',washPet:'bath',
+ const at={medicine:'bed',crawl:'cabinet',steps:'cabinet',follow:'cabinet',carry:'cabinet',milk:'bed',bubbles:'bath',washPet:'bath',
   toy:'cabinet',blocks:'cabinet',ball:'cabinet',rabbit:'cabinet',bearToy:'cabinet',swing:'bench',watering:'plants',pick:'plants',plant:'plants',fetch:'bench',feed:'kitchen'};
  const item=at[a]||(kitchen?'kitchen':food?'table':'sofa');
  const room=a==='hoops'?4:roomOf(item),mid=room*500+250;
@@ -2631,6 +2913,7 @@ function homePlan(a,ids){
   if(['crawl','steps','follow'].includes(a))px=x-145+n*102;
   if(kitchen&&i===SAM&&ids.length>1)px=x-163;
   if(['plant','watering','pick','feed','washPet','fetch','blocks'].includes(a))px=x-112;
+  if(a==='medicine')px=x-78;
   return {x:px,y};
  });
  return {x,y,room,item,scale,goals};
@@ -2671,7 +2954,7 @@ function walkHomeGroup(j){
   k.dir=goal.x<k.x?-1:1;
   runtime[i].mode='walk';drawPerson(i);
   const dist=Math.hypot(goal.x-k.x,goal.y-k.y);
-  goal.duration=clamp(dist/288,.75,4.9);
+  goal.duration=clamp(dist/218,1,6.2);
   j.duration=Math.max(j.duration,goal.duration);
  });
  renderFurniture();focusAction();
@@ -2699,7 +2982,7 @@ function moveHomeGroup(j,dt){
  sortPeople();focusAction();petMove(dt);
 }
 function beginAction(a,label){
- if(job||book.open||arrange)return;
+ if(job||paused||book.open||arrange)return;
  const error=canStart(a);if(error){message(error);return}
  const origin=trayPage;
  if(!playing)modeSwitch();
@@ -2708,15 +2991,16 @@ function beginAction(a,label){
  if(a==='hide'){
   hiddenKid=ids[Math.floor(Math.random()*ids.length)];secretSlot=Math.floor(Math.random()*3);
  }
- job={action:a,label,origin,ids,elapsed:0,phase:'approach',cameraStart:camera,seconds:lengthOf[a]||7,found:false};
+ job={action:a,label,origin,ids,elapsed:0,phase:'approach',cameraStart:camera,seconds:Math.ceil((lengthOf[a]||7)*1.25),found:false};
  if(outing)walkTownGroup(job);
  else{job.plan=homePlan(a,ids);walkHomeGroup(job)}
  beginProgress('Walking over');
  note(485,690);
 }
 function beginProgress(label){
+ clearGains();closeStatus();
  const j=job;trayPage='';trail=[];message('');
- const title=j.action==='travel'?j.label:j.label+' · '+(charges[j.action]?'Purchase':'★ '+(j.action==='pick'||j.action==='hide'?2:1));
+ const title=productKeys.includes(j.action)?kidName(j.ids[0])+' · '+j.label:j.action==='travel'?j.label:j.label+' · '+(charges[j.action]?'Purchase':'★ '+(j.action==='pick'||j.action==='hide'?2:1));
  showTray('<div id="timer"><strong></strong><div id="running"><i></i></div><span></span></div>'+
   '<div id="special"></div><button id="stop" class="mini">'+icon('close')+'Stop</button>','running');
  $('#timer strong').textContent=title;
@@ -2732,7 +3016,8 @@ function startDoing(){
  j.phase='doing';j.elapsed=0;
  if(outing)townPerformance(j);
  else homePerformance(j);
- if(a==='boogie'||a==='disco')song();
+ if(a==='boogie'||a==='hymn')song();
+ if(a==='readVerse')presentVerse();
  if(['crawl','steps','carry','laugh'].includes(a))soundBaby();
  if(a==='draw'){
   j.drew=false;drawBoard();
@@ -2743,6 +3028,7 @@ function startDoing(){
 }
 function specialControl(a){
  if(!job||job.phase!=='doing'||!a)return;
+ if(a==='amen'&&job.action==='readVerse'&&job.elapsed>=job.seconds){job.read=true;return finishActivity()}
  if(a.startsWith('spot'))return guess(+a.slice(4));
  if(job.action!=='draw')return;
  if(a==='color'){inkChoice=(inkChoice+1)%5;message('Chalk · '+['Yellow','White','Pink','Blue','Green'][inkChoice]);return}
@@ -2761,15 +3047,21 @@ function guess(n){
 }
 function finishActivity(){
  const j=job;
- if(!j||j.phase!=='doing'||j.elapsed<j.seconds)return;
+ if(paused||!j||j.phase!=='doing'||j.elapsed<j.seconds)return;
  const a=j.action,l=state.life,stock=l.stock;
+ if(a==='readVerse'&&!j.read)return;
  if(a==='draw'&&!j.drew||a==='hide'&&(!j.found||j.elapsed-j.foundAt<1.4))return;
  const error=canStart(a);
  if(error){stopActivity();message(error);return}
  // Mark settled before any state changes or button updates.
  j.phase='settled';
- let result='Ang galing!',gain=charges[a]?0:['hide','pick'].includes(a)?2:1;
+ const used=productKeys.includes(a);
+ let effects={fun:35};
+ let result='Ang galing!',gain=used||charges[a]?0:['hide','pick'].includes(a)?2:1;
  if(charges[a])stars(-charges[a]);
+ if(used){l.bag[a]--;effects=pantry[a][3];result='Feeling better!'}
+ if(a==='readVerse'){l.verse=(l.verse+1)%readings.length;result='Reading complete!'}
+ if(['buyMango','buyVeg','buyBall'].includes(a))effects={};
  if(a==='buyBall'){
   if(!has('ballToy')){l.owned.push('ballToy');l.decor.push('ballToy')}
   result='Beach ball added to Toys!';
@@ -2787,24 +3079,26 @@ function finishActivity(){
   stock.meal=Math.min(99,stock.meal+(a==='soup'?2:1));result='Ready! '+inventory();
  }
  if(a==='steps'){l.steps=Math.min(5,l.steps+1);result=l.steps===5?'Look at Sam go!':'First steps · '+l.steps+' / 5'}
- if(a==='bubbles'){kids[j.ids[0]].needs.hygiene=100;result='All clean!'}
+ if(a==='bubbles'){effects={hygiene:100,fun:15};result='All clean!'}
  if(mealActs.includes(a)){
   if(a==='fruit')stock.mango--;
   if((a==='plate'||a==='familyMeal'&&!outing)&&stock.meal)stock.meal--;
-  j.ids.forEach(i=>kids[i].needs.eat=100);
+  if(!used)effects={eat:100,fun:15};
   if(!outing)state.home.dishes=Math.min(99,state.home.dishes+j.ids.length);
   result='Sarap!';
  }
  if(a==='hide')result='Found '+kidName(hiddenKid)+'!';
- for(const i of j.ids)kids[i].needs.fun=Math.min(100,kids[i].needs.fun+35);
+ const changes=j.ids.map(i=>[i,increase(i,effects)]);
  stars(gain);
  const next=j.origin;
  clearJob();
  if(outing){renderTown();openPage(outing.id)}
  else if(next==='garden'||next==='cook')openPage(next);
- saveGame();message(result+(gain?'  +'+gain+' ★':''),1900);chime();
+ for(const [i,rows] of changes)showGain(i,rows);
+ refreshStatus();saveGame();message(result+(gain?'  +'+gain+' ★':''),1900);chime();
 }
 function resetStage(){
+ $('#reading').hidden=true;
  $('#event').replaceChildren();$('#event').removeAttribute('transform');
  $('#event').removeAttribute('class');
  $('#world').removeAttribute('data-show');
@@ -2833,6 +3127,7 @@ function stopActivity(){
  message('Stopped',900);
 }
 function endSession(){
+ clearGains();
  const wasAway=!!outing;
  outing=null;$('#street').replaceChildren();$('#neighbors').replaceChildren();
  clearJob();
@@ -2854,6 +3149,11 @@ function advanceAction(dt){
  const done=j.elapsed>=j.seconds;
  let label=Math.max(0,Math.ceil(j.seconds-j.elapsed))+'s';
  if(j.action==='hide'&&!j.found)label='Find '+kidName(hiddenKid);
+ if(j.action==='readVerse'){
+  $('#special [data-do="amen"]').disabled=!done;
+  progress(done?'Tap Done when ready':'Read · '+label,j.elapsed/j.seconds);
+  return;
+ }
  if(j.action==='draw'){
   $('#special [data-do="done"]').disabled=!j.drew||!done;
   label=done?(j.drew?'Tap Done':'Draw on the board'):'Draw · '+label;
@@ -2905,6 +3205,7 @@ function homePerformance(j){
   hideProp('hoop');
   layer.innerHTML=g(2150,426,g(116,-32,hoop,1.34)+visitor(chosen(),-109,0,'wave',1,'shoot')+g(-61,-145,anim('shootBall',ball)),.89);return;
  }
+ if(a==='medicine'){layer.innerHTML=onFloor(plan,nurseVisit());return}
  if(a==='bubbles')hideProp('bath');
  if(['feed','fetch','washPet'].includes(a))stow('#pet');
  if(mealActs.includes(a)&&a!=='milk')hideItem('table');
@@ -2945,7 +3246,7 @@ function placeBackground(id,act){
  const outskirt=school?many(30,i=>r(-880+i*93,36,84,202,'#e7ae69',0,4)):
   many(20,i=>g(i%2?-60-i*84:671+i*90,120-i%4*26,
     g(0,-78,cloud,.82)+c(0,31,75,'#77bf6e',0)+c(31,42,58,'#a2d261',0)));
- const lane=park?r(-1800,227.55,4400,306.85,'url(#lawn)',0):
+ const lane=id==='church'?'':park?r(-1800,227.55,4400,306.85,'url(#lawn)',0):
   school?r(-1800,238,4400,100,'url(#wood)',0):
   seaSide?'':r(-1800,189,4400,45,'#b38f88',0)+many(45,i=>r(-1720+i*86,207,42,4,cream,0));
  const base=r(-1800,-950,4400,2300,tile,0)+(school?'':r(-1800,0,4400,332,'url(#sky)',0))+
@@ -2966,6 +3267,7 @@ function renderTown(act=''){
 function touchPlace(pt){
  const id=outing.id;
  if(trayPage!==id){openPage(id);return}
+ if(id==='church'&&pt.y<255&&pt.x>148&&pt.x<571)return pickAction('readVerse');
  if(id==='park'&&pt.y<307){
   if(pt.x>=0&&pt.x<=315)pickAction('slide');
   else if(pt.x>=338&&pt.x<=610)pickAction('swing');
@@ -2974,7 +3276,7 @@ function touchPlace(pt){
 }
 function walkTownGroup(j){
  const target=({slide:[272,282],swing:[467,272],hoops:[275,290],draw:[547,316],friend:[541,316],count:[535,310],
-  swim:[315,230],castle:[238,306],palo:[383,305],buyVeg:[396,300],buyMango:[396,300],buyBall:[396,300]})[j.action]||[320,291];
+  swim:[315,230],castle:[238,306],readVerse:[320,370],hymn:[320,370],buyVeg:[396,300],buyMango:[396,300],buyBall:[396,300]})[j.action]||[320,291];
  j.from=j.ids.map(i=>({...outing.points[i]}));
  j.goals=j.ids.map((i,n)=>({x:target[0]+centered(j.ids.length,n,138),y:target[1]}));
  j.duration=clamp(Math.max(...j.goals.map((to,n)=>Math.hypot(j.from[n].x-to.x,j.from[n].y-to.y)))/184,.95,2.65);
@@ -2997,7 +3299,8 @@ function townPerformance(j){
  visitorLayer(j.ids);
  if(a==='draw')$('#neighbors').replaceChildren();
  let art;
- if(a==='buyBall')art=visitor(chosen(),411,301,'wave',1.09)+g(485,250,anim('bounceBall',beachBall),1.35);
+ if(a==='readVerse'||a==='hymn')art=parishActivity(j);
+ else if(a==='buyBall')art=visitor(chosen(),411,301,'wave',1.09)+g(485,250,anim('bounceBall',beachBall),1.35);
  else if(a==='slide')art=group(g(0,0,anim('stroll',actor(chosen(),'walk')),1.04),'id="slider"');
  else art=performanceArt(a);
  $('#event').innerHTML=art;
@@ -3018,7 +3321,7 @@ function slideMotion(t){
 
 
 function travel(destination){
- if(job||!placeNames.includes(destination))return;
+ if(job||paused||!placeNames.includes(destination))return;
  if(outing?.id===destination)return openPage(destination);
  if(!playing)modeSwitch();
  const ids=family();
@@ -3084,6 +3387,171 @@ function tickTravel(j,dt){
   progress('Arriving',.78+t*.22);
   if(t===1){job=null;renderTown();openPage(outing.id);chime()}
  }
+}
+
+
+
+// WELLNESS
+// Check-ins use their own selection. Looking at Sam never redirects Thia's turn.
+let inspecting=0,paused=false,bagSlice=0,product=null;
+const stats=[...needKeys,'health'];
+const statLabel=(key,i)=>key==='health'?'Health':key==='toilet'&&i===SAM?'Diaper':meters[key];
+const statValue=(i,key)=>Math.round(key==='health'?kids[i].health:kids[i].needs[key]);
+function setPaused(value){
+ paused=value;lastFrame=performance.now();
+ document.body.classList.toggle('paused',value);
+ $('#pause').innerHTML=icon(value?'play':'pause')+(value?'Resume':'Pause');
+ for(const el of all('#world,footer,#rooms,#awayNav,.edge,#daybar button:not(#status)'))el.inert=value;
+}
+function closeStatus(){
+ if(paused)setPaused(false);
+ $('#check').hidden=true;$('#status').setAttribute('aria-expanded','false');
+}
+function currentTask(i){
+ if(job?.action==='travel')return job.phase==='ride'?'Riding the jeepney':'On the way';
+ if(job?.ids.includes(i))return (job.phase==='approach'?'Going to · ':'')+job.label;
+ if(outing)return places[outing.id];
+ const a=runtime[i];
+ if(job&&a.mode==='idle')return 'Watching';
+ if(a.mode==='walk'&&a.goal)return activityNames[a.goal.mode]||'Walking';
+ if(i===SAM&&a.mode==='toilet')return 'Diaper time';
+ return verbs[a.mode]||'Resting';
+}
+function showStatus(i){
+ if(!playing)return;
+ inspecting=i;
+ $('#status').setAttribute('aria-expanded','true');
+ $('#check').hidden=false;
+ $('#checkKids').innerHTML=family().map(k=>'<button data-inspect="'+k+'" aria-label="'+kidName(k)+'" aria-pressed="'+(i===k)+'">'+portrait(k,kids[k].hair,kids[k].tone)+'</button>').join('');
+ $('#checkStats').innerHTML=stats.map(key=>'<div data-stat="'+key+'"><b>'+statLabel(key,i)+'</b><span></span><div class="track"><i></i></div></div>').join('');
+ refreshStatus();
+}
+function refreshStatus(){
+ if($('#check').hidden)return;
+ const i=inspecting,caption=kidName(i)+' · '+currentTask(i);
+ if($('#checkName').textContent!==caption)$('#checkName').textContent=caption;
+ for(const item of all('[data-stat]')){
+  const val=statValue(i,item.dataset.stat);
+  if(item.dataset.val===String(val))continue;
+  item.dataset.val=val;
+  item.dataset.level=val<25?'low':val<45?'soon':'good';
+  item.querySelector('i').style.width=val+'%';
+  item.querySelector('span').textContent=val+'%';
+ }
+}
+function initStatus(){
+ $('#status').innerHTML=icon('status')+'Status';
+ $('#status').onclick=()=>$('#check').hidden?showStatus(chosen()):closeStatus();
+ $('#checkKids').onclick=ev=>{
+  const b=ev.target.closest('[data-inspect]');if(b)showStatus(Number(b.dataset.inspect));
+ };
+ $('#dismiss').innerHTML=icon('close');$('#dismiss').onclick=closeStatus;
+ $('#pause').onclick=()=>setPaused(!paused);setPaused(false);
+ $('#bag').innerHTML=icon('bag')+'Bag';
+ $('#bag').onclick=()=>{if(trayPage==='pantry')hideTray();else openBag()};
+}
+function shopSupplies(){
+ return productKeys.map(key=>{
+  const [name,price,,effects]=pantry[key];
+  return button('buy-'+key,name+'<small>★ '+price+' · '+state.life.bag[key]+' in bag</small><em>'+effectText(effects)+'</em>',key);
+ }).join('');
+}
+const effectText=effects=>Object.entries(effects).map(([key,val])=>'+'+val+' '+statLabel(key)).join(' · ');
+function purchase(key){
+ if(!Object.hasOwn(pantry,key)||job||paused)return;
+ if(playing?trayPage!=='pantry'||key!==product:!book.open||currentPage!=='shop'||shopTab!=='supplies')return;
+ const l=state.life,[name,price]=pantry[key];
+ const tell=playing?message:say;
+ if(l.bag[key]>=99)return tell('Your bag is full for this item.');
+ if(l.stars<price)return tell('You need '+(price-l.stars)+' more ★');
+ l.bag[key]++;stars(-price);saveGame();
+ if(playing)renderBag();else{wallet();drawShop()}
+ tell(name+' added · '+l.bag[key]+' in bag');note(594,828);
+}
+function openBag(key=null){
+ if(job||outing||book.open||arrange)return;
+ if(!playing)modeSwitch();
+ closeStatus();
+ bagSlice=key&&productKeys.indexOf(key)>=5?1:0;
+ product=key;trayPage='pantry';trail=[];
+ renderBag();
+}
+function renderBag(){
+ const i=chosen(),l=state.life;
+ const next='<button class="round" id="bagWho" aria-label="Next child">'+portrait(i,kids[i].hair,kids[i].tone)+'</button>';
+ const close='<button class="round" id="fold" aria-label="'+(product?'Back':'Close')+'">'+icon(product?'next':'close')+'</button>';
+ let label='Bag · '+kidName(i),info='Food '+statValue(i,'eat')+' · Health '+statValue(i,'health'),opts='';
+ if(product){
+  const [name,price,,effects]=pantry[product];
+  label=kidName(i)+' · '+name;
+  info=effectText(effects);
+  const count=l.bag[product],full=Object.keys(effects).every(k=>statValue(i,k)>=100);
+  opts=button('purchase','Buy 1 · '+price+'★',product)+
+   button('serve',(full?'Full':product==='medicine'?'Call nurse':'Serve')+' · '+count+' left',product==='medicine'?'health':'eat',!count||full?'disabled':'');
+ }else{
+  opts=productKeys.slice(bagSlice*5,bagSlice*5+5).map(k=>button('item-'+k,pantry[k][0]+' ×'+l.bag[k],k)).join('')+
+    button('more',bagSlice?'First page':'More','next');
+ }
+ showTray('<div class="trayTitle">'+close+next+'<div><b>'+label+'</b><small>'+info+'</small></div></div>'+
+  '<div class="opts" style="--n:'+(product?2:6)+'">'+opts+'</div>','satchel'+(product?' back':''));
+}
+function bagAction(id){
+ if(id==='more'){bagSlice=1-bagSlice;product=null}
+ else if(id==='person'){
+  const list=family();state.selected=list[(list.indexOf(chosen())+1)%list.length];controls();report();saveGame();
+ }else if(id==='purchase')return purchase(product);
+ else if(id==='serve'&&product)return beginAction(product,product==='medicine'?'Nurse visit':'Eat '+pantry[product][0]);
+ else if(id?.startsWith('item-')&&productKeys.includes(id.slice(5)))product=id.slice(5);
+ renderBag();
+}
+function nurseVisit(){
+ const i=chosen();
+ const nurse=g(413,289,
+  shadow(0,5,65)+both(r(12,-47,21,48,cream,3,7)+r(10,-13,31,15,teal,3,5))+
+  r(-51,-128,102,100,'#8bddcd',3,22)+p('M-29-123L0-78L29-123Z',white)+
+  both(p('M20-105Q20-46 0-66','none',3))+c(0,-65,7,ink)+
+  c(0,-171,64,'#623b42',3)+e(0,-159,58,51,'#e9ac80')+
+  p('M-56-162Q-36-163-22-201Q8-171 58-168Q47-237-12-233Q-61-225-56-162Z','#623b42',2)+
+  both(e(20,-158,5,7,ink)+e(30,-148,8,4,pink))+p('M-8-141Q0-133 8-141')+
+  g(0,-221,r(-42,-18,84,35,white,3,10)+g(0,0,heart,1.75))+
+  g(-43,-64,anim('cuddle',g(0,0,careKit,1.9)+c(-31,6,10,'#e9ac80'))));
+ return nurse+visitor(i,226,285,'wave',1.06)+g(233,215,loveBurst);
+}
+// Show actual increases, including capped gains, directly above the participants.
+const gains=new Map();
+function clearGains(){
+ gains.clear();$('#gains').replaceChildren();
+}
+function showGain(i,rows){
+ if(!rows.length)return;
+ const positive=rows.filter(row=>row[1]>0);
+ const lines=positive.length?positive.map(([key,n])=>'+'+n+' '+statLabel(key,i)):[statLabel(rows[0][0],i)+' full'];
+ const h=lines.length*31+9,w=Math.max(98,12*Math.max(...lines.map(s=>s.length))+14);
+ const chip=r(-w/2,-h,w,h,'#ddffbe',2.6,15)+lines.map((s,n)=>textMark(s,-h+26+31*n,20,'#275336')).join('');
+ $('#gain'+i)?.remove();
+ $('#gains').insertAdjacentHTML('beforeend',group(chip,'id="gain'+i+'" data-gain="'+i+'"'));
+ gains.set(i,{node:$('#gain'+i),left:3.4});
+ floatGains(0);
+}
+function floatGains(dt){
+ for(const [i,v] of gains){
+  v.left-=dt;
+  const pos=outing?outing.points[i]:kids[i];
+  if(!pos||v.left<=0){v.node.remove();gains.delete(i);continue}
+  const y=pos.y-(i===SAM?121:136*scales[i])*(outing ? .84 : 1)-20-Math.min(24,(3.4-v.left)*14);
+  v.node.setAttribute('transform','translate('+pos.x+' '+y+') scale('+(outing ? .99 : .92)+')');
+  v.node.style.opacity=Math.min(1,v.left*2.5);
+ }
+}
+function increase(i,effects){
+ const rows=[];
+ for(const [key,points] of Object.entries(effects)){
+  const target=key==='health'?kids[i]:kids[i].needs;
+  const from=statValue(i,key);
+  target[key]=Math.min(100,target[key]+points);
+  rows.push([key,statValue(i,key)-from]);
+ }
+ return rows;
 }
 
 
@@ -3295,6 +3763,8 @@ el.world.tabIndex=0;
 addEventListener('keydown',ev=>{
  unlock();
  if(el.ward.open||el.info.open||book.open||ev.repeat)return;
+ if(ev.key==='Escape'&&!$('#check').hidden){ev.preventDefault();closeStatus();return}
+ if(paused)return;
  if(ev.key==='Escape'&&(job||trayPage||outing)){ev.preventDefault();cancelOrBack();return}
  if(outing||job)return;
  if(ev.code==='Space'&&ev.target===document.body){ev.preventDefault();modeSwitch()}
@@ -3333,7 +3803,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 addEventListener('pagehide',()=>{cancelDrag();saveGame()});
 el.stage.addEventListener('contextmenu',ev=>ev.preventDefault());
-initCare();controls();initBook();renderPeople();renderDirt();sizeScene();
+initStatus();initCare();controls();initBook();renderPeople();renderDirt();sizeScene();
 </script>
 <!-- Fredoka font license
 Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
