@@ -523,6 +523,109 @@ article p{margin:0 0 .72em}article b{font-family:Fred,system-ui}
 @keyframes follow{0%,100%{transform:translateX(0)}50%{transform:translateX(265px)}}
 @keyframes toddle{from{transform:rotate(-6deg)}to{transform:rotate(6deg) translateY(-5px)}}
 @keyframes crawling{from{transform:rotate(-1deg)}to{transform:translate(0,-3px) rotate(1deg)}}
+
+
+/* A single action bar takes the place of the normal footer in both layouts. */
+.choosing footer>:not(#tray),.away #world>:not(#street,#neighbors,#event),.away .edge,.busy .edge,.stowed{display:none!important}
+.busy #rooms{pointer-events:none;opacity:.66}
+.away #world #walls{display:block!important;visibility:hidden}
+.away #stage{background:#8adff8}
+#neighbors [data-visitor],#event [data-hide]{cursor:pointer}
+#event #drawing{cursor:crosshair;touch-action:none}
+#awayNav{gap:12px;font-size:clamp(14px,2cqw,22px)}
+#home{background:#b5f2cd;padding:.59em 1.2em}
+#home:before{content:"‹";font-size:1.4em;line-height:.7}
+#daybar button:disabled{opacity:1;box-shadow:0 2px var(--ink);cursor:default}
+#daybar #shop:disabled,#daybar #weather:disabled{border-width:1.7px}
+#daybar #weather:disabled{background:#fff8e7}
+.choosing footer{display:flex;justify-content:center;gap:0;min-height:105px;padding-block:10px max(14px,var(--safe-bottom))}
+#tray{width:min(100%,1050px);display:flex;gap:clamp(10px,2cqw,25px);align-items:center;justify-content:center}
+.trayTitle{display:flex;align-items:center;gap:10px;min-width:0}
+.trayTitle b,#timer strong{font-size:clamp(17px,1.96cqw,24px)}
+.trayTitle small,#timer span{display:block;font-size:clamp(12px,1.3cqw,16px);color:#755143;margin-top:4px}
+.trayTitle small{max-width:16em}
+#tray .round{--round:42px;background:#ffbabb;border-width:2px}
+#tray.back .round svg{rotate:180deg}
+#tray #swapKid{background:#b7eaf8;overflow:hidden}
+#swapKid svg{width:100%;height:100%}
+.opts,#special{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(5px,.87cqw,12px)}
+.opts{width:min(73%,calc(var(--n)*132px))}
+.opts button,#special button,#shopTabs button,#petName button{font-size:clamp(12px,1.33cqw,17px);border-radius:16px;border:2px solid var(--ink);background:#ffe391;box-shadow:inset 0 -4px #76423420,0 3px var(--ink);min-width:0;padding:6px 4px 8px;gap:4px;line-height:1.05;flex-direction:column}
+.opts button:nth-child(3n+2),#special button:nth-child(2){background:#ffbfcb}
+.opts button:nth-child(3n),#special button:nth-child(3){background:#93dfed}
+.opts button:first-child{background:#a3e9bf}
+.opts button:active,#special button:active{box-shadow:none}
+.opts svg,#special svg{width:clamp(32px,4.4cqw,48px);height:auto;aspect-ratio:1}
+#timer{width:min(65%,572px);text-align:center}
+#special:empty{display:none}
+#special button{min-width:65px}
+#running{position:relative;border:2px solid var(--ink);border-radius:60px;height:17px;margin:8px 0 5px;background:white;overflow:hidden}
+#running i{position:absolute;inset:0;transform-origin:0 50%;background:linear-gradient(#9bf8bb 0 33%,#5bd897 34%);border-radius:60px}
+#stop{background:#ffc7b7;min-height:44px}
+#stop svg{width:19px;height:19px}
+#book .bar{z-index:4}
+#shopTabs{display:flex;gap:6px;justify-content:center;padding-bottom:13px}
+#shopTabs button{flex:1;min-height:42px;background:white}
+#shopTabs [aria-pressed=true]{background:#a3e9bf}
+#shopGrid.swatches button{padding:6px 6px 8px;background:#fffdf5}
+#shopGrid.swatches svg{aspect-ratio:144/64;width:100%;border:1.6px solid #755143;border-radius:10px;max-height:78px}
+#shopGrid button[aria-pressed=true]{background:#b4efbc}
+#shopGrid small{font-size:.87em;margin:4px auto 0}
+#shopGrid{gap:11px;max-height:52cqh;overflow-y:auto;padding:0 2px 6px}
+#petName{justify-content:center;margin:19px auto 9px}
+#petName button{padding:8px 16px}
+@container (max-width:820px){
+ .trayTitle small{max-width:10em}
+}
+@container ((max-width:820px) and (orientation:portrait)) or ((max-width:750px) and (min-height:566px)){
+ .choosing footer{min-height:163px;padding:7px 10px max(12px,var(--safe-bottom))}
+ #tray{flex-direction:column;gap:10px;max-width:530px}
+ .trayTitle{width:100%}
+ .trayTitle>div{display:flex;flex:1;align-items:center;justify-content:space-between;gap:8px}
+ .trayTitle small{text-align:right;max-width:60%;margin:0}
+ #tray .round{--round:36px}
+ .opts{width:100%;gap:5px;grid-template-columns:repeat(min(var(--n),3),minmax(0,1fr));grid-auto-flow:row}
+ .opts button,#special button{flex-direction:row;font-size:clamp(11px,3.35cqw,16px);min-height:47px;border-radius:14px;padding-inline:3px}
+ .opts svg,#special svg{width:clamp(22px,6.9cqw,35px)}
+ #timer{width:100%;grid-column:1/-1}
+ #tray.running{display:grid;grid-template-columns:1fr auto;gap:8px}
+ #special button{min-width:0}
+ #stop{grid-column:2;padding:6px 12px}
+ #stop:nth-child(3):is(#special:empty + *){grid-column:1/-1;justify-self:center}
+ #awayNav{order:3;justify-content:center;width:100%;gap:16px}
+ #awayNav strong{font-size:19px}
+ #shopGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 6px}
+}
+@container (max-height:565px) and (orientation:landscape){
+ .choosing footer{padding:6px calc(7px + var(--gutter)) max(10px,var(--safe-bottom)) 7px;min-height:0}
+ #tray{height:100%;width:100%;flex-direction:column;gap:2cqh}
+ .trayTitle{width:100%;gap:6px}
+ #tray .round{--round:clamp(30px,9cqh,41px)}
+ .trayTitle b,#timer strong{font-size:clamp(13px,4cqh,20px)}
+ .trayTitle small,#timer span{font-size:clamp(10px,2.85cqh,15px);margin-top:2px}
+ .opts{width:100%;max-height:calc(100% - 13cqh);grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr));grid-auto-flow:row;grid-auto-rows:1fr;gap:1.9cqh 5px}
+ .opts button,#special button{font-size:clamp(10px,3.04cqh,15px);padding:2px 2px 5px;min-height:0;line-height:1;border-radius:12px;gap:2px;overflow-wrap:anywhere}
+ .opts button{height:18.5cqh}
+ .opts svg,#special svg{width:clamp(19px,7.7cqh,42px)}
+ #timer{width:100%}
+ #special{display:flex;flex-direction:column;width:100%;gap:1.9cqh}
+ #special button{flex-direction:row;gap:5px;min-height:11cqh}
+ #stop{min-height:11cqh;font-size:clamp(12px,3.6cqh,18px)}
+ #home{font-size:clamp(12px,3.66cqh,18px);padding:.47em .65em}
+ #awayNav{gap:6px}
+ .away .brand h1{display:none}
+ #shopGrid{max-height:44cqh}
+ #shopGrid.swatches svg{max-height:13cqh}
+ #shopGrid.swatches button{font-size:clamp(12px,3.7cqh,18px)}
+ #shopTabs button{min-height:9cqh}
+}
+@media(prefers-reduced-motion:no-preference){
+ .movieKid{animation:enjoy 2.2s ease-in-out infinite}
+ .secondReel{animation:films 12s steps(1) infinite}
+ .waiting .head{animation:nod 2.3s ease-in-out infinite alternate}
+ @keyframes enjoy{0%,80%,100%{transform:rotate(-3deg)}85%,94%{transform:translateY(-6px) rotate(3deg)}90%{transform:translateY(0)}}
+ @keyframes films{0%,75%{opacity:0}35%{opacity:1}}
+}
 </style>
 </head>
 <body>
@@ -530,6 +633,7 @@ article p{margin:0 0 .72em}article b{font-family:Fred,system-ui}
  <header>
   <div class="brand"><a class="round library" aria-label="All games" href="../../"></a><h1>Bahay <span>Natin</span></h1></div>
   <nav id="rooms" aria-label="Rooms"></nav>
+  <nav id="awayNav" aria-label="Outing" hidden><button id="home" class="mini">Home</button><strong id="placeTitle"></strong></nav>
   <div class="actions">
    <button id="rotate" class="round" aria-label="Play in landscape" title="Play in landscape"></button>
    <button id="sound" class="round" aria-label="Mute"></button>
@@ -539,7 +643,7 @@ article p{margin:0 0 .72em}article b{font-family:Fred,system-ui}
  </header>
  <section id="stage" aria-label="Dollhouse. Swipe to explore">
   <svg id="world" xmlns="http://www.w3.org/2000/svg" stroke="#392936" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round">
-   <g id="walls"></g><g id="items"></g><g id="extras"></g><g id="light" pointer-events="none"></g><g id="mess" pointer-events="none"></g><g id="people"></g><g id="pet"></g><g id="spark" pointer-events="none"></g><g id="guide" pointer-events="none"></g>
+   <g id="walls"></g><g id="items"></g><g id="extras"></g><g id="light" pointer-events="none"></g><g id="mess" pointer-events="none"></g><g id="people"></g><g id="pet"></g><g id="street"></g><g id="neighbors"></g><g id="event"></g><g id="spark" pointer-events="none"></g><g id="guide" pointer-events="none"></g>
   </svg>
   <button class="round edge" id="left" aria-label="Previous room"></button>
   <button class="round edge" id="right" aria-label="Next room"></button>
@@ -553,6 +657,7 @@ article p{margin:0 0 .72em}article b{font-family:Fred,system-ui}
   <div id="notice" role="status" hidden></div>
  </section>
  <footer>
+  <section id="tray" aria-label="Actions" hidden></section>
   <div id="cast" role="group" aria-label="Characters"></div>
   <div id="tools"><button id="dress" class="tool"></button><button id="hair" class="tool"></button><button id="move" class="tool"></button></div>
   <div id="activity" hidden aria-live="polite"></div>
@@ -571,7 +676,7 @@ article p{margin:0 0 .72em}article b{font-family:Fred,system-ui}
  </div>
 </dialog>
 <dialog id="book" aria-labelledby="pageTitle">
- <div class="bar"><button id="back" class="round" aria-label="Go back"></button><h2 id="pageTitle"></h2><span id="balance"></span><button class="round close" aria-label="Close activity"></button></div>
+ <div class="bar"><button id="back" class="round" aria-label="Go back"></button><h2 id="pageTitle"></h2><span id="balance"></span><button class="round close" aria-label="Close settings"></button></div>
  <div id="page"></div>
 </dialog>
 <dialog id="info" aria-labelledby="help-title">
@@ -582,9 +687,11 @@ article p{margin:0 0 .72em}article b{font-family:Fred,system-ui}
  <p><b>Move.</b> Drag a child or select one and tap the floor. Tap Arrange to move furniture. Drag one piece onto another or tap two spots to swap them, even in different rooms.</p>
  <p><b>Try things.</b> Tap the fan, TV, rice cooker, fridge, lamp or watering can. The wardrobe opens the clothes menu.</p>
  <p><b>Play.</b> Tap a portrait to follow a child. Full bars mean they feel good. They eat, use the bathroom and sleep on their own. Tap a bar to guide them sooner. If someone is busy, they wait their turn.</p>
- <p><b>Family time.</b> Tap the heart to eat together, dance, play or cuddle. Tap the map to visit six places. Tap the paw to adopt a pet, then name it and play together. The clock lets you change the time or make it rain. A whole day takes four minutes of house play.</p>
- <p><b>Activities.</b> In Play, tap a child, the toy box, radio, TV, stove, fridge, bath, swing, hoop or plants. Try cooking with vegetables from the palengke or your own garden. Tap Fun or Bath for a quick activity. The house waits while you explore a picture book activity.</p>
- <p><b>Stars.</b> Earn stars by helping at home or playing games. Spend them on snacks, toys, clothes and decorations. Tap something you own again to use it or put it away. Every purchase uses play stars.</p>
+ <p><b>Family time.</b> In Play, tap the sofa or TV and choose Watch movie. The children walk over and sit together. The countdown starts when everyone arrives. Let the activity finish to earn stars. Stop or Edit ends it early without a reward.</p>
+ <p><b>Explore.</b> Tap Map and pick a destination. When the family gets there, tap a child and choose an activity. At the playground you can also tap the slide or swing. Tap Home to return. At school, draw with a finger, then tap Done.</p>
+ <p><b>Activities.</b> Tap Family for meals, cuddles, play and more. Try the toys, radio, TV, kitchen, bath, swing, hoop or garden. Pick carrots or buy them at the palengke to make soup.</p>
+ <p><b>Edit.</b> Tap the clock to set the time or weather. The paw lets you adopt and name a pet. In Play, tap the paw to feed, bathe or play with your pet. Time passes on its own around the house.</p>
+ <p><b>Stars.</b> Earn stars for activities you choose and finish. Automatic care keeps everyone comfortable. Use the star counter in Edit to buy wall colors, patterns, decorations, clothes or toys. Mix any color with any pattern. Your purchases stay unlocked.</p>
  <p><b>Sam is one.</b> He toddles, plays with his rattle and naps with his teddy. Tap Diaper for a private change in Banyo. The older children help with chores. If Sam plays alone, the house tidies itself or you can tap Chores.</p>
  <p><b>Help out.</b> Each meal leaves a plate by the sink in Banyo. Muddy footprints appear indoors. The children share chores. Tap the chores button to find a helper. A star means everything is clean.</p>
  <p><b>Pause.</b> Tap Edit to pause needs and chores. Time also stops when you leave the game. Use the arrow keys to explore or press Space to switch modes when the floor has focus.</p>
@@ -897,10 +1004,9 @@ function washRoom(){
   r(242,16,11,266,wood,2)+mat(366,338,178,46,[teal,'#fffcdd',pink]);
 }
 function bothWalls(){return r(0,0,12,281,wood,2)+r(488,0,12,281,wood,2)}
-function interior(i){
+function interior(i,paint=['#ffe0c0','#fff0c9','#9edecd'][i],paper=undefined){
  if(i===3)return washRoom();
- const paint=['#ffe0c0','#fff0c9','#9edecd'][i];
- const panels=r(0,0,500,310,paint,0)+many(16,n=>r(n*32,0,11,265,'#ffffff32',0))+
+ const panels=r(0,0,500,310,paint,0)+(paper===undefined?many(16,n=>r(n*32,0,11,265,'#ffffff32',0)):paper?r(0,0,500,265,paper,0):'')+
  r(0,202,500,72,i===1?'#efb976':'#ebad7e',2)+many(19,n=>line('M'+(n*27)+' 203v69','#b57856',1.6))+
  r(0,194,500,13,honey,2)+r(0,263,500,16,wood,2);
  const floor=i===2?r(0,278,500,225,'url(#tiles)',0):
@@ -939,8 +1045,8 @@ function garden(){
  g(167,84,p('M-33 8L-11-4Q0 6 10-4L32 6L30 26H19V51H-19V25H-32Z',pink)+g(0,20,flower,1.5),1,-4)+
  g(240,72,both(r(-18,0,14,31,cream,2,5)+r(-18,4,13,4,gold,0)),1,-12);
 }
-function background(){
- return defs+roofScene()+many(4,i=>g(i*500,0,interior(i)))+g(2000,0,garden())+r(1994,-17,18,302,wood,2,5)+
+function gardenEdge(){
+ return g(2000,0,garden())+r(1994,-17,18,302,wood,2,5)+
  r(-999,522,4000,700,'url(#yard)',0)+many(70,i=>g(38*i,578+seeds(i,2)*46,c(0,0,39,i%2?'#57af69':'#82c559',0)+g(-5,-26,flower,1.32)));
 }
 
@@ -1066,7 +1172,7 @@ const diaper=r(-17,-13,34,11,white,2.4,4)+p('M-16-4H16Q15 13 0 14Q-15 13-16-4Z',
 
 
 // PROPS
-// Shared vector pieces for the house, the activity book and the neighborhood.
+// Shared vector pieces for the house, activities and the neighborhood.
 const anim=(cls,v,delay=0)=>group(v,'class="'+cls+'" style="animation-delay:'+delay+'s"');
 const mirror=v=>group(v,'transform="scale(-1 1)"');
 const aqua='#5fd8e4',rose='#fc7787',plum='#9b80df',lime='#ade663',orange='#ff9149';
@@ -1125,7 +1231,7 @@ const images={beachBall,castle:g(0,18,sandIcon(),.31),heart:g(0,0,heart,2.2),hyg
  milk,dance:music,ball,blocks:g(0,8,cubes,.58),cat:g(0,19,animal('cat'),.53),dog:g(0,19,animal('dog'),.53),juice,
  garden:g(0,7,plant,.59),swing:g(0,18,swingFrame+swingSeat,.14),hoop:g(0,19,hoop,.21),fruit:mango,rice:g(0,3,bowl,.68),veggie:g(0,3,veg,.9),pan:g(0,8,burner,.49),
  water:g(0,0,wateringCan,.5),bath:g(0,10,tub,.19),bunny:g(0,5,bunny,.57),teddy:g(0,0,teddy,.77),toy:g(0,14,toyBox,.36),paint:pen,flower:c(0,0,20,mint,2)+g(0,0,flower,2.12),
- school:g(0,0,block('A',mint)),beach:sunHat,store:g(0,0,nut,.85),market:g(0,3,veg,.88),fiesta:g(0,-17,parol,.38),park:ball,tv:g(0,0,tvPicture(1),.37),bear:g(0,0,tvPicture(2),.37)};
+ school:g(0,0,block('A',mint)),beach:sunHat,store:g(0,0,nut,.85),market:g(0,3,veg,.88),fiesta:g(0,-17,parol,.38),park:p('M-21 13Q-6 12 6-15H19V19H13V-10H9Q-5 19-21 19Z',red,2)+line('M5-17h13',teal,4),tv:g(0,0,tvPicture(1),.37),bear:g(0,0,tvPicture(2),.37)};
 
 
 
@@ -1156,7 +1262,7 @@ function stars(n){
  $('#points').textContent=state.life.stars;
 }
 function homeExtras(){
- const extras=[];
+ const extras=[wallDetails()];
  const add=(slot,x,y,id,v,label)=>extras.push(g(spot(state.layout.indexOf(slot))+x,y,object(id,v,label)));
  add('sofa',-35,191,'radio',g(0,-1,radio,1.06),'Radio');
  add('cabinet',86,345,'toy',toyBox,'Toy box');
@@ -1169,11 +1275,7 @@ function homeExtras(){
  if(equipped('garland'))extras.push(many(4,i=>g(i*500,17,bunting(15,500))));
  $('#extras').innerHTML=extras.join('');
 }
-function houseWalls(){
- let room=background();
- if(equipped('wall'))room=room.replaceAll('#ffe0c0','#e3d4ff').replaceAll('#fff0c9','#c6ebff').replaceAll('#9edecd','#ffd5df');
- $('#walls').innerHTML=room;
-}
+function houseWalls(){paintHouse()}
 function paintDay(force=false){
  const t=hour(),rain=state.life.rain>0,wet=state.life.wet>0;
  const tag=[t,rain,wet,playing].join('-');
@@ -1427,7 +1529,7 @@ function renderFurniture(){
  const a={...state.props,lamp:playing&&dark()||state.props.lamp,dishes:state.home.dishes,busy:runtime.some(a=>a.mode==='toilet'),tv:watching?state.props.tv||1:state.props.tv};
  $('#items').innerHTML=state.layout.map((id,i)=>{
   const active=arrange&&!fixedSlot(i);
-  const attr=active?'tabindex="0" role="button" aria-label="Move '+titles[furniture.indexOf(id)]+'"':'';
+  const attr=active||playing?'tabindex="0" role="button" aria-label="'+(active?'Move ':'')+titles[furniture.indexOf(id)]+'"':'';
   let body=furnish(id,a);
   if(id==='bench'&&!arrange)body=shadow(0,2,106)+object('swing',
    r(-106,-220,212,221,'transparent',0)+g(0,5,swingFrame,.89)+
@@ -1552,6 +1654,7 @@ function sortPeople(){
 function renderPeople(){kids.forEach((_,i)=>drawPerson(i));sortPeople()}
 function controls(){
  document.body.classList.toggle('playing',playing);
+ syncBar();
  document.body.classList.toggle('arrange',arrange);
  $('#mode').innerHTML=playing?icon('pencil')+'Edit':icon('play')+'Play';
  $('#move').innerHTML=arrange?icon('done')+'Done':icon('move')+'Arrange';
@@ -1638,18 +1741,18 @@ function renderDirt(){
  $('#mess').innerHTML=openJob('sweep')?g(state.home.dirt,430,dirtArt,1.18):'';
 }
 function requestNeed(mode){
- if(!playing)return;
+ if(!playing||job||outing)return;
  const i=state.selected,a=runtime[i];
  follow=i;centerChild(i);
  if(a.goal?.mode===mode)return;
- a.request=mode;
+ a.direct=mode;a.request=mode;
  const pending=owner(mode)!==-1||!available(i);
  planCare();
  if(pending)message(cast[i][0]+' will go next',1400);
  report();note(630,790);
 }
 function requestChore(mode){
- if(!playing)return;
+ if(!playing||job||outing)return;
  const todo=jobs();
  if(!todo.length){message('All clean!',1400);chime();return}
  if(samAlone()){tidyForSam();return}
@@ -1663,6 +1766,7 @@ function requestChore(mode){
   i=owner(mode);
  }
  if(i<0){message('Everyone is busy. Cleanup is next!',1800);return}
+ if(runtime[i].mode!==mode)runtime[i].direct=mode;
  chooseKid(i);
 }
 function taskGoal(mode){
@@ -1722,7 +1826,10 @@ function updateHome(dt){
 function complete(i,mode){
  const k=kids[i],home=state.home;
  if(needKeys.includes(mode))k.needs[mode]=100;
- reward(i,mode==='wash'||mode==='sweep'?2:1);
+ if(runtime[i].direct===mode){
+  runtime[i].direct=null;
+  reward(i,mode==='wash'||mode==='sweep'?2:1);
+ }
  if(mode==='eat'){
   home.dishes=Math.min(99,home.dishes+1);
   k.needs.toilet=Math.max(0,k.needs.toilet-7);
@@ -1742,7 +1849,7 @@ function complete(i,mode){
 
 
 // WALK
-// The walk controller is the only writer of positions in Play mode.
+// The walk controller handles regular routines between guided activities.
 // The front walkway always stays clear. Furniture carries its own activity anchor.
 const actionAt={sofa:'sit',tv:'tv',bench:'sit',plants:'water'};
 const verbs={dance:'dancing',hug:'hugging',wave:'waving',fun:'playing',hygiene:'bubble bath',idle:'resting',walk:'walking',sleep:'napping',tv:'watching TV',eat:'eating',sit:'sitting',water:'watering',wash:'washing up',sweep:'sweeping',toilet:'in the CR'};
@@ -1857,6 +1964,7 @@ function moveStep(i,dt){
 }
 function advance(dt){
  if(!playing||document.hidden||el.info.open||book.open)return;
+ if(job||outing){advanceAction(dt);return}
  const tick=clock;
  clock+=dt;
  tickLife(dt);updateHome(dt);
@@ -1893,11 +2001,12 @@ function loop(now){
  frameId=requestAnimationFrame(loop);
 }
 function modeSwitch(){
- cancelDrag();
+ if(book.open)return;
+ cancelDrag();endSession();
  if(el.ward.open)el.ward.close();
  picked=null;follow=null;arrange=false;playing=!playing;
  cancelAnimationFrame(frameId);doors.clear();message('');
- runtime.forEach((a,i)=>{Object.assign(a,{mode:'idle',previous:null,turn:0,goal:null,request:null,path:[],wait:.1+i*.36,phase:0})});
+ runtime.forEach((a,i)=>{Object.assign(a,{mode:'idle',direct:null,previous:null,turn:0,goal:null,request:null,path:[],wait:.1+i*.36,phase:0})});
  clock=0;socialIn=12;paintDay(true);petDraw();
  if(playing&&floorRoom(kids[state.selected].x)===state.room)follow=state.selected;
  renderFurniture();renderPeople();controls();report();saveGame();
@@ -2028,7 +2137,7 @@ function spotArt(place,act){
  if(place==='school')return classroom();
  if(place==='beach')return sea();
  if(place==='garden'||place==='park')return r(0,0,640,332,'url(#sky)',0)+g(167,67,cloud)+g(341,35,daySun,1.3)+g(0,10,garden(),.95)+
- r(458,226,202,113,'url(#lawn)',0)+g(153,0,mangoTree())+(place==='park'?g(170,273,slide)+(act==='hoops'?g(526,290,hoop,1.3):g(467,273,swingFrame+(act==='swing'?'':swingSeat))):g(492,309,anim('peck',hen),1.3));
+ g(153,0,mangoTree())+(place==='park'?g(170,273,slide)+(act==='hoops'?g(526,290,hoop,1.3):g(467,273,swingFrame+(act==='swing'?'':swingSeat))):g(492,309,anim('peck',hen),1.3));
  if(place==='fiesta')return villageRoad()+g(0,32,bunting(19,640))+g(34,18,parol,.9)+g(595,21,parol,.91)+
    g(320,37,r(-152,-31,304,46,rose,3,14)+textMark('Maligayang Pista!',1,30,white))+
    g(112,198,r(-95,-8,190,78,red,2.6,5)+r(-102,-18,204,21,cream,3,6)+g(0,-40,fruit,1.6)+both(g(65,-29,bowl,1.1))+g(0,33,star,2.6));
@@ -2113,8 +2222,7 @@ function outsideGame(act){
  const i=chosen();
  if(act==='slide')return g(150,270,anim('slideDown',g(40,-148,actor(i,'sit'),.98)));
  if(act==='swing')return g(467,18,anim('swaySeat',g(0,255,g(0,-63,actor(i,'sit'),1.29)+swingSeat)));
- return
-  visitor(i,272,292,'wave',1.04,'shoot')+g(329,164,anim('shootBall',ball));
+ return visitor(i,272,292,'wave',1.04,'shoot')+g(329,164,anim('shootBall',ball));
 }
 function seaGame(act){
  const i=chosen();
@@ -2129,9 +2237,9 @@ function classGame(act){
   '<g id="chalk" stroke-width="6" stroke="#fff0a6"></g>'+r(24,65,422,192,'transparent',0).replace('<rect','<rect id="drawing"');
  return visitor(i,545,306,'wave',1.04)+board;
 }
-function sceneArt(place,act){
+function performanceArt(act){
  const i=chosen();
- let v=spotArt(place,act),art='';
+ let art='';
  switch(act){
  case 'hug':case 'carry':case 'follow':art=togetherPose(act);break;
  case 'dance':case 'disco':art=lineup('dance')+g(309,219,noteStars,1.12)+g(329,294,anim('beat',radio),1.41);break;
@@ -2142,15 +2250,12 @@ function sceneArt(place,act){
   break;
  case 'found':art=visitor(hiddenKid,320,290,'wave',1.31,'joy')+g(320,218,loveBurst);break;
  case 'familyMeal':art=meal('rice',true);break;
- case 'cars':case 'bears':
-  art=g(316,94,r(-115,-76,230,149,ink,4,12)+g(0,0,tvPicture(act==='cars'?1:2),2))+
-   family().map((j,n)=>visitor(j,[97,202,424,540][n],302,'tv',.89,'giggle')).join('');break;
  case 'cook':case 'soup':art=kitchenScene(act);break;
  case 'pets':case 'feed':case 'washPet':case 'fetch':art=petScene(act);break;
  case 'ball':case 'blocks':case 'bearToy':case 'rabbit':art=playroom(act);break;
  case 'crawl':art=anim('crawlAlong',g(112,275,anim('crawlBaby',actor(SAM,'crawl')),1.45))+g(514,272,cubes,1.23);break;
  case 'steps':art=anim('walkAlong',visitor(SAM,144,281,'walk',1.5,'stroll'))+g(497,254,teddy,2.0);break;
- case 'wash':art=visitor(i,312,264,'hygiene',1.12,'bobPet')+g(319,310,tub,1.45);break;
+ case 'bubbles':art=visitor(i,312,i===SAM?232:257,'hygiene',i===SAM?1.55:1.12,'bobPet')+g(319,310,tub,1.45);break;
  case 'garden':case 'plant':case 'watering':case 'pick':
   art=visitor(i,188,307,'wave',1.06)+g(388,288,plot(state.life.crop,1.19))+
    (act==='pick'?g(421,228,anim('joy',veg),2):g(476,185,anim('pour',wateringCan),1.48)+many(5,j=>g(423-j*12,190+j*8,anim('drip',e(0,0,4,9,aqua),-j*.17))));break;
@@ -2162,53 +2267,131 @@ function sceneArt(place,act){
   art=visitor(i,415,308,'wave',1.13)+g(470,291,anim('bubble',g(0,-41,act==='buyMango'?mango:act==='buyVeg'?veg:fruit)+r(-48,-32,96,43,'url(#weave)',3,9)+r(-51,-40,102,14,honey,2,4)));break;
  default:art=meal(act);break;
  }
- return svg(v+art,'0 0 640 332');
+ return art;
+}
+
+
+
+// SHOP
+// Finishes are shared across the three rooms. Paint and wallpaper can be mixed freely.
+const paints={
+ original:['Original',['#ffe0c0','#fff0c9','#9edecd']],
+ wall:['Pastel mix',['#e3d4ff','#c6ebff','#ffd5df']],
+ peach:['Peach','#ffd3af'],lilac:['Lilac','#decaff'],aquaWall:['Sea glass','#a9e4e2'],
+ butter:['Butter','#fff0a3'],blush:['Rose','#ffc7d6'],blueSky:['Sky','#bfe0ff'],
+ sage:['Pandan','#cce8ae'],oat:['Vanilla','#fff1d6'],orchid:['Orchid','#f0c8ee']
+};
+const prints={
+ stripes:['Stripes',r(0,0,11,48,'#ffffff32',0)],
+ plain:['Plain',''],
+ dots:['Polka dots',e(10,10,5,5,'#fff9')+e(34,34,5,5,'#fff9')],
+ starsWall:['Starlight',g(14,15,star,.95,-12)+c(39,36,3,white,0)],
+ flowerWall:['Daisies',g(16,14,flower,1.32)+g(41,38,flower,.66)],
+ heartsWall:['Hearts',g(12,13,heart,1)+g(35,36,heart,.64)],
+ gingham:['Gingham',r(0,0,20,48,'#ffffff53',0)+r(0,0,48,20,'#ffffff53',0)],
+ hills:['Waves',line('M-12 0q12 16 24 0t24 0t24 0M-12 24q12 16 24 0t24 0t24 0','#ffffff9f',6)],
+ sprouts:['Leaves',g(22,22,fill('M0 7Q-18 8-16-7Q-2-6 0 7M0 7Q4-11 16-9Q18 4 0 7','#489c7f86'))]
+};
+const goods=[
+ ['sofa','Ube sofa','room',6],['garland','Banderitas','fiesta',4],['sunrise','Sunrise outfit','clothes',5],
+ ['bear','Plush bunny','bunny',3],['ballToy','Beach ball','beachBall',3],['flowers','Flower pots','flower',4],
+ ['starsLamp','Fairy lights','stars',5],['pictures','Family photos','heart',6]
+];
+const categoryOf=key=>Object.hasOwn(paints,key)?paints:Object.hasOwn(prints,key)?prints:null;
+const chosenFinish=group=>Object.keys(group).find(equipped)||Object.keys(group)[0];
+const priceOf=key=>['original','stripes','plain'].includes(key)?0:categoryOf(key)?(key==='wall'?4:3):goods.find(o=>o[0]===key)?.[3];
+function wallColor(key,i){
+ const value=paints[key][1];
+ return typeof value==='string'?value:value[i];
+}
+function printDef(key,id){
+ return '<pattern id="'+id+'" width="48" height="48" patternUnits="userSpaceOnUse">'+prints[key][1]+'</pattern>';
+}
+function paintHouse(){
+ const paint=chosenFinish(paints),print=chosenFinish(prints);
+ const v=defs+printDef(print,'wallPrint')+roofScene()+many(4,i=>g(i*500,0,
+   interior(i,wallColor(paint,i),print==='plain'?null:'url(#wallPrint)')))+gardenEdge();
+ $('#walls').innerHTML=v;
+}
+function wallDetails(){
+ let art='';
+ if(equipped('starsLamp'))art+=many(4,i=>g(i*500,24,p('M5 0Q250 66 495 0','none',3)+many(11,j=>{
+  const u=(j+.5)/11;
+  return g(5+490*u,132*u*(1-u),p('M0 0v8')+c(0,13,21,'url(#sun)',0)+c(0,12,7,j%2?'#ffcd62':'#fff4c6',2));
+ })));
+ if(equipped('pictures'))art+=many(4,i=>g(1045+i*58,47,r(-26,-26,52,54,white,2,4)+r(-22,-22,44,46,cast[i][4],0,2)+g(0,39,faceParts(i,kids[i].hair,kids[i].tone).head,.47),1,i%2?5:-4));
+ if(equipped('flowers'))art+=many(4,i=>g(i*500+28,326,plant+many(3,j=>g(-18+j*17,-31-(j%2)*12,flower,1.39)),1.12));
+ return group(art,'pointer-events="none"');
+}
+let shopTab='colors';
+function swatch(key){
+ const paint=categoryOf(key)===paints?key:chosenFinish(paints);
+ const print=categoryOf(key)===prints?key:chosenFinish(prints);
+ const id='sample-'+key;
+ const art=many(3,i=>r(48*i,0,49,64,wallColor(paint,i),0))+r(0,0,144,64,'url(#'+id+')',0);
+ return svg('<defs>'+printDef(print,id)+'</defs>'+art,'0 0 144 64');
+}
+function drawShop(){
+ const group=shopTab==='colors'?paints:shopTab==='patterns'?prints:null;
+ const list=group?Object.entries(group).map(([key,[name]])=>[key,name,swatch(key),priceOf(key)]):goods;
+ $('#shopTabs').innerHTML=[['colors','Wall colors'],['patterns','Patterns'],['things','Toys & decor']].map(([key,title])=>
+  '<button data-category="'+key+'" aria-pressed="'+(key===shopTab)+'">'+title+'</button>').join('');
+ $('#shopGrid').className='tiles '+(group?'swatches':'');
+ $('#shopGrid').innerHTML=list.map(([key,name,pic,price])=>{
+  const on=group?chosenFinish(group)===key:equipped(key);
+  const title=on?'In use':!price||has(key)?(key==='sunrise'?'Wear':'Use'):'★ '+price;
+  return button('shop-'+key,name+'<small>'+title+'</small>',pic,'aria-pressed="'+on+'"');
+ }).join('');
+}
+function shopItem(key){
+ const group=categoryOf(key),price=priceOf(key),l=state.life;
+ if(playing||!book.open||currentPage!=='shop'||price==null)return;
+ if(!has(key)){
+  if(l.stars<price){say('Finish an activity in Play to earn more stars.');return}
+  stars(-price);l.owned.push(key);
+ }
+ if(group){
+  l.decor=l.decor.filter(k=>categoryOf(k)!==group);l.decor.push(key);
+ }else if(key==='sunrise'){
+  sunrise=true;kids[chosen()].wear=baseLook(17);renderPeople();
+ }else l.decor=equipped(key)?l.decor.filter(k=>k!==key):[...l.decor,key];
+ houseWalls();renderFurniture();homeExtras();drawShop();refreshBook();chime();
+ const label=group?group[key][0]:goods.find(o=>o[0]===key)[1];
+ say(key==='sunrise'?kidName(chosen())+' has a new outfit!':label+(equipped(key)?' added!':' put away.'));
 }
 
 
 
 // HUB
-// One activity at a time. The house simulation waits while this dialog is open.
-const book=$('#book'),page=$('#page');
-let currentPage='',historyPages=[],currentAct='',learning=1,hiddenKid=0,secretSlot=0,musicTimer,penStroke=null,inkChoice=0;
-const pages={
- family:'Family time',map:'Around the barangay',weather:'Time & weather',pets:'Our pet',shop:'Star shop',
- table:'Kain na!',food:'Refrigerator',cook:'Little kitchen',bath:'Bubble bath',garden:'Gulay garden',
- toy:'Toy box',dance:'Dance party',friends:'Together',baby:'Baby Sam',hide:'Hide & seek',tv:'Cartoons',...places
-};
-const entry={
- table:'familyMeal',food:'rice',cook:'cook',bath:'wash',garden:'garden',toy:'blocks',dance:'dance',
- friends:'hug',baby:'crawl',hide:'hide',pets:'pets',tv:'cars',store:'browse',market:'browse',park:'slide',school:'count',beach:'castle',fiesta:'disco'
-};
-const familyLinks=[
- ['friends','Hugs & laughs','heart'],['table','Family meal','rice'],['dance','Dance','dance'],['hide','Hide & seek','teddy'],
- ['tv','Watch TV','tv'],['baby','Baby Sam','milk'],['toy','Toys','toy'],['bath','Bubble bath','bath'],
- ['garden','Garden','garden'],['cook','Cook','pan'],['food','Snacks','fruit'],['map','Go out','map']
-];
-const playButtons={
- friends:[['hug','Cuddle','heart'],['wave','Wave','flower'],['laugh','Laugh','day']],
+// Activity choices take the place of the normal controls. Only Edit has settings dialogs.
+const book=$('#book'),page=$('#page'),tray=$('#tray');
+let currentPage='',trayPage='',trail=[],learning=0,hiddenKid=0,secretSlot=0,musicTimer,penStroke=null,inkChoice=0;
+const pages={family:'Family',games:'Play together',map:'Go to',weather:'Time & weather',pets:'Pets',shop:'Star shop',
+ table:'Kain na!',food:'Snacks',cook:'Kitchen',bath:'Bath time',garden:'Garden',toy:'Toys',
+ dance:'Radio',friends:'Together',baby:'Baby Sam',tv:'Sofa',yard:'Backyard',...places};
+const actions={
+ family:[['friends','Together','heart'],['table','Meals','rice'],['games','Play','ball'],['baby','Baby Sam','milk'],['garden','Garden','garden'],['bath','Bath','bath']],
+ games:[['tv','Movies','tv'],['toy','Toys','toy'],['dance','Dance','dance'],['hide','Hide & seek','teddy'],['yard','Backyard','tree']],
+ friends:[['movie','Watch movie','tv'],['hug','Cuddle','heart'],['wave','Wave','flower'],['laugh','Laugh','day'],['hide','Hide & seek','teddy']],
  table:[['familyMeal','Eat together','rice'],['food','Snacks','fruit'],['cook','Cook','pan']],
- tv:[['cars','Little car','tv'],['bears','Little bear','bear']],
- dance:[['dance','Dance','dance'],['wave','Wave','flower'],['laugh','Giggle','day']],
+ tv:[['movie','Watch movie','tv'],['cars','Little car','tv'],['bears','Little bear','bear'],['hug','Cuddle','heart'],['laugh','Laugh','day']],
+ dance:[['boogie','Dance','dance'],['wave','Wave','flower'],['laugh','Giggle','day']],
  baby:[['crawl','Crawl','toy'],['steps','First steps','day'],['milk','Milk','milk'],['carry','Carry','heart'],['follow','Follow','flower']],
  food:[['rice','Rice','rice'],['milkDrink','Milk','milk'],['juiceDrink','Juice','juice'],['fruit','Mango','fruit'],['plate','Soup','pan']],
- cook:[['cook','Cook rice','rice'],['soup','Veggie soup','veggie'],['plate','Eat','pan'],['market','Market','market']],
- bath:[['wash','Splash!','hygiene']],
+ cook:[['ricePot','Cook rice','rice'],['soup','Veggie soup','veggie'],['plate','Eat','pan'],['market','Market','market']],
+ bath:[['bubbles','Splash!','hygiene']],
  toy:[['blocks','Stack','blocks'],['ball','Bounce','ball'],['bearToy','Teddy','teddy'],['rabbit','Bunny','bunny']],
- pets:[['feed','Feed','rice'],['washPet','Wash','bath'],['fetch','Fetch','ball'],['rename','Name','pen']],
- store:[['snack','Mango · 1★','fruit'],['taho','Taho · 1★','juice'],['buyBall','Toy ball · 3★','ball'],['toy','Play','toy']],
- market:[['buyVeg','Carrots · 1★','veggie'],['buyMango','Mango · 1★','fruit'],['cook','Kitchen','pan']],
+ pets:[['feed','Feed','rice'],['washPet','Wash','bath'],['fetch','Fetch','ball']],
+ store:[['snack','Mango · 1★','fruit'],['taho','Taho · 1★','juice'],['buyBall','Ball · 3★','ball']],
+ market:[['buyVeg','Carrots · 1★','veggie'],['buyMango','Mango · 1★','fruit']],
  park:[['slide','Slide','park'],['swing','Swing','swing'],['hoops','Shoot','hoop']],
+ yard:[['swing','Swing','swing'],['hoops','Shoot','hoop'],['garden','Garden','garden']],
  beach:[['swim','Swim','beach'],['castle','Build','castle']],
  school:[['count','Count','school'],['draw','Draw','paint'],['friend','Make a friend','heart']],
  fiesta:[['disco','Dance','dance'],['palo','Palayok','pot'],['familyMeal','Feast','rice']],
- hide:[['spot0','1','flower'],['spot1','2','flower'],['spot2','3','flower']]
+ map:placeNames.map(id=>[id,places[id],id])
 };
-const goods=[
- ['wall','Pastel walls','paint',4],['sofa','Ube sofa','room',6],['garland','Banderitas','fiesta',4],
- ['sunrise','Sunrise outfit','clothes',5],['bear','Plush bunny','bunny',3],['ballToy','Beach ball','beachBall',3]
-];
-const caption=()=>kidName(chosen())+' '+personalities[chosen()];
+const weatherOptions=[['morning','Sunrise','day'],['noon','Afternoon','day'],['sunset','Sunset','fiesta'],['bedtime','Night','night'],['rain','Make rain','rain'],['clear','Clear sky','day']];
 function wallet(){
  stars(0);
  $('#balance').innerHTML=icon('stars')+state.life.stars;
@@ -2216,190 +2399,154 @@ function wallet(){
 function button(id,name,pic,attr=''){
  return '<button type="button" data-do="'+id+'" '+attr+'>'+(pic?.startsWith('<')?pic:icon(pic||'heart'))+'<span>'+name+'</span></button>';
 }
-function say(s){$('#response').textContent=s}
-function refreshBook(){
- wallet();saveGame();updateCare();
-}
-function openPage(id,back=false){
- if(arrange)return;
- if(!book.open){historyPages=[];book.showModal()}
- else if(!back&&currentPage!==id)historyPages.push(currentPage);
- if(historyPages.length>15)historyPages.shift();
- stopSong();currentPage=id;
- currentAct=entry[id]||'';
- $('#pageTitle').textContent=pages[id];
- $('#back').hidden=!historyPages.length;
- wallet();
- page.className=id;
- page.innerHTML='<div id="response" role="status"></div>';
- let markup='';
- const l=state.life;
- if(id==='map'){
-  markup='<div class="places">'+placeNames.map(key=>button(key,places[key],miniPlace(key))).join('')+'</div>';
-  say('Where shall we go?');
- }else if(id==='family'){
-  markup='<div class="tiles">'+familyLinks.filter(a=>a[0]!=='baby'||kids[SAM].active).map(v=>button(...v)).join('')+'</div>';
-  say(caption()+'. Pick something to do!');
- }else if(id==='weather'){
-  markup='<div class="tiles">'+[['morning','Sunrise','day'],['noon','Afternoon','day'],['sunset','Sunset','fiesta'],['bedtime','Night','night'],['rain','Make rain','rain'],['clear','Clear sky','day']].map(v=>button(...v)).join('')+'</div>';
-  say('Day '+l.day+' · '+$('#weather').textContent+' · '+(l.rain?'Rainy':'Clear'));
- }else if(id==='shop'){
-  markup='<div class="tiles">'+goods.map(([key,label,pic,price])=>{
-   const own=has(key),on=equipped(key);
-   return button('shop-'+key,label+'<small>'+(own?(key==='sunrise'?'Wear':on?'In use':'Use'):'★ '+price)+'</small>',pic,'aria-pressed="'+on+'"');
-  }).join('')+'</div>';
-  say('Earn stars by playing and helping at home.');
- }else{
-  if(id==='hide')hideAgain();
-  if(id==='baby'&&kids[SAM].active)chooseKid(SAM);
-  if(id==='school')learning=1;
-  markup='<div id="scene"></div><div id="playButtons"></div>';
- }
- page.insertAdjacentHTML('afterbegin',markup);
- if(currentAct){
-  showScene(currentAct);buttons();
-  say(({garden:'Plant, water and pick your own carrots!',hide:'Where is '+kidName(hiddenKid)+'?',school:'Let’s count! Tap Count to add a star.',market:inventory(),pets:l.pet?l.pet.name+' is ready to play!':'Who would you like to adopt?',cook:inventory(),food:inventory(),baby:'Tap First steps to help Sam walk.',table:'Tap Eat together to fill everyone’s tummy.'})[id]||'Tap a picture to play!');
- }
- book.scrollTop=0;chime();
-}
 function inventory(){
  const stock=state.life.stock;
- return 'Carrots '+stock.veg+'   ·   Mangoes '+stock.mango+'   ·   Meals '+stock.meal;
+ return 'Carrots '+stock.veg+' · Mangoes '+stock.mango+' · Meals '+stock.meal;
 }
-function showScene(act){
- currentAct=act;penStroke=null;
- $('#scene').innerHTML=sceneArt(currentPage,act);
- if(act==='draw')drawBoard();
-}
-function buttons(){
- const id=currentPage,l=state.life;
- let opts=playButtons[id]||[];
- if(id==='pets'&&l.pet)opts=[...opts,l.pet.type==='dog'?['cat','Kitten','cat']:['dog','Puppy','dog']];
- if(id==='pets'&&!l.pet)opts=[['dog','Puppy','dog'],['cat','Kitten','cat']];
- if(id==='baby'&&family().length<2)opts=opts.slice(0,3);
- if(id==='garden')opts=[[
-  ['plant','watering','watering','pick'][l.crop],['Plant seeds','Water','Water again','Harvest'][l.crop],['garden','water','water','veggie'][l.crop]
- ],['cook','Kitchen','pan']];
- if(id==='hide'&&currentAct==='found')opts=[['again','Hide again','teddy']];
- if(id==='toy'&&equipped('ballToy'))opts=opts.map(o=>o[0]==='ball'?['ball','Beach ball','beachBall']:o);
- if(id==='toy')opts=opts.filter(v=>v[0]!=='rabbit'||has('bear'));
- if(id==='store'&&has('ballToy'))opts=opts.filter(v=>v[0]!=='buyBall');
- if(id==='school'&&currentAct==='draw')opts=[['color','Color','paint'],['draw','Clear','sweep'],['count','Count','school'],['friend','Friend','heart']];
- $('#playButtons').innerHTML=opts.map(([a,b,pic])=>button(a,b,pic==='pen'?'paint':pic,'aria-pressed="'+(a===currentAct)+'"')).join('');
-}
-function hideAgain(){
- const list=family();
- hiddenKid=list[Math.floor(Math.random()*list.length)];secretSlot=Math.floor(Math.random()*3);
+function say(s){$('#response').textContent=s}
+function refreshBook(){wallet();saveGame();updateCare()}
+function settings(id){
+ if(playing||arrange||job||!['pets','shop','weather'].includes(id))return;
+ hideTray();currentPage=id;
+ $('#pageTitle').textContent=pages[id];$('#back').hidden=true;
+ page.className=id;
+ page.innerHTML='<div id="response" role="status"></div>';
+ const l=state.life;
+ if(id==='shop'){
+  page.insertAdjacentHTML('afterbegin','<nav id="shopTabs"></nav><div id="shopGrid"></div>');
+  drawShop();say('Mix a color and a pattern. Your purchases stay unlocked.');
+ }else{
+  const list=id==='weather'?weatherOptions:[['dog','Puppy','dog'],['cat','Kitten','cat']];
+  page.insertAdjacentHTML('afterbegin','<div class="tiles">'+list.map(v=>button(...v)).join('')+'</div>');
+  say(id==='weather'?'Day '+l.day+' · '+$('#weather').textContent+' · '+(l.rain?'Rainy':'Clear'):
+   l.pet?l.pet.name+' · Pick a pet to switch or rename.':'Choose a friend to adopt.');
+ }
+ wallet();if(!book.open)book.showModal();
+ book.scrollTop=0;chime();
 }
 function petName(kind){
- const l=state.life;
- const name=(kind===l.pet?.type&&l.pet.name)||(kind==='cat'?'Mingming':'Bantay');
- const row=$('#playButtons');
- row.innerHTML='<form id="petName"><input type="text" maxlength="16" autocomplete="off" aria-label="Pet name" required><button>Save</button></form>';
- const input=row.querySelector('input');
- input.value=name;
- input.select();say(l.pet&&l.pet.type!==kind?'Save to switch pets.':'Give your friend a name.');
- row.querySelector('form').onsubmit=ev=>{
-  ev.preventDefault();l.pet={type:kind,name:input.value.trim()||name};petDraw();openPage('pets',true);refreshBook();
+ const l=state.life,name=(kind===l.pet?.type&&l.pet.name)||(kind==='cat'?'Mingming':'Bantay');
+ page.querySelector('form')?.remove();
+ page.insertAdjacentHTML('beforeend','<form id="petName"><input type="text" maxlength="16" autocomplete="off" aria-label="Pet name" required><button>Save</button></form>');
+ const input=page.querySelector('input');input.value=name;input.select();
+ say(l.pet&&l.pet.type!==kind?'Save to switch pets.':'Give your friend a name.');
+ $('#petName').onsubmit=ev=>{
+  ev.preventDefault();if(playing||!book.open)return;
+  l.pet={type:kind,name:input.value.trim()||name};petDraw();refreshBook();book.close();chime();
  };
 }
-function shopItem(id){
- const l=state.life,good=goods.find(v=>v[0]===id);
- if(!good)return;
- if(!has(id)){
-  if(!spend(good[3]))return;
-  l.owned.push(id);
- }
- if(id==='sunrise'){
-  sunrise=true;kids[chosen()].wear=baseLook(17);renderPeople();
- }else l.decor=equipped(id)?l.decor.filter(k=>k!==id):[...l.decor,id];
- houseWalls();renderFurniture();homeExtras();
- openPage(currentPage,true);
- say(id==='sunrise'?kidName(chosen())+' has a new outfit!':good[1]+(equipped(id)?' added!':' put away.'));
- refreshBook();
-}
-function spend(price){
- if(state.life.stars<price){say('Play or help clean up to earn more stars.');return false}
- stars(-price);return true;
-}
-function comfort(ids,key,n=100){
- for(const i of ids){
-  const k=kids[i],a=runtime[i];
-  k.needs[key]=Math.min(100,k.needs[key]+n);
-  if(!playing||k.needs[key]<99)continue;
-  // An activity with the player can satisfy a need before the automatic trip ends.
-  if(a.request===key)a.request=null;
-  if(a.goal?.mode===key){
-   freeDoors(i);a.goal=null;a.wait=.5;a.path=[];
-   switchPose(i,'idle');
-  }
+function changeSetting(ev){
+ if(playing||!book.open)return;
+ const b=ev.target.closest('button');
+ if(!b)return;
+ const id=b.dataset.do,l=state.life;
+ if(currentPage==='shop'){
+  if(b.dataset.category){shopTab=b.dataset.category;drawShop();book.scrollTop=0}
+  else if(id?.startsWith('shop-'))shopItem(id.slice(5));
+ }else if(currentPage==='pets'&&['cat','dog'].includes(id))petName(id);
+ else if(currentPage==='weather'&&weatherOptions.some(v=>v[0]===id)){
+  if(id==='rain'){l.rain=30;l.wet=49;if(l.crop===1)l.crop=2;homeExtras()}
+  else if(id==='clear'){l.rain=l.wet=0}
+  else l.time=({morning:60,noon:130,sunset:180,bedtime:190})[id];
+  paintDay(true);renderPeople();book.close();refreshBook();
  }
 }
-function playAct(act){
- const id=currentPage,l=state.life,stock=l.stock,i=chosen();
- if(act.startsWith('shop-'))return shopItem(act.slice(5));
- if(id==='weather'){
-  if(act==='rain'){l.rain=30;l.wet=49;if(l.crop===1)l.crop=2;homeExtras()}
-  else if(act==='clear'){l.rain=l.wet=0}
-  else{l.time=({morning:60,noon:130,sunset:180,bedtime:190})[act];newHour(hour())}
-  paintDay(true);renderPeople();book.close();refreshBook();return;
+function syncBar(){
+ $('#weather').disabled=$('#shop').disabled=playing;
+ $('#weather').title=playing?'Change time and weather in Edit':'Time & weather';
+ $('#shop').title=playing?'Spend stars in Edit':'Star shop';
+ $('#weather').setAttribute('aria-label',$('#weather').title);
+ $('#shop').setAttribute('aria-label',$('#shop').title);
+ for(const b of [$('#together'),$('#town'),$('#paws')])b.disabled=!!job;
+ $('#rooms').hidden=!!outing;$('#awayNav').hidden=!outing;
+ $('#home').disabled=!!job;
+ for(const b of all('[data-room]'))b.disabled=!!job;
+ $('#together').hidden=$('#paws').hidden=!!outing;
+ document.body.classList.toggle('away',!!outing);
+ document.body.classList.toggle('busy',!!job);
+}
+function showTray(html,type=''){
+ document.body.classList.add('choosing');
+ tray.className=type;tray.hidden=false;tray.innerHTML=html;syncBar();
+}
+function hideTray(){
+ tray.hidden=true;trayPage='';trail=[];tray.replaceChildren();
+ document.body.classList.remove('choosing');syncBar();
+}
+function menuChoices(id){
+ const l=state.life;
+ if(id==='garden')return [[['plant','watering','watering','pick'][l.crop],
+ ['Plant seeds','Water','Water again','Harvest'][l.crop],['garden','water','water','veggie'][l.crop]],['cook','Kitchen','pan']];
+ if(id==='family')return actions.family.filter(v=>v[0]!=='baby'||kids[SAM].active);
+ if(id==='baby'&&family().length===1)return actions.baby.slice(0,3);
+ if(id==='toy')return actions.toy.filter(v=>v[0]!=='rabbit'||has('bear')).map(v=>v[0]==='ball'&&equipped('ballToy')?['ball','Beach ball','beachBall']:v);
+ if(id==='store'&&has('ballToy'))return actions.store.slice(0,2);
+ return actions[id];
+}
+function openPage(id,sub=false){
+ if(arrange||job||book.open)return;
+ if(['weather','shop'].includes(id)||id==='pets'&&!playing)return settings(id);
+ if(id==='pets'&&!state.life.pet){message('Tap Edit, then Pets to adopt a friend');return}
+ if(outing&&id!==outing.id&&id!=='map')return;
+ if(sub&&trayPage)trail.push(trayPage);else if(!sub)trail=[];
+ trayPage=id;
+ const list=menuChoices(id);
+ const back=trail.length||outing&&id==='map',away=outing&&id===outing.id;
+ const info=['food','cook','market'].includes(id)?inventory():id==='map'?'Pick a place':id==='baby'?'Sam':away?'Tap a child':playing?'Choose an activity':'Choose to play';
+ const title=away?kidName(chosen()):pages[id];
+ const controls=away?'<button id="swapKid" class="round" aria-label="Next child">'+portrait(chosen(),kids[chosen()].hair,kids[chosen()].tone)+'</button>':
+   '<button id="fold" aria-label="'+(back?'Back':'Close')+'" class="round">'+icon(back?'next':'close')+'</button>';
+ const options=list.map(([a,name,pic])=>button(a,name,pic)).join('');
+ showTray('<div class="trayTitle">'+controls+'<div><b>'+title+'</b><small>'+info+'</small></div></div><div class="opts" style="--n:'+list.length+'">'+options+'</div>',back?'back':'');
+}
+function cancelOrBack(){
+ if(job){stopActivity();return}
+ if(trail.length){
+  const copy=trail.slice(),prev=copy.pop();openPage(prev);trail=copy;
+  if(trail.length){$('#fold').innerHTML=icon('next');$('#fold').setAttribute('aria-label','Back');tray.className='back'}
+ }else if(outing){if(trayPage==='map')openPage(outing.id);else goHome()}
+ else hideTray();
+}
+function pickAction(act){
+ if(job||!trayPage)return;
+ const choice=menuChoices(trayPage).find(a=>a[0]===act);
+ if(!choice)return;
+ if(trayPage==='map'||act==='market')return travel(act);
+ if(Object.hasOwn(actions,act)||act==='garden')return openPage(act,true);
+ beginAction(act,choice[1]);
+}
+function usePiece(key){
+ if(job||outing||arrange)return;
+ const links={radio:'dance',toy:'toy',hoop:'yard',swing:'yard',stove:'cook',garden:'garden',pet:'pets',bath:'bath',
+ tv:'tv',rice:'cook',kitchen:'cook',water:'garden',plants:'garden',fridge:'food',table:'table',sofa:'tv',bench:'yard',cabinet:'family',closet:'family'};
+ if(key==='bed'||key==='sink'||key==='bathDoor'){
+  if(!playing)return;
+  hideTray();
+  if(key==='sink'&&state.home.dishes)return requestChore('wash');
+  return requestNeed(key==='bed'?'sleep':key==='bathDoor'?'toilet':'hygiene');
  }
- if(act==='rename'||act==='cat'||act==='dog')return petName(act==='rename'?l.pet.type:act);
- if(act==='buyBall')return shopItem('ballToy');
- // Navigation is context-specific. Several pastimes are also the names of pages.
- const links=({table:['food','cook'],garden:['cook'],market:['cook'],cook:['market'],store:['toy']})[id];
- if(id==='family'||id==='map'||links?.includes(act))return openPage(act);
- let text='',gain=1;
- let participants=[i];
- if(act.startsWith('spot')){
-  if(+act.slice(-1)!==secretSlot){
-   $('#scene [data-hide="'+act.slice(-1)+'"]').style.opacity=.18;
-   note(415,551);say('Try another flower!');return;
-  }
-  act='found';text='You found '+kidName(hiddenKid)+'!';gain=2;
+ if(key==='lamp'||key==='fan'){message('Use Edit to change the lamp or fan.');return}
+ if(links[key])openPage(links[key]);
+}
+function initBook(){
+ for(const [btn,pic,caption,id] of [['together','heart','Family','family'],['town','map','Map','map'],['paws','pet','Pets','pets'],['shop','stars','<span id="points"></span>','shop']]){
+  $('#'+btn).innerHTML=icon(pic)+caption;
+  $('#'+btn).onclick=()=>openPage(id);
  }
- if(act==='again')return openPage('hide',true);
- if(['familyMeal','hug','wave','laugh','found','dance','disco','cars','bears','carry','follow'].includes(act))participants=family();
- if(act==='color'){
-  inkChoice=(inkChoice+1)%5;
-  say('Chalk · '+['Yellow','White','Pink','Blue','Green'][inkChoice]);return;
- }
- if(act==='draw')text='Draw on the board with your finger.';
- if(act==='count'){learning=learning%10+1;text=learning+' '+(learning===1?'star':'stars')+'!';note(328+28*learning,350+27*learning)}
- if(act==='friend')text='Kumusta! Meet Maya.';
- if(act==='cars'||act==='bears'){state.props.tv=act==='cars'?1:2;renderFurniture()}
- if(act==='steps'){l.steps=Math.min(5,l.steps+1);text=l.steps===5?'Look at Sam go!':'Little steps · '+l.steps+' / 5'}
- if(act==='crawl'||act==='steps'||act==='carry'||act==='laugh')soundBaby();
- if(act==='wash'){comfort([i],'hygiene');text='All clean!'}
- if(act==='plant'||act==='watering'||act==='pick'){
-  if(act==='pick'){stock.veg=Math.min(99,stock.veg+3);l.crop=0;gain=2;text='Three carrots! '+inventory()}
-  else{l.crop++;text=['','Seeds planted!','Little sprouts!','Ready to harvest!'][l.crop]}
-  state.props.water=act==='watering';renderFurniture();homeExtras();
- }
- if(act==='buyVeg'||act==='buyMango'){
-  if(!spend(1))return;
-  const key=act==='buyVeg'?'veg':'mango';
-  stock[key]=Math.min(99,stock[key]+2);gain=0;text=inventory();
- }
- if(act==='cook'||act==='soup'){
-  if(act==='soup'&&!stock.veg){say('Pick carrots from the garden or visit the market.');return}
-  if(act==='soup')stock.veg--;
-  stock.meal=Math.min(99,stock.meal+(act==='soup'?2:1));
-  state.props.rice=true;renderFurniture();text='Ready! '+inventory();
- }
- if(['familyMeal','taho','snack','milk','milkDrink','juiceDrink','rice','fruit','plate'].includes(act)){
-  if(['snack','taho'].includes(act)){if(!spend(1))return;gain=0}
-  if(act==='fruit'){if(!stock.mango){say('Find mangoes at the palengke.');return}stock.mango--}
-  if(act==='plate'&&!stock.meal){say('Cook something first!');return}
-  if(['plate','familyMeal'].includes(act)&&stock.meal)stock.meal--;
-  comfort(participants,'eat');state.home.dishes=Math.min(99,state.home.dishes+participants.length);
-  renderFurniture();text='Sarap! '+(act==='familyMeal'?'Everyone ate together.':inventory());
- }
- comfort(participants,'fun',35);
- showScene(act);buttons();stars(gain);
- say((text||'Ang galing!')+(gain?'   +'+gain+' ★':''));
- if(act==='dance'||act==='disco')song();else{stopSong();if(act!=='count')chime()}
- refreshBook();
+ $('#weather').onclick=()=>settings('weather');
+ $('#back').hidden=true;
+ $('#home').onclick=goHome;
+ book.onclose=()=>{page.replaceChildren();lastFrame=performance.now();saveGame()};
+ page.onclick=changeSetting;
+ tray.onclick=ev=>{
+  const b=ev.target.closest('button');
+  if(!b||b.disabled)return;
+  if(b.id==='fold'||b.id==='stop')return cancelOrBack();
+  if(b.id==='swapKid'){const list=family();return selectVisitor(list[(list.indexOf(chosen())+1)%list.length])}
+  if(job)return specialControl(b.dataset.do);
+  pickAction(b.dataset.do);
+ };
+ wallet();homeExtras();petDraw();paintDay(true);syncBar();
 }
 function stopSong(){clearInterval(musicTimer)}
 function song(){
@@ -2416,7 +2563,7 @@ function drawBoard(){
  const pad=$('#drawing');
  const point=ev=>new DOMPoint(ev.clientX,ev.clientY).matrixTransform(pad.getScreenCTM().inverse());
  pad.onpointerdown=ev=>{
-  pad.setPointerCapture(ev.pointerId);
+  ev.stopPropagation();pad.setPointerCapture(ev.pointerId);job.drew=true;
   const pt=point(ev);
   penStroke=document.createElementNS('http://www.w3.org/2000/svg','polyline');
   penStroke.setAttribute('points',pt.x+','+pt.y+' '+(pt.x+.4)+','+pt.y);
@@ -2430,35 +2577,513 @@ function drawBoard(){
  };
  pad.onlostpointercapture=()=>penStroke=null;
 }
-function usePiece(key){
- const links={radio:'dance',toy:'toy',hoop:'park',swing:'park',stove:'cook',garden:'garden',pet:'pets',bath:'bath',
- tv:'tv',rice:'cook',kitchen:'cook',water:'garden',plants:'garden',fridge:'food',table:'table',sofa:'friends',bench:'friends',cabinet:'family',closet:'family'};
- if(key==='bed'&&playing)return requestNeed('sleep');
- if(key==='sink'&&playing)return state.home.dishes?requestChore('wash'):requestNeed('hygiene');
- if(key==='bathDoor')return requestNeed('toilet');
- if(key==='lamp'||key==='fan'){
-  state.props[key]=!state.props[key];renderFurniture();saveGame();note(480,653);return;
- }
- if(!links[key])return;
- openPage(links[key]);
- if(key==='swing'||key==='hoop'){showScene(key==='swing'?'swing':'hoops');buttons()}
- if(key==='radio')song();
+
+
+// ACTIVITIES
+// Exactly one player-directed activity or journey can be in progress.
+// Only the completion transition may pay out or consume an ingredient.
+let job=null,outing=null;
+const films=['movie','cars','bears'];
+const groupActs=[...films,'familyMeal','boogie','wave','laugh','disco','hide'];
+const mealActs=['familyMeal','snack','taho','rice','plate','milk','milkDrink','juiceDrink','fruit'];
+const charges={buyVeg:1,buyMango:1,snack:1,taho:1,buyBall:3};
+const lengthOf={movie:12,cars:10,bears:10,familyMeal:9,soup:8,ricePot:8,slide:8,swing:9,hoops:8,hide:6,draw:6,count:5,plant:5,watering:5,pick:6,buyVeg:4,buyMango:4,buyBall:4};
+const roomOf=id=>Math.floor(state.layout.indexOf(id)/2);
+const itemX=id=>spot(state.layout.indexOf(id));
+const centered=(n,index,gap)=>(index-(n-1)/2)*gap;
+function canStart(a){
+ if(state.life.stars<(charges[a]||0))return 'Play an activity to earn more stars.';
+ if(a==='fruit'&&!state.life.stock.mango)return 'Find mangoes at the palengke.';
+ if(a==='plate'&&!state.life.stock.meal)return 'Cook a meal first.';
+ if(a==='soup'&&!state.life.stock.veg)return 'Grow carrots or visit the palengke.';
+ return '';
 }
-function initBook(){
- for(const [btn,pic,caption,id] of [['together','heart','Family','family'],['town','map','Map','map'],['paws','pet','Pets','pets'],['shop','stars','<span id="points"></span>','shop']]){
-  $('#'+btn).innerHTML=icon(pic)+caption;
-  $('#'+btn).onclick=()=>openPage(id);
+function participants(action){
+ const i=chosen();
+ if(groupActs.includes(action))return family();
+ if(['steps','milk','crawl'].includes(action))return [SAM];
+ if(['hug','carry','follow'].includes(action)){
+  const other=kids[SAM].active&&i!==SAM?SAM:family().find(j=>j!==i);
+  return other==null?[i]:[i,other];
  }
- $('#weather').onclick=()=>openPage('weather');
- $('#back').innerHTML=icon('next');
- $('#back').onclick=()=>openPage(historyPages.pop(),true);
- book.onclose=()=>{stopSong();page.replaceChildren();lastFrame=performance.now();saveGame();if(playing)report()};
- page.onclick=ev=>{
-  const btn=ev.target.closest('[data-do]'),obj=ev.target.closest('[data-hide]');
-  if(btn)playAct(btn.dataset.do);
-  else if(obj&&currentAct==='hide')playAct('spot'+obj.dataset.hide);
- };
- wallet();homeExtras();petDraw();paintDay(true);
+ if(['soup','ricePot'].includes(action)&&i===SAM){
+  const helper=family().find(k=>k!==SAM);
+  if(helper!=null)return [helper,i];
+ }
+ return [i];
+}
+function homePlan(a,ids){
+ const kitchen=['soup','ricePot'].includes(a),food=mealActs.includes(a);
+ const at={crawl:'cabinet',steps:'cabinet',follow:'cabinet',carry:'cabinet',milk:'bed',bubbles:'bath',washPet:'bath',
+  toy:'cabinet',blocks:'cabinet',ball:'cabinet',rabbit:'cabinet',bearToy:'cabinet',swing:'bench',watering:'plants',pick:'plants',plant:'plants',fetch:'bench',feed:'kitchen'};
+ const item=at[a]||(kitchen?'kitchen':food?'table':'sofa');
+ const room=a==='hoops'?4:roomOf(item),mid=room*500+250;
+ let x=mid,y=425,scale=.83,gap=109;
+ if(films.includes(a)){x=mid+(itemX('sofa')>mid?37:-37);y=404;gap=100}
+ else if(kitchen||food){x=mid+(itemX(item)>mid?41:-41);y=416;gap=118;scale=.81}
+ else if(a==='swing'){x=itemX('bench');y=310}
+ else if(a==='hoops'){x=2189;y=347}
+ else if(a==='bubbles'){x=1765;y=424}
+ else if(['hug','carry'].includes(a))gap=80;
+ const goals=ids.map((i,n)=>{
+  let px=x+centered(ids.length,n,gap);
+  if(a==='hoops')px=x-124;
+  if(['crawl','steps','follow'].includes(a))px=x-145+n*102;
+  if(kitchen&&i===SAM&&ids.length>1)px=x-163;
+  if(['plant','watering','pick','feed','washPet','fetch','blocks'].includes(a))px=x-112;
+  return {x:px,y};
+ });
+ return {x,y,room,item,scale,goals};
+}
+function release(i){
+ freeDoors(i);
+ Object.assign(runtime[i],{mode:'idle',path:[],goal:null,request:null,direct:null,crawl:false,phase:0,wait:.7+i*.28});
+ drawPerson(i);
+}
+// Anyone standing right where a game will happen can step aside to watch.
+// Keep children already doing a care task at their reserved spot.
+function makeSpace(j){
+ const {plan,ids}=j,walkers=[...ids];
+ const others=family().filter(i=>!ids.includes(i));
+ const reserved=others.map(i=>kids[i].x);
+ const radius=['soup','ricePot','fetch','steps','crawl','follow','hoops','pick','plant','watering'].includes(j.action)?238:183;
+ const candidates=[-1,1].flatMap(dir=>[0,1,2,3,4].map(n=>plan.x+dir*(radius+n*121)))
+    .filter(x=>x>=70&&x<=worldWidth-70);
+ for(const i of others){
+  const k=kids[i];
+  if(!available(i)||runtime[i].request||Math.abs(k.x-plan.x)>=radius)continue;
+  const x=candidates.filter(x=>reserved.every(px=>Math.abs(x-px)>105))
+    .sort((a,b)=>Math.abs(a-k.x)-Math.abs(b-k.x))[0];
+  if(x===undefined)continue;
+  walkers.push(i);reserved.push(x);plan.goals.push({x,y:408+i*13});
+ }
+ return walkers;
+}
+function walkHomeGroup(j){
+ const ids=j.walkers=makeSpace(j);
+ follow=null;cancelDrag();
+ state.room=j.plan.room;navUpdate();
+ j.from=ids.map(i=>({x:kids[i].x,y:kids[i].y}));
+ j.duration=0;
+ ids.forEach((i,n)=>{
+  release(i);
+  const k=kids[i],goal=j.plan.goals[n];
+  k.dir=goal.x<k.x?-1:1;
+  runtime[i].mode='walk';drawPerson(i);
+  const dist=Math.hypot(goal.x-k.x,goal.y-k.y);
+  goal.duration=clamp(dist/288,.75,4.9);
+  j.duration=Math.max(j.duration,goal.duration);
+ });
+ renderFurniture();focusAction();
+}
+function focusAction(){
+ if(outing){frameTown();return}
+ if(!job)return;
+ const j=job;
+ const center=j.plan.room*500+250;
+ const t=['approach','leave'].includes(j.phase)?Math.min(1,j.elapsed/Math.max(.7,j.duration*.78)):1;
+ setView((1-t)*j.cameraStart+t*(center-span/2));
+}
+function moveHomeGroup(j,dt){
+ const t=j.elapsed;
+ j.walkers.forEach((i,n)=>{
+  const k=kids[i],a=runtime[i],from=j.from[n],to=j.plan.goals[n];
+  const u=Math.min(t/to.duration,1),lane=372+25*i;
+  const oldX=k.x,oldY=k.y;
+  k.x=from.x+(to.x-from.x)*clamp((u-.08)/.84,0,1);
+  k.y=u<.15?from.y+(lane-from.y)*u/.15:u>.85?lane+(to.y-lane)*(u-.85)/.15:lane;
+  a.phase+=Math.min(dt*15,Math.hypot(oldX-k.x,oldY-k.y)*.16);
+  if(u===1&&a.mode==='walk'){k.y=to.y;k.x=to.x;a.mode='idle';drawPerson(i)}
+  position(i);
+ });
+ sortPeople();focusAction();petMove(dt);
+}
+function beginAction(a,label){
+ if(job||book.open||arrange)return;
+ const error=canStart(a);if(error){message(error);return}
+ const origin=trayPage;
+ if(!playing)modeSwitch();
+ if(origin==='baby')state.selected=SAM;
+ const ids=participants(a);
+ if(a==='hide'){
+  hiddenKid=ids[Math.floor(Math.random()*ids.length)];secretSlot=Math.floor(Math.random()*3);
+ }
+ job={action:a,label,origin,ids,elapsed:0,phase:'approach',cameraStart:camera,seconds:lengthOf[a]||7,found:false};
+ if(outing)walkTownGroup(job);
+ else{job.plan=homePlan(a,ids);walkHomeGroup(job)}
+ beginProgress('Walking over');
+ note(485,690);
+}
+function beginProgress(label){
+ const j=job;trayPage='';trail=[];message('');
+ const title=j.action==='travel'?j.label:j.label+' · '+(charges[j.action]?'Purchase':'★ '+(j.action==='pick'||j.action==='hide'?2:1));
+ showTray('<div id="timer"><strong></strong><div id="running"><i></i></div><span></span></div>'+
+  '<div id="special"></div><button id="stop" class="mini">'+icon('close')+'Stop</button>','running');
+ $('#timer strong').textContent=title;
+ j.lastLabel='';progress(label,0);
+}
+function progress(label,t){
+ if(!job)return;
+ if(job.lastLabel!==label){$('#timer span').textContent=label;job.lastLabel=label}
+ $('#running i').style.transform='scaleX('+clamp(t,0,1)+')';
+}
+function startDoing(){
+ const j=job,a=j.action;
+ j.phase='doing';j.elapsed=0;
+ if(outing)townPerformance(j);
+ else homePerformance(j);
+ if(a==='boogie'||a==='disco')song();
+ if(['crawl','steps','carry','laugh'].includes(a))soundBaby();
+ if(a==='draw'){
+  j.drew=false;drawBoard();
+  $('#special').innerHTML=button('color','Color','paint')+button('clear','Clear','sweep')+button('done','Done','done','disabled');
+ }
+ if(a==='hide')$('#special').innerHTML=[0,1,2].map(n=>button('spot'+n,String(n+1),'flower')).join('');
+ progress(a==='hide'?'Find '+kidName(hiddenKid):j.seconds+'s',0);
+}
+function specialControl(a){
+ if(!job||job.phase!=='doing'||!a)return;
+ if(a.startsWith('spot'))return guess(+a.slice(4));
+ if(job.action!=='draw')return;
+ if(a==='color'){inkChoice=(inkChoice+1)%5;message('Chalk · '+['Yellow','White','Pink','Blue','Green'][inkChoice]);return}
+ if(a==='clear'){$('#chalk').replaceChildren();job.drew=false;return}
+ if(a==='done'&&job.drew&&job.elapsed>=job.seconds)finishActivity();
+}
+function guess(n){
+ if(job?.action!=='hide'||job.phase!=='doing'||job.found)return;
+ if(n!==secretSlot){
+  $('#event [data-hide="'+n+'"]').style.opacity=.18;
+  note(413,523);message('Try another flower!');return;
+ }
+ job.found=true;job.foundAt=job.elapsed;
+ $('#special').replaceChildren();chime();
+ $('#event').innerHTML=onFloor(job.plan,performanceArt('found'));
+}
+function finishActivity(){
+ const j=job;
+ if(!j||j.phase!=='doing'||j.elapsed<j.seconds)return;
+ const a=j.action,l=state.life,stock=l.stock;
+ if(a==='draw'&&!j.drew||a==='hide'&&(!j.found||j.elapsed-j.foundAt<1.4))return;
+ const error=canStart(a);
+ if(error){stopActivity();message(error);return}
+ // Mark settled before any state changes or button updates.
+ j.phase='settled';
+ let result='Ang galing!',gain=charges[a]?0:['hide','pick'].includes(a)?2:1;
+ if(charges[a])stars(-charges[a]);
+ if(a==='buyBall'){
+  if(!has('ballToy')){l.owned.push('ballToy');l.decor.push('ballToy')}
+  result='Beach ball added to Toys!';
+ }
+ if(a==='buyVeg'||a==='buyMango'){
+  const key=a==='buyVeg'?'veg':'mango';stock[key]=Math.min(99,stock[key]+2);result=inventory();
+ }
+ if(a==='plant'||a==='watering'||a==='pick'){
+  if(a==='pick'){stock.veg=Math.min(99,stock.veg+3);l.crop=0;result='Three carrots!'}
+  else{l.crop=Math.min(3,l.crop+1);result=['','Seeds planted!','Little sprouts!','Ready to harvest!'][l.crop]}
+  state.props.water=a==='watering';
+ }
+ if(a==='ricePot'||a==='soup'){
+  if(a==='soup')stock.veg--;
+  stock.meal=Math.min(99,stock.meal+(a==='soup'?2:1));result='Ready! '+inventory();
+ }
+ if(a==='steps'){l.steps=Math.min(5,l.steps+1);result=l.steps===5?'Look at Sam go!':'First steps · '+l.steps+' / 5'}
+ if(a==='bubbles'){kids[j.ids[0]].needs.hygiene=100;result='All clean!'}
+ if(mealActs.includes(a)){
+  if(a==='fruit')stock.mango--;
+  if((a==='plate'||a==='familyMeal'&&!outing)&&stock.meal)stock.meal--;
+  j.ids.forEach(i=>kids[i].needs.eat=100);
+  if(!outing)state.home.dishes=Math.min(99,state.home.dishes+j.ids.length);
+  result='Sarap!';
+ }
+ if(a==='hide')result='Found '+kidName(hiddenKid)+'!';
+ for(const i of j.ids)kids[i].needs.fun=Math.min(100,kids[i].needs.fun+35);
+ stars(gain);
+ const next=j.origin;
+ clearJob();
+ if(outing){renderTown();openPage(outing.id)}
+ else if(next==='garden'||next==='cook')openPage(next);
+ saveGame();message(result+(gain?'  +'+gain+' ★':''),1900);chime();
+}
+function resetStage(){
+ $('#event').replaceChildren();$('#event').removeAttribute('transform');
+ $('#event').removeAttribute('class');
+ $('#world').removeAttribute('data-show');
+ for(const e of all('.stowed'))e.classList.remove('stowed');
+ stopSong();penStroke=null;
+}
+function clearJob(){
+ const j=job;job=null;resetStage();
+ if(outing&&j&&j.action!=='travel'){
+  family().forEach(i=>outing.points[i]=standing(i));
+ }
+ if(!outing&&j){
+  (j.walkers||j.ids).forEach(release);
+  renderFurniture();homeExtras();renderPeople();petDraw();controls();report();
+ }
+ hideTray();
+}
+function stopActivity(){
+ if(!job)return;
+ const moving=job.action==='travel';
+ if(moving)endSession();
+ else{
+  clearJob();
+  if(outing){renderTown();openPage(outing.id)}
+ }
+ message('Stopped',900);
+}
+function endSession(){
+ const wasAway=!!outing;
+ outing=null;$('#street').replaceChildren();$('#neighbors').replaceChildren();
+ clearJob();
+ if(wasAway){family().forEach(release);sizeScene();renderPeople();renderFurniture();petDraw();navUpdate()}
+}
+function advanceAction(dt){
+ const j=job;
+ if(!j)return;
+ j.elapsed+=dt;
+ if(j.action==='travel'){tickTravel(j,dt);return}
+ if(j.phase==='approach'){
+  if(outing)moveVisitors(j);else moveHomeGroup(j,dt);
+  progress('Walking over',j.elapsed/j.duration);
+  if(j.elapsed>=j.duration)startDoing();
+  return;
+ }
+ if(j.phase!=='doing')return;
+ if(j.action==='slide')slideMotion(j.elapsed);
+ const done=j.elapsed>=j.seconds;
+ let label=Math.max(0,Math.ceil(j.seconds-j.elapsed))+'s';
+ if(j.action==='hide'&&!j.found)label='Find '+kidName(hiddenKid);
+ if(j.action==='draw'){
+  $('#special [data-do="done"]').disabled=!j.drew||!done;
+  label=done?(j.drew?'Tap Done':'Draw on the board'):'Draw · '+label;
+ }
+ progress(label,j.elapsed/j.seconds);
+ if(!done||j.action==='draw')return;
+ finishActivity();
+}
+
+function onFloor(plan,v){
+ return g(plan.x,plan.y,g(-320,-290,v),plan.scale);
+}
+function movieNight(j){
+ const x=j.plan.x,y=j.plan.y;
+ const purple=equipped('sofa'),clothColor=purple?'#a781d9':'#ff996a';
+ const len=Math.max(265,j.ids.length*101+32);
+ const sofa=shadow(0,0,len*.54)+both(r(len/2-35,-31,19,32,wood,3,4))+
+  r(-len/2,-148,len,125,clothColor,3,25)+
+  many(j.ids.length,n=>g(centered(j.ids.length,n,(len-8)/j.ids.length),-96,
+    r(-(len-14)/j.ids.length/2,-44,(len-14)/j.ids.length,91,purple?'#dac1ff':'#ffc597',2,17)+c(0,0,4,clothColor,0)))+
+  r(-len/2,-61,len,46,clothColor,3,12)+r(-len/2,-64,len,27,cream,2.5,10)+
+  both(g(len/2,-53,r(-16,-35,31,72,clothColor,3,12)+r(-19,-38,38,16,honey,3,6)));
+ const reel=n=>g(0,0,tvPicture(n),1.96);
+ const screen=g(0,-290,r(-115,-75,230,154,ink,4,12)+
+  (j.action==='movie'?reel(1)+anim('secondReel',reel(2)):reel(j.action==='bears'?2:1))+
+  g(0,69,many(3,n=>c(8*n-8,0,2.5,n===2?mint:white,0)))+r(-24,77,48,7,edge,1,3));
+ const kidsSeated=j.ids.map((i,n)=>g(centered(j.ids.length,n,100),-46,
+  group(anim('movieKid',actor(i,'tv'),-n*.56),'data-watching="'+i+'"'),scales[i]*.77)).join('');
+ return r(0,-650,2500,1800,'#30214270',0)+g(x,y,
+  c(0,-200,268,'url(#sun)',0)+screen+sofa+kidsSeated+
+  g(-len/2+21,-45,r(-15,-28,30,32,rose,2,4)+many(4,n=>c(-12+n*8,-28-n%2*4,6,cream,1.6))+g(0,-11,star,.9)));
+}
+function homePerformance(j){
+ const a=j.action,plan=j.plan;
+ const stow=selector=>all(selector).forEach(node=>node.classList.add('stowed'));
+ j.ids.forEach(i=>stow('#kid'+i));
+ const hideItem=id=>stow('[data-piece="'+state.layout.indexOf(id)+'"]');
+ const hideProp=id=>stow('[data-object="'+id+'"]');
+ const layer=$('#event');
+ if(films.includes(a)){
+  hideItem('sofa');hideProp('radio');hideItem('tv');
+  layer.innerHTML=movieNight(j);return;
+ }
+ if(a==='swing'){
+  hideItem('bench');
+  layer.innerHTML=g(itemX('bench'),313,swingFrame+g(0,-255,anim('swaySeat',g(0,255,g(0,-63,actor(chosen(),'sit'),1.25)+swingSeat))),.92);return;
+ }
+ if(a==='hoops'){
+  hideProp('hoop');
+  layer.innerHTML=g(2150,426,g(116,-32,hoop,1.34)+visitor(chosen(),-109,0,'wave',1,'shoot')+g(-61,-145,anim('shootBall',ball)),.89);return;
+ }
+ if(a==='bubbles')hideProp('bath');
+ if(['feed','fetch','washPet'].includes(a))stow('#pet');
+ if(mealActs.includes(a)&&a!=='milk')hideItem('table');
+ if(a==='ricePot'||a==='soup')hideProp('stove');
+ if(['plant','watering','pick'].includes(a))hideProp('garden');
+ const variant=({ricePot:'cook',boogie:'dance'})[a]||a;
+ layer.innerHTML=onFloor(plan,performanceArt(variant));
+ if(a==='hide')layer.setAttribute('class','hiding');
+}
+function frameTown(){
+ const ratio=el.stage.clientWidth/Math.max(1,el.stage.clientHeight);
+ const h=Math.max(490,655/ratio);
+ el.world.setAttribute('viewBox',[320-h*ratio/2,184-h/2,h*ratio,h].join(' '));
+}
+function standing(i){
+ const list=family(),n=list.indexOf(i);
+ return {x:320+centered(list.length,n,140),y:379+(n%2)*13};
+}
+function visitorLayer(exclude=[],walking=false){
+ $('#neighbors').innerHTML=family().filter(i=>!exclude.includes(i)).map(i=>{
+  const pos=outing.points[i];
+  const selected=chosen()===i&&!job;
+  return group((selected?e(0,2,51,10,gold)+e(0,1,41,7,white):shadow(0,2,48))+
+    g(0,0,anim(walking?'stroll':'waiting',actor(i,walking?'walk':'idle'),-.18*i),scales[i]*.82)+
+    r(-48,-144,96,148,'transparent',0),
+    'data-visitor="'+i+'" transform="translate('+pos.x+' '+pos.y+')"');
+ }).join('');
+}
+function selectVisitor(i){
+ if(job||!outing||!kids[i].active)return;
+ state.selected=i;visitorLayer();openPage(outing.id);saveGame();note(558,775);
+}
+function placeBackground(id,act){
+ const park=id==='park',school=id==='school',seaSide=id==='beach';
+ const floor=park?'#80c66a':seaSide?'#ffe1a8':school?'#ffd998':'#f3cd92';
+ const tile=school?'#ffd490':sky;
+ const extra=park?many(20,i=>g(616*seeds(i,2),319+102*seeds(i,1),flower,.9+seeds(i,4))):'';
+ const outskirt=school?many(30,i=>r(-880+i*93,36,84,202,'#e7ae69',0,4)):
+  many(20,i=>g(i%2?-60-i*84:671+i*90,120-i%4*26,
+    g(0,-78,cloud,.82)+c(0,31,75,'#77bf6e',0)+c(31,42,58,'#a2d261',0)));
+ const lane=park?r(-1800,227.55,4400,306.85,'url(#lawn)',0):
+  school?r(-1800,238,4400,100,'url(#wood)',0):
+  seaSide?'':r(-1800,189,4400,45,'#b38f88',0)+many(45,i=>r(-1720+i*86,207,42,4,cream,0));
+ const base=r(-1800,-950,4400,2300,tile,0)+(school?'':r(-1800,0,4400,332,'url(#sky)',0))+
+  (seaSide?r(-1600,138,4000,140,'#54c6df',0):outskirt)+
+  r(-1800,school?238:seaSide?229:park?228:182,4400,1200,floor,0)+lane;
+ const art=spotArt(id,act);
+ const cues=!job&&park?g(113,104,anim('bubble',g(0,0,star,1.6)))+g(465,125,anim('bubble',g(0,0,star,1.65))):'';
+ const trim=many(30,i=>g(-520+59*i,489+seeds(i,8)*32,c(0,0,53,i%2?'#64ac67':'#73c67e',0)+g(-6,-28,flower,1.33)));
+ return base+art+extra+cues+trim+(dark()?r(-1550,-700,3800,1700,'#33295b4f',0):'');
+}
+function renderTown(act=''){
+ frameTown();
+ const id=outing.id;
+ $('#placeTitle').textContent=places[id];
+ $('#street').innerHTML=placeBackground(id,act);
+ visitorLayer();
+}
+function touchPlace(pt){
+ const id=outing.id;
+ if(trayPage!==id){openPage(id);return}
+ if(id==='park'&&pt.y<307){
+  if(pt.x>=0&&pt.x<=315)pickAction('slide');
+  else if(pt.x>=338&&pt.x<=610)pickAction('swing');
+ }else if(id==='school'&&pt.x<450&&pt.y>=48&&pt.y<=270)pickAction('draw');
+ else if(id==='beach'&&pt.y>135&&pt.y<214)pickAction('swim');
+}
+function walkTownGroup(j){
+ const target=({slide:[272,282],swing:[467,272],hoops:[275,290],draw:[547,316],friend:[541,316],count:[535,310],
+  swim:[315,230],castle:[238,306],palo:[383,305],buyVeg:[396,300],buyMango:[396,300],buyBall:[396,300]})[j.action]||[320,291];
+ j.from=j.ids.map(i=>({...outing.points[i]}));
+ j.goals=j.ids.map((i,n)=>({x:target[0]+centered(j.ids.length,n,138),y:target[1]}));
+ j.duration=clamp(Math.max(...j.goals.map((to,n)=>Math.hypot(j.from[n].x-to.x,j.from[n].y-to.y)))/184,.95,2.65);
+ visitorLayer();
+ for(const i of j.ids)$('#neighbors [data-visitor="'+i+'"] .waiting')?.classList.replace('waiting','stroll');
+}
+function moveVisitors(j){
+ const t=Math.min(1,j.elapsed/j.duration);
+ j.ids.forEach((i,n)=>{
+  const a=j.from[n],b=j.goals[n],v=outing.points[i];
+  v.x=a.x+(b.x-a.x)*t;v.y=a.y+(b.y-a.y)*t;
+  const el=$('#neighbors [data-visitor="'+i+'"]');
+  el.setAttribute('transform','translate('+v.x+' '+v.y+') scale('+(a.x>b.x?-1:1)+' 1)');
+ });
+}
+function townPerformance(j){
+ const a=j.action;
+ if(a==='count')learning=learning%10+1;
+ renderTown(a);
+ visitorLayer(j.ids);
+ if(a==='draw')$('#neighbors').replaceChildren();
+ let art;
+ if(a==='buyBall')art=visitor(chosen(),411,301,'wave',1.09)+g(485,250,anim('bounceBall',beachBall),1.35);
+ else if(a==='slide')art=group(g(0,0,anim('stroll',actor(chosen(),'walk')),1.04),'id="slider"');
+ else art=performanceArt(a);
+ $('#event').innerHTML=art;
+ if(a==='slide')slideMotion(0);
+}
+function slideMotion(t){
+ const u=(t%4)/4;
+ const el=$('#slider');
+ const climbing=u<.39;
+ if(el.dataset.climb!==String(climbing)){
+  el.dataset.climb=String(climbing);
+  el.innerHTML=g(0,0,anim(climbing?'stroll':'slideKid',actor(chosen(),climbing?'walk':'sit')),1.02);
+ }
+ const x=climbing?270-36*u/.39:u<.5?234-(u-.39)*250:u<.84?207-(u-.5)*491:40+(u-.84)*1438;
+ const y=climbing?273-165*u/.39:u<.5?108:u<.84?108+Math.sin((u-.5)/.34*Math.PI/2)*148:256+(u-.84)*106;
+ el.setAttribute('transform','translate('+x+' '+y+')');
+}
+
+
+function travel(destination){
+ if(job||!placeNames.includes(destination))return;
+ if(outing?.id===destination)return openPage(destination);
+ if(!playing)modeSwitch();
+ const ids=family();
+ const j=job={action:'travel',label:places[destination],destination,ids,phase:'leave',elapsed:0,cameraStart:camera};
+ if(outing)departPlace(j);
+ else{
+  j.plan={room:4,goals:ids.map((i,n)=>({x:2250+centered(ids.length,n,104),y:402+n%2*35}))};
+  walkHomeGroup(j);
+ }
+ beginProgress('Heading out');note(523,784);
+}
+function departPlace(j){
+ j.from=j.ids.map(i=>({...outing.points[i]}));j.duration=1.35;
+ j.goals=j.ids.map((i,n)=>({x:735+n*100,y:380}));
+ visitorLayer([],true);
+}
+function goHome(){
+ if(!outing||job)return;
+ job={action:'travel',label:'Bahay Natin',destination:null,ids:family(),phase:'leave',elapsed:0};
+ departPlace(job);beginProgress('Going home');
+}
+function ride(j){
+ j.elapsed=0;j.duration=1.95;j.phase='ride';
+ outing={id:j.destination,points:{}};
+ syncBar();frameTown();
+ $('#placeTitle').textContent=j.label;
+ $('#neighbors').replaceChildren();
+ $('#street').innerHTML=r(-1800,-900,4500,2500,sky,0)+r(-1800,130,4500,1500,'#b2de75',0)+
+  many(28,i=>g(-920+i*96,123,g(0,-95,cloud,.86)+c(0,30,80,leaf,0)))+
+  r(-1800,195,4500,166,'#af9194',0)+many(35,i=>r(-1300+i*97,302,49,6,white,0))+
+  g(569,168,hen,1.3)+g(98,192,taho,1.13);
+ const passengers=j.ids.map((i,n)=>g(centered(j.ids.length,n,58),-24,faceParts(i,kids[i].hair,kids[i].tone).head,.69)).join('');
+ const bus=both(c(106,-1,23,ink,3)+c(106,-1,12,cream,2))+
+  r(-148,-124,287,110,mint,4,15)+r(-135,-111,262,76,cream,3,8)+passengers+
+  r(-158,-59,315,44,red,3,12)+r(-161,-132,314,16,gold,3,7)+
+  g(0,-27,textMark('Bahay Natin',0,23,white))+both(c(134,-37,10,gold,2));
+ $('#event').innerHTML=group(bus,'id="jeep" transform="translate('+(reduce.matches?320:j.destination?-200:840)+' 288)"');
+ note(276,370,.15);note(324,394,.16,.16);
+}
+function arrive(j){
+ if(!j.destination){
+  endSession();visit(4);message('Welcome home!');return;
+ }
+ j.phase='enter';j.elapsed=0;j.duration=1.3;
+ j.goals=j.ids.map(standing);
+ j.from=j.goals.map(p=>({x:p.x-615,y:p.y}));
+ j.ids.forEach((i,n)=>outing.points[i]={...j.from[n]});
+ renderTown();visitorLayer([],true);
+}
+function tickTravel(j,dt){
+ const t=Math.min(1,j.elapsed/j.duration);
+ if(j.phase==='leave'){
+  if(outing)moveVisitors(j);else moveHomeGroup(j,dt);
+  progress(outing?'On our way':'Walking to the gate',t*.42);
+  if(t===1)ride(j);
+ }else if(j.phase==='ride'){
+  const x=reduce.matches?320:j.destination?-200+1040*t:840-1040*t;
+  $('#jeep').setAttribute('transform','translate('+x+' '+(288+Math.sin(t*39)*2)+')');
+  progress('Riding the jeepney',.42+t*.36);
+  if(t===1){resetStage();arrive(j)}
+ }else{
+  moveVisitors(j);
+  progress('Arriving',.78+t*.22);
+  if(t===1){job=null;renderTown();openPage(outing.id);chime()}
+ }
 }
 
 
@@ -2476,7 +3101,9 @@ function floorPlace(i,x,y){
  state.room=floorRoom(k.x);drawPerson(i);sortPeople();navUpdate();saveGame();
 }
 function chooseKid(i){
- if(arrange)return;
+ if(arrange||job)return;
+ if(outing){selectVisitor(i);return}
+ if(trayPage)hideTray();
  const k=kids[i];
  if(!k.active){
   if(playing)return;
@@ -2486,6 +3113,8 @@ function chooseKid(i){
  centerChild(i);controls();renderPeople();report();if(!playing)petDraw();saveGame();note(465+i*63,729+i*59);
 }
 function visit(i){
+ if(outing||job)return;
+ hideTray();
  follow=null;navigate(i);
  note(492,565);saveGame();
 }
@@ -2540,6 +3169,15 @@ function cancelDrag(){
 }
 el.world.addEventListener('pointerdown',ev=>{
  if(drag||ev.button!==0)return;
+ if(outing||job){
+  const found=ev.target.closest('[data-hide]'),who=ev.target.closest('[data-visitor]');
+  if(found&&job?.action==='hide')guess(+found.dataset.hide);
+  else if(outing&&!job){
+   if(who)selectVisitor(+who.dataset.visitor);
+   else touchPlace(coords(ev));
+  }
+  return;
+ }
  ev.preventDefault();
  const point=coords(ev),kid=ev.target.closest('[data-kid]'),piece=ev.target.closest('[data-piece]');
  const obj=ev.target.closest('[data-object]')?.dataset.object;
@@ -2602,6 +3240,7 @@ el.world.addEventListener('pointerup',ev=>{
    }
   }else if(!d.moved&&!arrange){
    if(d.obj)interact(d.obj);
+   else if(d.slot!=null&&state.layout[+d.slot]==='sofa')usePiece('sofa');
    else if(pt.y>=274&&pt.y<=514){floorPlace(state.selected,pt.x,pt.y);note(590,431)}
   }
  }
@@ -2612,8 +3251,10 @@ el.world.addEventListener('keydown',ev=>{
  if(ev.key!=='Enter'&&ev.code!=='Space')return;
  const n=ev.target.dataset;
  ev.preventDefault();ev.stopPropagation();
+ if(outing||job)return;
  if(arrange&&n.piece!=null)trade(+n.piece);
  else if(n.object)interact(n.object);
+ else if(n.piece!=null&&playing)usePiece(+n.piece===7?'bathDoor':state.layout[+n.piece]);
  else if(n.kid!=null){chooseKid(+n.kid);if(playing)openPage('family');else openCloset()}
  else modeSwitch();
 });
@@ -2654,6 +3295,8 @@ el.world.tabIndex=0;
 addEventListener('keydown',ev=>{
  unlock();
  if(el.ward.open||el.info.open||book.open||ev.repeat)return;
+ if(ev.key==='Escape'&&(job||trayPage||outing)){ev.preventDefault();cancelOrBack();return}
+ if(outing||job)return;
  if(ev.code==='Space'&&ev.target===document.body){ev.preventDefault();modeSwitch()}
  if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){
   ev.preventDefault();
@@ -2681,7 +3324,7 @@ const wide=matchMedia('(orientation:landscape)');
 wide.addEventListener('change',()=>{if(wide.matches&&sideways())rotateView(false)});
 function resizeGame(){
  cancelDrag();sizeScene();
- if(follow!==null)centerChild(follow);
+ if(outing)frameTown();else if(job)focusAction();else if(follow!==null)centerChild(follow);
 }
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(resizeGame).observe(el.stage);
 else addEventListener('resize',resizeGame);
