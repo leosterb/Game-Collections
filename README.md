@@ -2,6 +2,14 @@
 
 A touch-friendly collection of HTML5 games. The site uses static files and relative links, so it works at a GitHub Pages project URL without a build step.
 
+## Math Hop
+
+[Play Math Hop](https://leosterb.github.io/Game-Collections/games/math-hop/) or open the [standalone HTML file](games/math-hop/index.html). Tap a numbered lily pad or press **1**, **2** or **3** from left to right. The frog earns one star per question. There is no timer or penalty for trying again.
+
+Pick addition, subtraction, multiplication, division or **Mix**. Each round has ten questions, with no negative answers or division remainders. The gear lets you choose **Easy** (up to 10, tables through 5), **Medium** (up to 20, tables through 10) or **Hard** (up to 100, tables through 12). Use **Hint** or **H** for a counting picture. You can switch operations or levels and return to an unfinished round while the page stays open.
+
+At the end, replay the questions you missed or start a new round. The best number correct on the first try is saved separately for each operation and level in this browser. Review rounds leave that record intact.
+
 ## Bahay Natin
 
 **[Download the Android APK](https://raw.githubusercontent.com/leosterb/Game-Collections/main/downloads/Bahay-Natin-Android.apk)** · Test build 1.0.1 · Android 8.0 or later
