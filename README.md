@@ -2,6 +2,12 @@
 
 A touch-friendly collection of HTML5 games. The site uses static files and relative links, so it works at a GitHub Pages project URL without a build step.
 
+## Pulse Dash
+
+[Play Pulse Dash](https://leosterb.github.io/Game-Collections/games/pulse-dash/) · [Setup, controls and camera requirements](games/pulse-dash/README.md)
+
+Run through a neon city with full-body movements, touch buttons or keyboard controls. Try **Practice** to learn the moves. The camera is optional. Pose processing stays on your device. For motion play, use HTTPS or localhost, allow camera access, clear the area and supervise children.
+
 ## Math Hop
 
 [Play Math Hop](https://leosterb.github.io/Game-Collections/games/math-hop/) or open the [standalone HTML file](games/math-hop/index.html). Tap a numbered lily pad or press **1**, **2** or **3** from left to right. The frog earns one star per question. There is no timer or penalty for trying again.
