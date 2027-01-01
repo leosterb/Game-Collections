@@ -2,6 +2,27 @@
 
 A touch-friendly collection of HTML5 games. The site uses static files and relative links, so it works at a GitHub Pages project URL without a build step.
 
+## Fiesta Clash
+
+[Play Fiesta Clash](https://leosterb.github.io/Game-Collections/games/fiesta-clash/) or open the [standalone HTML file](games/fiesta-clash/index.html). Pick two portraits or roll the dice, then press **Fight!** The computer takes alternating turns until one fighter runs out of HP. Use **1x** to switch to double speed, or pause to take a break. On a keyboard, use **1** through **8** to pick fighters, **Enter** to start from the initial screen and **P** to pause.
+
+Each match starts at random in El Nido, Palawan, Banaue, Ifugao, or by Mayon Volcano in Albay. **Rematch** keeps the fighters and picks a different location.
+
+Each fighter starts with 100 HP. A normal attack deals 7–10 damage before blocks, dodges or other effects. Spaghetti weakens and slows the next attack. Cola knocks a fighter back. A throw deals 12–17 base damage, with a 16% chance per pickup of a giant version worth 26–30 instead. A full yellow meter triggers a special on the fighter’s next turn.
+
+| Fighter | Special | Effect |
+| --- | --- | --- |
+| Thia | Star Shower | Three falling stars |
+| Samuel | Fire Dash | Two hits in a flaming dash |
+| Abby | Bubble Pop | A bubble burst and a shield that absorbs up to 4 damage |
+| Tara | Butterfly Spin | A three-hit spinning attack |
+| Eli | Thunder Stomp | A ground shockwave |
+| Matty | Wind Cutter | Two gusts of wind |
+| Snow | Frost Bloom | Ice crystals that weaken and slow the next attack |
+| Isyang | Leaf Rush | A flurry of leaves that also restores up to 4 HP |
+
+The fighters and arenas are drawn in code. Sound effects and the Jersey 10 font are embedded in the HTML, which also includes the font license.
+
 ## Pulse Dash
 
 [Play Pulse Dash](https://leosterb.github.io/Game-Collections/games/pulse-dash/) · [Setup, controls and camera requirements](games/pulse-dash/README.md)
