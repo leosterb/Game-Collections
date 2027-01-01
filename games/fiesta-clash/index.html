@@ -263,6 +263,43 @@ dialog p,#skills{font:500 clamp(14px,2.15vmin,19px)/1.32 system-ui,sans-serif;te
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* A match lasts two or three rounds. The central score uses the team colors. */
+#turn{min-width:2.35em;font-size:min(5.6vh,6.6vw);padding:.11em .21em .12em}
+#turn span:first-of-type{color:var(--blue);margin-right:.14em}
+#turn span:last-of-type{color:var(--red);margin-left:.14em}
+.boosts{display:flex;gap:.22em;position:absolute;top:calc(100% + .35em);font-size:.84em;inset-inline-start:0}
+.boosts span{display:flex;align-items:center;gap:.12em;background:var(--ink);border-radius:4px;padding:.04em .24em .04em 0;color:#ffec61}
+.boosts .Cookie{color:#a3ffcd}
+.boosts b{font-weight:normal}
+.boosts canvas{height:1.21em}
+#gifts{display:grid;gap:.25em;font:500 clamp(14px,2.15vmin,19px)/1.24 system-ui,sans-serif;text-align:left}
+#gifts div{display:flex;align-items:center;background:#161532;padding:.35em .65em;gap:.5em}
+#gifts canvas{width:1.82em}
+#finalScore{font-size:1.25em;color:#fff1ab;white-space:pre}
+#caption{display:none}
+#arena.cinematic #announce{top:19%;color:#fff38c;font-size:min(8.4vh,10.2vw);line-height:1}
+#arena.cinematic #caption{display:block;position:absolute;left:50%;transform:translateX(-50%);bottom:18.9%;color:white;font-size:min(6.32vh,7.25vw);line-height:.98;text-transform:uppercase;white-space:nowrap;text-shadow:0 .1em var(--ink);-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill}
+#arena.cinematic:before{display:none}
+#arena.cinematic .boosts,#arena.cinematic #location{visibility:hidden}
+#arena.cinematic #battlebar{justify-content:flex-end}
+#arena.cinematic #leave{margin-right:auto}
+@media(max-aspect-ratio:1/1){
+  #turn{font-size:min(5.5vh,6.05vw)}
+  #arena.cinematic #announce{top:22%;font-size:9vw}
+  #arena.cinematic #caption{bottom:21%;font-size:7.15vw}
+}
+@media(max-height:400px) and (orientation:landscape){
+  #winner{font-size:min(6.4vh,21px)}
+  #winner #record{margin:.12em auto}
+  #winner #finalScore{font-size:1.05em}
+  #arena.cinematic #announce{font-size:7.4vh}
+}
+
+#arena.cinematic #caption{background:#1b143ae6;box-shadow:0 0 0 .08em #ffed9b,0 .16em var(--ink);padding:.08em .48em .16em;line-height:.96;border-radius:.13em;bottom:18%;font-size:min(5.7vh,6.8vw)}
+@media(max-aspect-ratio:1/1){
+ #arena.cinematic #caption{bottom:18.6%}
+}
+
 </style>
 </head>
 <body>
@@ -290,6 +327,7 @@ dialog p,#skills{font:500 clamp(14px,2.15vmin,19px)/1.32 system-ui,sans-serif;te
     <div class="hud s0"></div><div class="hud s1"></div>
     <div id="turn" class="plate"></div>
     <div id="announce" aria-live="polite"></div>
+    <div id="caption" aria-live="polite"></div>
     <div id="number"></div>
     <div id="battlebar">
       <button id="leave" class="square plate" title="Change fighters" aria-label="Change fighters"></button>
@@ -302,9 +340,13 @@ dialog p,#skills{font:500 clamp(14px,2.15vmin,19px)/1.32 system-ui,sans-serif;te
     <form method="dialog">
       <h2>How to play</h2>
       <p>Tap a portrait for P1, then one for P2. Tap either nameplate to change your pick. Press <b>Fight!</b> and the computer plays both sides, one turn at a time.</p>
-      <p>Each fighter starts with 100 HP. A full yellow meter triggers a special move on their next turn.</p>
+      <p><b>First to win two rounds wins the match.</b> A tie after two rounds leads to a third. Each round starts in a new place with 100 HP. A full yellow meter triggers a special on the next turn.</p>
       <div id="skills"></div>
-      <p>Bottled cola knocks a fighter back. Spaghetti slows their next move. A lucky giant serving deals <b>26–30 damage</b> before shields or slow effects.</p>
+      <p><b>Lucky pickups</b> can be spaghetti, cola, a burger, fries, lumpia or halo-halo. Any can turn giant for 26–30 base damage. Spaghetti slows the next move. Cola sends a fighter flying.</p>
+      <p><b>Call Mom!</b> A giant hit gives the child a 45% chance to call Mom. She heals 16 HP or sends back a 12-damage star. If the child is at zero, a successful call always heals.</p>
+      <p><b>Lola’s gifts</b> can go to either fighter. Watch for these icons below their health bars.</p>
+      <div id="gifts"></div>
+      <p>Tap <b>1x</b> to watch at double speed. The game asks supported devices to keep the screen awake during play.</p>
       <button class="gold plate">Got it!</button>
     </form>
   </dialog>
@@ -316,6 +358,7 @@ dialog p,#skills{font:500 clamp(14px,2.15vmin,19px)/1.32 system-ui,sans-serif;te
   <dialog class="plate" id="winner" aria-label="Match result">
     <div id="trophy"></div>
     <h2 id="won"></h2>
+    <div id="finalScore"></div>
     <div id="record"></div>
     <button class="gold plate" id="again">Rematch</button>
     <button class="plate change">Change fighters</button>
@@ -659,6 +702,7 @@ function word(value){
   return a
 }
 function item(name){
+  if(name!=='Spaghetti'&&name!=='Cola'){snack(name);return}
   if(name==='Spaghetti'){
     E(0,4,12,5,ink);E(0,4,11,4,'#76b8e7');E(0,3,11,3,white);
     E(0,0,9,5,'#92363d');E(0,1,9,4,'#ffad26');E(0,-2,7,4,'#ffcb47');
@@ -722,6 +766,227 @@ function skillGraphic(id,x,y,t){
   })
 }
 
+
+// Small sprites share a 32-pixel cell for the arena, cutscenes and status icons.
+function snack(name){
+  const hot='#ea3449',berry='#9d254b',lemon='#ffdf41',honey='#f79927',crust='#a74b2d';
+  if(name==='Burger'){
+    E(0,7,12,5,ink);E(0,7,11,4,crust);E(0,7,11,3,honey);R(-8,8,15,2,'#ffc74b');
+    R(-13,0,27,8,ink);R(-12,3,25,3,'#682943');R(-9,4,8,1,crust);
+    P(lemon,-12,1,12,1,12,3,8,3,6,6,2,3,-12,3);
+    R(-11,-1,23,3,hot);R(-8,0,9,1,'#ff8274');
+    for(let i=-10;i<=11;i+=4){E(i,-2,4,3,ink);E(i,-2,3,2,'#58b947');R(i-2,-1,4,1,'#a9e63d')}
+    E(0,-6,12,6,ink);E(0,-6,11,5,crust);E(0,-6,10,4,honey);
+    R(-12,0,24,2,hot);R(-10,0,8,1,'#ff994e');
+    R(-12,-3,25,3,'#519630');
+    for(let x=-10;x<=10;x+=5){R(x-2,-2,4,2,'#abe23b');R(x-1,0,3,1,'#59b833')}
+    R(-11,-4,23,1,crust);
+    R(-12,-5,25,3,ink);R(-11,-6,23,3,'#f69728');R(-7,-9,14,3,'#ffc851');R(-4,-10,8,1,'#ffe984');
+    for(let [x,y] of [[-7,-6],[-4,-8],[0,-6],[3,-8],[7,-6]])R(x,y,2,1,milk)
+  }else if(name==='Fries'){
+    for(let j=0;j<2;j++)for(let i=-2;i<=2;i++){
+      let h=-12+(i*i+j*7)%5+j*4,x=i*5+j-1;
+      for(const [d,c] of [[6,ink],[4,honey],[2,lemon]])L(i*3,3,x,h,c,d);
+      R(x-2,h-2,3,2,'#fffaa7')
+    }
+    P(ink,-12,-4,-5,-2,3,-1,12,-4,9,13,-9,13);
+    P(berry,-11,-2,-4,0,4,0,11,-2,8,12,-8,12);
+    P(hot,-9,-1,-3,1,3,1,9,-1,7,10,-5,10);
+    L(-9,0,-7,9,'#ff9b70',2);place(1,5,()=>{g.scale(.7,.7);star(0,0)})
+  }else if(name==='Lumpia'){
+    E(0,4,14,7,ink);E(0,4,13,6,'#60bde1');E(0,3,13,5,milk);
+    for(const [x,y] of [[-5,-2],[0,0],[4,3],[-1,-4]]){
+      L(x-5,y+2,x+6,y-2,ink,7);L(x-5,y+2,x+6,y-2,crust,5);L(x-6,y+1,x+6,y-3,honey,3);L(x-6,y,x+5,y-4,lemon);
+      R(x-7,y+1,3,2,crust);D(x-6,y+1,'#96d730');D(x+2,y-2,crust)
+    }
+    E(-7,6,4,2,berry);R(-10,5,7,2,hot);D(-8,5,milk)
+  }else if(name==='Halo-halo'){
+    L(5,-5,10,-13,ink,4);L(5,-5,10,-13,'#85fcff',2);
+    R(-5,10,11,4,ink);R(-2,5,5,8,ink);R(-4,11,9,1,milk);R(-1,6,3,6,'#94dcff');
+    E(0,-4,10,6,ink);E(0,-4,9,5,'#fee2f6');E(-1,-8,6,5,ink);E(-1,-8,5,4,'#9550da');E(-2,-10,3,2,'#dca6ff');
+    E(5,-6,3,2,lemon);R(-7,-6,3,3,hot);D(-3,-10,white,2);
+    P(ink,-11,-4,11,-4,9,2,5,8,-5,8,-10,1);
+    P('#94e6ff',-10,-3,10,-3,8,2,4,7,-4,7,-9,1);
+    P('#f292d7',-8,-2,8,-2,4,6,-4,6);R(-5,3,10,2,'#9962ea');
+    R(-8,-3,17,1,white);D(-3,0,hot,2);D(1,2,lemon,3);D(4,-1,'#37c69c',2);L(-7,-1,-4,4,white,2)
+  }else if(name==='Cookie'){
+    E(0,0,12,12,ink);E(0,0,11,11,crust);E(-1,-1,10,10,honey);E(-1,-2,9,8,'#ffcf68');
+    for(let [x,y] of [[-6,-5],[1,-8],[5,-3],[-2,-1],[-7,3],[3,4],[-2,7],[8,2]]){
+      R(x-1,y-1,3,3,'#70293d');D(x-1,y-1,crust);R(x-1,y+2,2,1,lemon)
+    }
+  }else if(name==='Apple'){
+    for(const sign of [-1,1]){
+      E(4*sign,2,8,10,ink);E(4*sign,2,7,9,berry)
+    }
+    E(-4,1,7,8,hot);E(4,0,7,7,hot);
+    L(0,-5,2,-12,ink,3);P(ink,0,-8,-7,-8,-10,-14,-3,-14,0,-10);
+    P('#9cd938',-1,-9,-6,-9,-8,-13,-4,-13);R(-8,-4,4,2,'#ffa870');R(-9,-2,2,4,milk);R(-8,-2,2,2,milk)
+  }else if(name==='Banana'){
+    P(ink,-13,3,-6,3,1,1,6,-4,8,-12,13,-11,12,-7,13,-2,10,6,4,10,-3,11,-10,9,-14,6);
+    P(honey,-12,4,-5,4,2,2,7,-3,9,-10,11,-10,11,-3,12,0,9,5,4,9,-3,10,-10,8);
+    P(lemon,-11,4,-5,4,2,2,7,-3,9,-9,10,-2,7,5,1,8,-6,8);
+    L(-7,5,-1,5,milk,2);L(-1,5,5,1,milk,2);R(-13,4,3,3,crust);R(9,-11,3,2,'#89cb38')
+  }
+}
+function heart(x,y,c='#ff527b'){
+  place(x,y,()=>{
+    P('#872449',-6,-3,-4,-5,-1,-5,0,-3,2,-5,5,-5,7,-3,7,0,0,7,-6,0);
+    P(c,-5,-3,-3,-4,-2,-4,0,-2,3,-4,5,-4,6,-2,6,0,0,5,-5,0);
+    R(-4,-2,3,2,milk);D(-4,0,milk)
+  })
+}
+
+// Shared Lola and swappable mother profiles. Art stays entirely in the game.
+const familyProfiles={
+  Grace:{colors:'ce782e ffb92d ffe561 fff5b0',hair:'27172b 46283a 70443a 995f47'},
+  Novie:{colors:'552e35 764437 986455 d59a67',hair:'18162d 252039 3b3654 605574'},
+  Jasmine:{colors:'8b5845 c19b66 e7cd8e fff6d6',hair:'1a1427 342238 56384a 85586b'},
+  Lola:{colors:'14523e 248447 76b733 a8df55',hair:'211c31 403549 756075 b49aa0'}
+};
+const momFor=['Grace','Grace','Grace','Grace','Jasmine','Jasmine','Jasmine','Novie'];
+function familyPortrait(profile,frame){
+  const old=profile==='Lola',glasses=profile==='Novie',long=profile==='Jasmine',yellow=profile==='Grace';
+  const [shade,mid,light,trim]=pal(familyProfiles[profile].colors),[h0,h1,h2,h3]=pal(familyProfiles[profile].hair);
+  const [s0,s1,s2,s3]=pal(old?'964636 cc754c eb995a f8ac6e':glasses?'a1494b e18767 ffad86 ffc69a':long?'8e383b c56956 f59f78 ffb689':'934043 d2755a f2a576 ffc18b');
+  const c=canvas(84,132);use(c);g.translate(40,37);
+  const raised=frame===1,angry=frame===2;
+  if(yellow){
+    E(-14,8,9,8,ink);E(-16,8,6,6,h1);R(-20,6,6,2,h2);D(-17,4,h3,2);
+    bow(-17,16,light,trim)
+  }else if(glasses){
+    E(-20,17,10,11,ink);
+    P(h0,-24,14,-33,26,-31,40,-27,36,-23,42,-19,32,-12,20);
+    P(h1,-22,10,-30,26,-29,35,-24,26,-23,36,-18,18);
+    L(-21,19,-27,27,h2,2);R(-23,9,10,3,shade)
+  }else{
+    const len=old?26:48;
+    P(ink,-20,-2,-22,13,-25,len,-5,len-4,20,len,22,19,18,-8);
+    for(let i of [-1,1]){
+      P(h1,i*17,0,i*21,len-2,i*13,len-8,i*7,4);
+      L(i*17,2,i*19,len-7,h2,2);L(i*15,5,i*16,len-6,h0,2)
+    }
+  }
+  // Continue the portrait to the ground on taller phone displays.
+  for(const sign of [-1,1]){
+    const x=sign*9;
+    R(x-6,48,12,42,ink);
+    if(old||long){
+      const fabric=old?['#23223a','#393450','#4c4865']:['#ae8172','#efd3b3','#fff5dc'];
+      R(x-5,49,10,38,fabric[0]);R(x-3,50,8,36,fabric[1]);R(x-1,52,4,32,fabric[2]);
+      R(x-4,72,8,2,fabric[0]);R(x-2,73,6,2,fabric[1]);R(x-4,84,9,1,fabric[2])
+    }else{
+      R(x-4,57,8,32,s1);R(x-2,65,6,24,s2);R(x,72,3,13,s3)
+    }
+    R(x-6,86,14,7,ink);R(x+5,88,6,5,ink);R(x-5,87,12,4,old?'#74b4ef':shade);
+    R(x,89,10,2,old?'#b5edff':light);R(x-4,91,14,1,white);D(x+2,87,white,2)
+  }
+  if(glasses||yellow){
+    const fabric=glasses?'#ffc980':light;
+    P(ink,-15,44,15,44,23,68,13,72,-9,72,-22,69);
+    P(glasses?'#c56943':mid,-14,45,14,45,21,67,12,70,-9,70,-20,68);
+    P(fabric,-11,47,13,47,19,67,10,69,-8,69,-15,67);
+    if(glasses){
+      for(let y=50;y<69;y+=5)R(-14,y,30,2,milk);
+      for(let x=-13;x<=15;x+=5)R(x,48,2,20,milk)
+    }else{
+      L(-7,48,-12,66,mid,2);L(8,48,13,66,mid,2);L(5,48,7,66,trim,2);
+      R(-16,66,34,2,trim)
+    }
+  }else{
+    R(-15,44,30,15,ink);R(-14,45,28,12,old?'#2e2947':'#edcfae');R(-8,48,20,9,old?'#3c385a':'#fff1df');
+    R(0,51,1,6,old?'#27233e':'#ca9784')
+  }
+  // Dress, sleeves and collar.
+  P(ink,-23,49,-21,26,-16,20,-6,16,6,16,17,21,23,35,22,49);
+  P(shade,-21,49,-19,26,-14,20,-5,18,6,18,16,23,20,34,20,49);
+  P(mid,-13,48,-12,21,-5,18,6,18,16,24,16,49);
+  P(light,-8,45,-8,24,-4,19,8,20,15,29,14,45);
+  R(-18,42,36,6,shade);R(-16,42,34,2,trim);
+  R(-5,11,12,10,s0);R(-4,15,10,7,s1);R(-2,18,8,4,s2);
+  if(old){
+    for(let i=-14;i<16;i+=3)R(i,23,1,26,i<0?mid:trim);
+    E(1,20,9,5,s2);E(1,18,8,5,s1);R(-13,41,29,2,shade)
+  }else if(glasses){
+    E(0,19,11,6,s2);R(-17,42,34,6,'#d68957');
+    for(let i=-16;i<16;i+=5)R(i,42,2,6,'#ffefc9');
+    R(-16,45,33,1,milk)
+  }else{
+    if(long){
+      P(shade,-12,20,-7,16,2,27,-10,31);P(trim,-12,20,-7,17,1,26,-9,29);
+      P(shade,10,16,14,21,13,30,2,26);P(trim,10,17,13,21,12,28,3,26);
+      R(2,26,1,16,shade);R(5,33,7,2,trim)
+    }else{
+      L(-9,19,1,26,trim,3);L(2,26,10,19,trim,3);
+      L(-8,18,-13,27,light,5);L(9,18,14,27,light,5);
+    }
+    for(let i=0;i<4;i++)D(1,27+i*4,milk,2)
+  }
+  for(let i of [-1,1]){
+    E(i*17,27,8,9,ink);E(i*17,27,6,8,s1);E(i*16,26,6,6,s2);
+    if(old||long){
+      E(i*17,27,6,8,mid);E(i*16,24,6,5,light);
+      R(i*17-6,29,12,3,shade);R(i*17-6,29,11,1,trim);
+      if(old)for(let j of [-3,0,3])R(i*17+j,21,1,8,mid);
+      else L(i*17-3,23,i*17+3,25,trim,2)
+    }else{
+      L(i*8,18,i*14,27,light,yellow?6:3);L(i*8,18,i*13,25,trim,1)
+    }
+  }
+  for(const [w,col] of [[8,ink],[6,long?mid:s1],[4,long?light:s2]])L(-19,33,-19,46,col,w);
+  E(-19,49,5,6,ink);E(-19,49,4,5,s1);E(-18,49,3,4,s2);
+  if(long){R(-23,42,8,4,mid);R(-22,42,6,2,trim)}
+  // Hair and face.
+  E(0,-1,21,22,ink);E(0,-2,19,20,h1);E(2,-5,17,16,h2);
+  E(1,2,18,17,ink);E(2,3,17,15,s0);E(3,3,16,14,s1);
+  E(4,3,15,13,s2);E(6,4,13,10,s3);E(-14,6,4,5,ink);E(-14,6,3,4,s2);
+  D(-16,5,s1,3);D(-16,9,'#ffeb83',3);D(-15,9,milk);
+  P(h0,-20,0,-19,-10,-12,-20,-2,-22,7,-21,17,-16,21,-8,20,2,13,-3,9,-10,5,-6,-1,-2,-10,0,-13,6,-16,0);
+  P(h1,-19,-2,-17,-11,-11,-18,4,-21,14,-17,18,-12,19,-3,14,-6,9,-13,4,-8,-3,-5,-12,-2,-13,2,-15,-3);
+  P(h2,-16,-8,-11,-16,0,-19,9,-17,2,-11,-7,-9);
+  L(-11,-12,-5,-15,h3,2);R(-4,-16,6,2,h3);L(12,-16,16,-11,h2,2);
+  if(old){
+    L(-15,-5,-5,-10,h3,1);L(11,-13,17,-6,h3,1);L(-17,-6,-18,9,h2,2);
+    L(-13,10,-10,12,s1);L(15,10,14,12,s1);R(-6,15,5,1,s1);
+  }else if(long){
+    P(h0,-19,-8,-18,6,-15,12,-16,30,-12,28,-10,21,-12,6,-10,-5,3,-14,-7,-13);
+    L(-14,1,-13,20,h2,2);L(-15,9,-14,27,h1,2);
+    P(h0,6,-14,17,-10,20,-3,18,8,15,16,16,3,12,-6);
+    L(10,-12,16,-3,h2,2);L(16,-4,17,7,h2)
+  }else if(glasses){
+    for(let i=0;i<6;i++){D(-17+i*2,-5-i*2,h2,3);D(-17+i*2,-6-i*2,h3)}
+  }else{
+    L(5,-20,7,-12,h0,1);L(4,-17,0,-13,h2);L(-14,-3,-14,3,h1,2)
+  }
+  for(const x of [-4,11]){
+    const sign=x<0?1:-1;
+    if(glasses){
+      E(x,5,7,6,ink);E(x,5,6,5,'#754468');E(x,5,5,4,'#ffc1af');
+      L(x-4,3,x-2,1,white,2);D(x+4,6,white)
+    }
+    if(!glasses)L(x-3*sign,angry?-2:0,x+3*sign,angry?1:-1,h0,2);
+    if((old||raised)&&!angry){L(x-2,6,x,4,ink,2);L(x,4,x+3,6,ink,2)}
+    else{
+      R(x-3,3,7,4,white);R(x-3,2,7,2,ink);R(x-1,3,5,5,ink);D(x,3,milk,2);R(x,6,3,1,'#914452')
+    }
+    R(x-3,glasses?11:9,4,1,'#f0886a')
+  }
+  if(glasses){R(2,4,3,2,ink);L(-10,4,-15,2,ink,2)}
+  if(angry)R(2,12,5,1,s0);
+  else{R(0,12,8,1,s0);R(1,13,6,2,old?s0:'#be3151');R(1,12,6,1,white);R(2,14,4,1,old?s1:'#fc706b')}
+  // Open hand, a wave, or a big comic glove.
+  const x=angry?36:raised?29:24,y=angry?20:raised?7:36;
+  for(const [w,col] of [[9,ink],[6,long?mid:s1],[4,long?trim:s3]]){
+    L(18,33,23,34,col,w);L(23,34,x,y,col,w)
+  }
+  if(angry){
+    E(x-2,y,9,9,ink);E(x-2,y,8,7,shade);E(x-1,y-1,7,6,mid);R(x-5,y-6,7,3,light);D(x-4,y-6,milk,2)
+  }else{
+    E(x,y,5,6,ink);E(x,y,4,5,s2);E(x+1,y-1,3,4,s3);
+    if(raised){R(x-6,y+6,10,3,shade);R(x-6,y+6,10,2,'#fff488');L(x-4,y,x-6,y-3,ink,4);L(x-4,y,x-6,y-3,s2,2)}
+  }
+  return c
+}
+const relatives=Object.fromEntries(Object.keys(familyProfiles).map(k=>[k,[0,1,2].map(v=>familyPortrait(k,v))]));
 
 const places=['El Nido, Palawan','Banaue, Ifugao','Mayon, Albay'];
 function cliffs(w,y,n){
@@ -994,25 +1259,80 @@ function island(w,h,ground,theme=0){
   return scene;
 }
 
-// A turn is chosen once. Pausing, frame rate and playback speed never reroll it.
+// Simulation owns all rolls and the timeline, including the family scenes.
+// The renderer never applies damage, so pausing or resizing cannot reroll a turn.
 const basic=['Punch','Jump kick','One-two'];
-const kinds=['Spaghetti','Cola'];
+const kinds=['Spaghetti','Cola','Burger','Fries','Lumpia','Halo-halo'];
+const gifts=['Cookie','Apple','Banana'];
 const moves=['Star Shower','Fire Dash','Bubble Pop','Butterfly Spin','Thunder Stomp','Wind Cutter','Frost Bloom','Leaf Rush'];
+const rules={target:2,food:.34,giant:.16,mom:.45,momHeal:16,momHit:12,apple:20,shield:.2,boost:.1};
 class Duel{
   constructor(ids,notify=()=>{},random=Math.random){
-    this.f=ids.map(id=>({id,hp:100,energy:0,armor:0,slow:0,throws:0,giants:0,skills:0}));
-    this.random=random;this.notify=notify;this.side=random()<.5?0:1;
-    this.step=0;this.t=0;this.end=0;this.stage='intro';this.guarantee=3+this.int(0,2);
-    this.stats=[0,0];this.winner=-1;
+    this.f=ids.map(id=>({id,throws:0,giants:0,skills:0,wins:0,shield:0,boost:0}));
+    this.random=random;this.notify=notify;this.opener=random()<.5?0:1;
+    this.round=0;this.total=0;this.stats=[0,0];
+    this.beginRound()
   }
   int(l,h){return l+Math.floor(this.random()*(h-l+1))}
+  beginRound(){
+    this.round++;
+    this.f.forEach(f=>Object.assign(f,{hp:100,energy:0,armor:0,slow:0,shield:Math.max(0,f.shield-1)}));
+    this.side=(this.opener+this.round-1)%2;
+    this.step=0;this.t=0;this.end=0;this.stage='intro';this.winner=-1;
+    this.turn=null;this.film=null;
+    this.firstFood=this.int(3,5);
+    // Visits happen between turns. The second visit is less common.
+    this.visits=[this.int(3,7)];
+    if(this.random()<.35)this.visits.push(this.int(11,15));
+    if(this.round>1)this.notify('round')
+  }
+  show(kind,side,duration,extra={}){
+    this.film={kind,side,t:0,duration,...extra};
+    this.notify('cut',this.film)
+  }
+  visit(){
+    this.visits.shift();
+    const side=this.int(0,1),f=this.f[side];
+    const options=gifts.filter(g=>g==='Apple'?f.hp<100:g==='Cookie'?f.shield<2:!f.boost);
+    if(!options.length){this.next();return}
+    this.show('lola',side,2.95,{gift:options[this.int(0,options.length-1)],at:1.48})
+  }
+  assistance(s){
+    const f=this.f[s.side],other=this.f[1-s.side];
+    let amount=0;
+    if(s.gift==='Cookie')f.shield=2;
+    else if(s.gift==='Banana')f.boost=2;
+    else if(s.counter){
+      amount=Math.min(other.hp,Math.round(rules.momHit*(other.shield?1-rules.shield:1)));
+      if(other.armor){amount=Math.max(1,amount-other.armor);other.armor=0}
+      other.hp-=amount;this.stats[s.side]+=amount
+    }else{
+      amount=Math.min(100-f.hp,s.kind==='mom'?rules.momHeal:rules.apple);
+      f.hp+=amount
+    }
+    s.applied=true;s.amount=amount;this.notify('assist',s)
+  }
+  filmTick(dt){
+    const s=this.film;s.t+=dt;
+    if(s.kind==='mom'&&!s.arrived&&s.t>=1.32){s.arrived=true;this.notify('mom',s)}
+    if(s.at&&!s.applied&&s.t>=s.at)this.assistance(s);
+    if(s.t<s.duration)return;
+    this.film=null;
+    this.notify('back',s);
+    if(s.kind==='rare'){this.t=this.turn.duration*.472;return}
+    if(s.kind==='mom'){
+      if(!this.f[this.side].hp){this.finish(s.side);return}
+      this.endTurn()
+    }else this.next()
+  }
   next(){
     const a=this.f[this.side],b=this.f[1-this.side],r=this.random;
-    this.step++;
+    this.step++;this.total++;
     const skill=a.energy>=100;
-    const food=!skill&&(r()<.34||this.step>=this.guarantee&&!this.f.some(p=>p.throws));
-    const giant=food&&r()<.16;
-    const item=food?kinds[this.int(0,1)]:'';
+    const food=!skill&&(r()<rules.food||this.step===this.firstFood);
+    if(food)this.firstFood=0;
+    const giant=food&&r()<rules.giant;
+    const item=food?kinds[this.int(0,kinds.length-1)]:'';
     const kind=food?'food':skill?'special':'normal';
     const label=food?(giant?'Giant ':'')+item:skill?moves[a.id]:basic[this.int(0,2)];
     const defense=kind==='normal'&&r()<.21?r()<.43?'dodge':'block':'';
@@ -1026,14 +1346,19 @@ class Duel{
     }
     if(food){a.throws++;if(giant)a.giants++}
     if(a.slow){damage=Math.max(1,damage-a.slow);duration+=.22}
+    const boosted=a.boost>0;
+    if(boosted)damage=Math.round(damage*(1+rules.boost));
     if(defense==='dodge')damage=0;
     if(defense==='block')damage=Math.ceil(damage*.38);
+    if(damage>0&&b.shield)damage=Math.max(1,Math.round(damage*(1-rules.shield)));
     if(damage>0&&b.armor){damage=Math.max(1,damage-b.armor);b.armor=0}
     const impacts=[];
     for(let i=0;i<hits;i++){
       impacts.push({at:strike+(i-(hits-1)/2)*.105,amount:Math.floor(damage*(i+1)/hits)-Math.floor(damage*i/hits)})
     }
-    this.turn={kind,item,giant,label,defense,impacts,duration,strike,hit:0};
+    const call=giant&&r()<rules.mom;
+    const counter=call&&damage<b.hp&&r()<.5;
+    this.turn={kind,item,giant,label,defense,impacts,duration,strike,hit:0,call,counter,boosted};
     this.t=0;this.stage='action';this.notify('turn',this.turn)
   }
   impact(e,last){
@@ -1049,32 +1374,50 @@ class Duel{
         if(a.id===7){heal=Math.min(4,100-a.hp);a.hp+=heal}
       }
     }
+    // A multi-hit move uses just one banana charge, even on a dodge.
+    if((last||!b.hp)&&turn.boosted)a.boost--;
     this.notify('impact',{damage,heal,last});
-    if(!b.hp){this.winner=this.side;this.stage='outro';this.end=0;this.notify('finish')}
+    if(!b.hp&&!turn.call)this.finish(this.side)
+  }
+  finish(side){
+    this.winner=side;this.f[side].wins++;
+    this.stage='outro';this.end=0;this.notify('finish')
+  }
+  endTurn(){
+    const a=this.f[this.side],b=this.f[1-this.side];
+    a.slow=0;
+    if(this.turn.kind!=='special')a.energy=Math.min(100,a.energy+26);
+    b.energy=Math.min(100,b.energy+10);
+    this.side=1-this.side;
+    if(this.step===this.visits[0])this.visit();else this.next()
   }
   tick(dt){
     if(this.stage==='done')return;
+    if(this.film){this.filmTick(dt);return}
     if(this.stage==='outro'){
       this.end+=dt;
-      if(this.end>1.16){this.stage='done';this.notify('results')}
+      if(this.end>2.25){
+        if(this.f[this.winner].wins===rules.target){this.stage='done';this.notify('results')}
+        else this.beginRound()
+      }
       return;
     }
     this.t+=dt;
-    if(this.stage==='intro'){if(this.t>1.55)this.next();return}
+    if(this.stage==='intro'){if(this.t>1.88)this.next();return}
     const q=this.turn,f=this.t/q.duration;
-    if(q.item&&!q.pick&&f>=.32){q.pick=true;this.notify('pick')}
+    if(q.item&&!q.pick&&f>=.32){
+      q.pick=true;this.notify('pick');
+      if(q.giant){this.show('rare',this.side,2.18,{item:q.item});return}
+    }
     if(!q.release&&f>=(q.item?.51:q.kind==='special'?.305:.21)){q.release=true;this.notify('release')}
     while(q.hit<q.impacts.length&&f>=q.impacts[q.hit].at){
       const e=q.impacts[q.hit++];this.impact(e,q.hit===q.impacts.length);
       if(this.stage!=='action')return;
     }
-    if(f>=1){
-      const a=this.f[this.side],b=this.f[1-this.side];
-      a.slow=0;
-      if(q.kind!=='special')a.energy=Math.min(100,a.energy+26);
-      b.energy=Math.min(100,b.energy+10);
-      this.side=1-this.side;this.next()
+    if(q.call&&f>=.89){
+      this.show('mom',1-this.side,4.1,{counter:q.counter,at:2.72});return
     }
+    if(f>=1)this.endTurn()
   }
 }
 
@@ -1087,7 +1430,7 @@ const smooth=(v,a,b)=>ease(between(v,a,b));
 const TAU=Math.PI*2;
 let W,H,floorY,viewKey,background,stage=0,clock=0;
 const world=document.getElementById('world');
-const foodSprites=Object.fromEntries(kinds.map(name=>[name,pic(32,()=>item(name))]));
+const foodSprites=Object.fromEntries([...kinds,...gifts].map(name=>[name,pic(32,()=>item(name))]));
 const lessMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function layout(){
   const w=world.clientWidth,h=world.clientHeight;
@@ -1113,6 +1456,7 @@ function actor(id,x,y,dir,state='idle',frame,shadow=true){
 }
 function scene(){
   layout();use(world);
+  if(duel?.film){drawCutscene(duel.film);return}
   g.drawImage(background,0,0);
   for(let j=0;j<21;j++){
     const a=clock+(j*31);
@@ -1128,6 +1472,15 @@ function drawBattle(){
   const m=duel,side=m.side,q=m.turn,opp=1-side;
   const a=m.f[side],b=m.f[opp],dir=side?-1:1;
   const A=homeX(side),B=homeX(opp),gap=abs(A-B),col=roster[a.id].color;
+  if(m.winner>=0&&(m.winner!==side||m.end>.3)){
+    for(let i=0;i<2;i++){
+      const won=m.winner===i;
+      const lift=won?13*abs(Math.sin(m.end*6)):0;
+      actor(m.f[i].id,homeX(i),floorY-lift,i?-1:1,won?'win':'sit',floor(clock*8)%4)
+    }
+    if(!lessMotion)for(let j=0;j<61;j++)R((j*73)%W,(j*21+m.end*125)%H,2,4,[white,roster[m.f[m.winner].id].color,pink,'#ffd443'][j%4]);
+    return
+  }
   if(!q){actor(a.id,A,floorY,dir);actor(b.id,B,floorY,-dir);return}
   const pct=clamp(m.t/q.duration),end=m.end,t=min(1,pct+end*.78);
   const food=q.kind==='food',skill=q.kind==='special',melee=!food&&(!skill||a.id===1||a.id===3);
@@ -1171,9 +1524,6 @@ function drawBattle(){
     const hit=arch(hitAge,0,.23);
     y=clamp(B+dir*recoil*hit,27,W-27);bh=hit*(q.giant?31:skill?14:6);react='hit'
   }
-  if(m.winner>=0&&end>.3){
-    react='sit';y=B+dir*7;p='win';x=A;h=15*abs(Math.sin((end-.3)*Math.PI*2.4));bh=0;frame=floor(clock*9)%4
-  }
   if(!lessMotion&&q.hit&&hitAge<.052&&!q.defense){
     let amount=q.giant?4:skill?3:1;
     g.save();g.translate(round(Math.sin(t*200)*amount),round(Math.cos(t*175)*amount));
@@ -1196,13 +1546,18 @@ function drawBattle(){
   }
   actor(b.id,y,floorY-bh,-dir,react);
   actor(a.id,x,floorY-h,flip,p,frame);
+  if(q.boosted&&t<.55)for(let i=0;i<6;i++)sparkle(x-dir*(15+i%2*6),floorY-h-6-i*8,2,'#fff46f');
+  if(b.shield&&hitAge<.18){
+    fade(.42,()=>E(y-dir*14,floorY-bh-30,9,28,'#65ffbd'));
+    for(let i=0;i<7;i++)sparkle(y-dir*(13+i%2*4),floorY-9-i*7-bh,2,'#d3ffae')
+  }
   if(a.slow&&t<.26)for(let i=0;i<4;i++)sparkle(x+(i%2?15:-15),floorY-12-i*10,2,'#a4edff');
   if(b.armor||react==='block'){
     fade(.69,()=>E(y-12*dir,floorY-26,5,21,'#88fbff'));L(y-13*dir,floorY-43,y-13*dir,floorY-12,white,2)
   }
   if(food&&t<q.strike){
     let px=itemX,py=floorY-12-79*(1-smooth(t,.01,.215));
-    const held=x+dir*17,hand=floorY-(q.giant?65:48)-growth[a.id]*.38;
+    const held=x+dir*(q.giant?35:22),hand=floorY-(q.giant?65:48)-growth[a.id]*.38;
     if(t>.28){const v=smooth(t,.28,.39);px=lerp(itemX,held,v);py=lerp(floorY-12,hand,v)}
     if(t>.51){
       const v=between(t,.51,q.strike);px=lerp(held,B,v);py=lerp(hand,floorY-34,v)-Math.sin(v*Math.PI)*(W>H?(q.giant?22:36):52);
@@ -1250,14 +1605,153 @@ function drawBattle(){
       const theta=j*2.4,d=(j%5*5+27)*z;
       const X=y+Math.cos(theta)*d,Y=floorY-bh-34+Math.sin(theta)*d;
       if(food&&q.item==='Spaghetti')L(X,Y,X+4,Y+2,j%2?'#ffa700':'#ee402f',3);
-      else if(food)E(X,Y,2,2,j%2?'#fffdbf':'#a4542d');
+      else if(food&&q.item==='Cola')E(X,Y,2,2,j%2?'#fffdbf':'#a4542d');
+      else if(food){
+        const colors=q.item==='Halo-halo'?['#fea9ef','#7c54d4']:q.item==='Burger'?['#9fed36','#f59b24']:['#ffe54b','#df6233'];
+        L(X,Y,X+4,Y-3,colors[j%2],3)
+      }
       else sparkle(X,Y,j%3+1,j%2?white:skill?col:'#ffdb43')
     }
   }
   if(!lessMotion&&q.hit&&hitAge<.052&&!q.defense)g.restore();
-  if(end>.28)for(let j=0;j<54;j++)R((j*73)%W,(j*21+end*133)%H,2,4,[white,col,pink,'#ffd443'][j%4]);
+
 }
 function nibble(t,j){return (floor(t*48)*7+j*3)%12}
+
+// Comic cut-ins use the battle clock. The child always faces the visitor.
+const cutColors={
+  rare:['#ec3851','#fd6529','#ffab23','#ffe459'],
+  tears:['#5035a3','#5350c8','#388be2','#76dbff'],
+  help:['#8e2b70','#c73b80','#fa649b','#ffb698'],
+  hit:['#a32054','#df254d','#f95c31','#ffb62f'],
+  lola:['#144874','#147891','#1cad8d','#9be66a']
+};
+function burstField(key,t,pan){
+  const c=cutColors[key],h=H*.68,w=W;
+  R(0,0,w,H,ink);
+  g.save();g.beginPath();g.rect(0,H*.16,w,h);g.clip();
+  R(0,0,w,H,c[0]);
+  const cx=w*.5+pan,cy=H*.49,r=max(w,h);
+  const motion=lessMotion?0:t;
+  for(let i=0;i<32;i++){
+    const a=i*TAU/32+.12*motion,b=a+(i%2?.146:.077);
+    g.fillStyle=i%3?c[1]:c[2];g.beginPath();g.moveTo(cx,cy);
+    g.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);
+    g.lineTo(cx+Math.cos(b)*r,cy+Math.sin(b)*r);g.fill()
+  }
+  for(let j=0;j<42;j++){
+    const v=(j*.213+motion*.36)%1,angle=j*2.41;
+    const x=cx+w*.6*v*Math.cos(angle),y=cy+h*.59*v*Math.sin(angle);
+    if(j%3)fade(.65,()=>sparkle(x,y,j%4+1,j%2?milk:c[3]));
+    else L(x,y,x+(x-cx)*.21,y+(y-cy)*.21,c[3],1+j%3)
+  }
+  g.restore();
+  for(let s of [1,-1]){
+    const y=s===1?H*.16:H*.84;
+    R(0,y,W,2,milk);R(0,y+s*3,W,1,c[3]);
+    for(let x=0;x<w;x+=14)P(c[1],x,y-3*s,x+5,y-3*s,x+9,y-7*s,x+4,y-7*s)
+  }
+}
+function littleActor(id,x,y,pose,frame,scale=1.5,cry=0){
+  const sp=sprite(id,pose,frame);use(world);
+  const faceY=skullY(id)+(pose==='hit'?4:pose==='win'?-2*(frame===1||frame===2?1:0):0);
+  place(x,y,()=>{
+    g.scale(scale,scale);g.drawImage(sp,-39,-faceY);
+    if(!cry)return;
+    // Tears start at the corners of both eyes and run down the cheeks.
+    for(const i of [-1,1]){
+      const X=i*6-3;
+      R(X-1,5,4,2,'#48c9fa');R(X-1,6,2,5,'#5dcfff');D(X-1,6,milk);
+      for(let k=0;k<3;k++){
+        const a=(cry*2+k/3)%1,dx=X+i*(1+a*10),dy=8+21*a*a;
+        E(dx,dy,1,2,'#2a8bea');D(dx,dy-1,milk)
+      }
+    }
+    for(const k of [-9,3]){L(k-2,3,k,5,ink,1);L(k,5,k+3,2,ink,2)}
+    E(-2,10,3,2,'#813948');R(-3,11,4,1,pink)
+  })
+}
+function drawRelative(name,x,y,frame){
+  place(x,y,()=>{
+    g.scale(-1.12,1.12);g.drawImage(relatives[name][frame],-40,-37)
+  })
+}
+function bigIcon(name,x,y,k){
+  place(x,y,()=>{g.scale(k,k);g.drawImage(foodSprites[name],-16,-16)})
+}
+function signs(x,y,t,c){
+  for(let i=0;i<13;i++){
+    const a=i*TAU/13+t*.87,d=36+round(3*Math.sin(i*17+9*t));
+    if(i%3===0)sparkle(x+d*Math.cos(a),y+d*Math.sin(a),4,milk);
+    else L(x+d*Math.cos(a),y+d*Math.sin(a),x+(d+7)*Math.cos(a),y+(d+7)*Math.sin(a),c,2)
+  }
+}
+function drawCutscene(s){
+  const t=s.t,u=lessMotion?0:t,bob=round(2*Math.sin(7*u));
+  const k=min(W/202,H*.46/96),id=duel.f[s.side].id;
+  const mom=s.kind==='mom',cry=mom&&t<1.32,hit=mom&&s.counter;
+  const rare=s.kind==='rare';
+  const theme=rare?'rare':cry?'tears':hit?'hit':mom?'help':'lola';
+  burstField(theme,u,rare?42*k:0);
+  g.save();g.beginPath();g.rect(0,H*.174,W,H*.655);g.clip();
+  g.translate(round(W/2),round(H*.49));g.scale(k,k);
+  const slip=lessMotion?0:1-smooth(t,0,.31);
+  if(rare){
+    const throwTime=smooth(t,1.76,2.18);
+    const cx=-49-slip*65+throwTime*13,cy=-7+bob;
+    littleActor(id,cx,cy,t<.33?'carry':t<1.73?'win':'throw',t>1.73?2:floor(u*6)%4,1.88);
+    const x=38+throwTime*84,y=-2-6*Math.sin(Math.PI*throwTime)+bob;
+    fade(.5,()=>E(x,y,35,35,'#ffdf53'));
+    signs(x,y,u,'#fff480');
+    bigIcon(s.item,x,y,1+smooth(t,0,.42)*1.43+.28*arch(t,.15,.55));
+  }else if(cry){
+    littleActor(id,-16+4*Math.sin(u*14),bob-2,'hit',0,2.32,t+.001);
+    for(let i=0;i<3;i++){
+      const y=-23+i*13;
+      L(37,y,57,y+(i-1)*10,ink,6);L(37,y,57,y+(i-1)*10,'#ffea59',3)
+    }
+  }else{
+    const ready=mom?1.32:0;
+    const who=mom?momFor[id]:'Lola';
+    const a=lessMotion?1:smooth(t,ready,ready+.39);
+    const pos=57+(1-a)*105-(hit?13*arch(t,2.22,3):0);
+    const after=t-s.at;
+    const target=hit?duel.f[1-s.side].id:id;
+    const recoil=hit?arch(after,0,.47):0;
+    const baseLine=89;
+    const footY=1.52*(88-skullY(target));
+    const shift=(W>H?0:max(0,baseLine-footY));
+    littleActor(target,-56-recoil*15-slip*32,1+bob-recoil*11+shift,
+      hit?(after>=0?'hit':'block'):after>0?'win':'idle',floor(u*6)%4,1.52);
+    drawRelative(who,pos,-12-bob,hit&&after>-.56?2:t-ready<.34?0:1);
+    if(!mom){
+      const j=smooth(t,.39,1.52),size=smooth(t,.06,.55);
+      const x=21-j*44,y=14-26*arch(t,.35,1.59);
+      if(t<1.76){
+        signs(x,y,u,'#eaff96');
+        bigIcon(s.gift,x,y,1.91*size)
+      }else bigIcon(s.gift,0,-5+bob,1.27)
+    }else if(hit){
+      const j=smooth(t,2.18,2.72),x=21-60*j;
+      if(t>2.05&&after<.13){
+        for(let i=0;i<5;i++)R(x+5,1+i*4,10+j*22,2,i%2?milk:'#ff9d2f');
+        place(x,8,()=>{g.scale(2.75,2.75);star(0,0)})
+      }
+    }else if(t>1.74&&after<.35){
+      const v=smooth(t,1.74,2.79);
+      place(17-v*48,6-23*arch(t,1.73,2.76),()=>{g.scale(2.52,2.52);heart(0,0)})
+    }
+    if(after>=0){
+      for(let j=0;j<15;j++){
+        const a=j*TAU/15+u*.68,d=22+23*((j*.33+after*.82)%1);
+        const x=-53+Math.cos(a)*d,y=2+Math.sin(a)*d;
+        if(j%3===0&&(s.gift==='Apple'||mom&&!hit))heart(x,y);
+        else sparkle(x,y,2+j%3,j%2?milk:'#fff65f')
+      }
+    }
+  }
+  g.restore()
+}
 
 const $=id=>document.getElementById(id);
 const $$=sel=>[...document.querySelectorAll(sel)];
@@ -1377,6 +1871,10 @@ function build(){
       else await (root.requestFullscreen||root.webkitRequestFullscreen).call(root);
     }catch{$('full').hidden=true}
   };
+  for(const [i,detail] of ['20% less damage this round and next.','Restores up to 20 HP.','10% more damage on the next two attacks.'].entries()){
+    const row=document.createElement('div');
+    row.append(pic(32,()=>item(gifts[i])),document.createTextNode(gifts[i]+' · '+detail));$('gifts').append(row)
+  }
   $('help').onclick=()=>$('guide').showModal();
   $('again').onclick=start;
   $('pause').onclick=pause;
@@ -1388,7 +1886,9 @@ function build(){
   $('speed').onclick=()=>{
     speed=speed===1?2:1;$('speed').textContent=speed+'x'
   };
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else syncScreen()});
+  window.addEventListener('pagehide',()=>{pause();releaseScreen()});
+  window.addEventListener('pageshow',syncScreen);
   document.addEventListener('pointerdown',unlock);
   document.addEventListener('keydown',e=>{
     if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
@@ -1400,43 +1900,92 @@ function build(){
   });
   selections()
 }
+// A screen wake lock is optional. A late grant must never outlive its match.
+let screenLock=null,requesting=false,renewal;
+function shouldStayAwake(){
+  return !!duel&&!paused&&duel.stage!=='done'&&!document.hidden
+}
+function releaseScreen(){
+  clearTimeout(renewal);
+  const old=screenLock;screenLock=null;
+  if(old)old.release().catch(()=>{})
+}
+async function syncScreen(){
+  if(!shouldStayAwake()){releaseScreen();return}
+  if(!navigator.wakeLock||screenLock||requesting)return;
+  requesting=true;
+  try{
+    const granted=await navigator.wakeLock.request('screen');
+    if(!shouldStayAwake()){await granted.release();return}
+    screenLock=granted;
+    granted.addEventListener('release',()=>{
+      if(screenLock!==granted)return;
+      screenLock=null;
+      if(shouldStayAwake())renewal=setTimeout(syncScreen,2500)
+    },{once:true})
+  }catch{/* Battery-saving mode and some embedded browsers can refuse the lock. */}
+  finally{requesting=false}
+}
+let destinations=[];
 function clearPanels(){
-  $$('dialog[open]').forEach(d=>d.close());$('number').replaceChildren();paused=false
+  $$('dialog[open]').forEach(d=>d.close());$('number').replaceChildren();paused=false;
+  $('arena').classList.remove('cinematic');$('caption').textContent=''
+}
+function roundIntro(){
+  stage=destinations[duel.round-1];
+  $('location').textContent=places[stage];
+  $('arena').classList.add('intro');
+  $('announce').innerHTML='<small>'+(duel.round===3?'Final round':'First to 2 wins')+'</small>Round '+duel.round;
+  $('number').replaceChildren();
+  updateHUD();play('hop',.78);scene()
 }
 function start(){
   clearPanels();
   board.classList.add('fighting');$('pick').hidden=true;$('arena').hidden=false;
-  stage=duel?(stage+1+floor(Math.random()*2))%3:floor(Math.random()*3);
+  speed=1;$('speed').textContent='1x';
+  const firstPlace=duel?(stage+1+floor(Math.random()*2))%3:floor(Math.random()*3);
+  const order=Math.random()<.5?1:2;
+  destinations=[firstPlace,(firstPlace+order)%3,(firstPlace+3-order)%3];
   duel=new Duel(chosen,onDuelEvent);
   for(let i=0;i<2;i++){
     const id=chosen[i];
-    heads[i].innerHTML='<div class="portrait"></div><div class="tag"><b>P'+(i+1)+'</b>'+roster[id].name+'<small></small></div><div class="gauges"><i><span></span></i><i><span></span></i></div>';
-    heads[i].querySelector('.portrait').append(face(id,i===1))
+    heads[i].innerHTML='<div class="portrait"></div><div class="tag"><b>P'+(i+1)+'</b>'+roster[id].name+'<small></small></div><div class="gauges"><i><span></span></i><i><span></span></i></div><div class="boosts"></div>';
+    heads[i].querySelector('.portrait').append(face(id,i===1));
+    for(const gift of ['Cookie','Banana']){
+      const b=document.createElement('span');b.className=gift;
+      b.append(pic(32,()=>item(gift)),document.createElement('b'));
+      heads[i].querySelector('.boosts').append(b)
+    }
   }
-  $('location').textContent=places[stage];
-  $('turn').innerHTML='<small>TURN</small>01';
-  $('arena').classList.add('intro');
-  $('announce').innerHTML='<small>'+places[stage]+'</small>Ready?';
-  updateHUD();play('hop',.78);scene()
+  roundIntro();syncScreen()
 }
 function pick(){
   clearPanels();duel=null;selecting=0;first=true;stage=0;
-  board.classList.remove('fighting');$('pick').hidden=false;$('arena').hidden=true;selections()
+  board.classList.remove('fighting');$('pick').hidden=false;$('arena').hidden=true;selections();
+  releaseScreen()
 }
 function pause(){
   if(!duel||duel.stage==='done'||paused)return;
-  paused=true;$('paused').showModal();$('number').getAnimations({subtree:true}).forEach(a=>a.pause())
+  paused=true;releaseScreen();$('paused').showModal();$('number').getAnimations({subtree:true}).forEach(a=>a.pause())
 }
 function resume(){
-  $('paused').close();paused=false;$('number').getAnimations({subtree:true}).forEach(a=>a.play())
+  $('paused').close();paused=false;$('number').getAnimations({subtree:true}).forEach(a=>a.play());
+  syncScreen()
 }
 function updateHUD(){
+  const [left,right]=duel.f;
+  $('turn').innerHTML='<small>ROUND '+duel.round+'</small><span>'+left.wins+'</span>–<span>'+right.wins+'</span>';
+  $('turn').setAttribute('aria-label','Round '+duel.round+', score '+left.wins+' to '+right.wins+', turn '+duel.step);
   duel.f.forEach((f,i)=>{
     const [hp,charge]=heads[i].querySelectorAll('.gauges span');
     hp.style.width=f.hp+'%';charge.style.width=f.energy+'%';
     charge.classList.toggle('ready',f.energy>=100);hp.classList.toggle('low',f.hp<=30);
     heads[i].querySelector('small').textContent=f.hp;
-    heads[i].setAttribute('aria-label',roster[f.id].name+' '+f.hp+' HP, '+f.energy+' energy')
+    for(const [gift,n,label] of [['Cookie',f.shield,'rounds of protection'],['Banana',f.boost,'boosted attacks']]){
+      const b=heads[i].querySelector('.'+gift);
+      b.hidden=!n;b.lastChild.textContent=n;b.title=n+' '+label
+    }
+    heads[i].setAttribute('aria-label',roster[f.id].name+' '+f.hp+' HP, '+f.energy+' energy, '+f.shield+' rounds of protection, '+f.boost+' boosted attacks')
   })
 }
 function pop(side,text,color,offset=0){
@@ -1449,12 +1998,54 @@ function pop(side,text,color,offset=0){
   if(d.animate)d.animate(frames,{duration:720/speed,easing:'ease-out'}).onfinish=()=>d.remove();
   else setTimeout(()=>d.remove(),600)
 }
+function cutEvent(type,s){
+  const id=duel.f[s.side].id,who=roster[id].name;
+  const title=$('announce'),line=$('caption'),q=duel.turn;
+  if(type==='back'){
+    $('arena').classList.remove('cinematic');line.textContent='';
+    if(s.kind==='rare'){
+      title.innerHTML='<small>'+who+'</small><span class="lucky">'+q.label+'!</span>';
+    }
+    return
+  }
+  if(type==='cut'){
+    $('number').replaceChildren();$('arena').classList.add('cinematic');
+    if(s.kind==='rare'){
+      title.textContent='Rare pickup!';
+      line.textContent='Giant '+s.item+' for '+who+'!';
+      play('coin',.93)
+    }else if(s.kind==='mom'){
+      title.textContent='Mom!';
+      line.textContent=who+' calls for Mom!';
+      play('hop',.72)
+    }else{
+      title.textContent='Lola’s here!';
+      line.textContent='A '+s.gift.toLowerCase()+' for '+who+'!';
+      if(s.gift==='Apple')line.textContent='An apple for '+who+'!';
+      play('hop',.96)
+    }
+  }else if(type==='mom'){
+    title.textContent=momFor[id]+' to the rescue!';
+    line.textContent=s.counter?'Star counter!':'Healing heart!';
+    play(s.counter?'dash':'coin',1.18)
+  }else if(type==='assist'){
+    if(s.gift==='Cookie')line.textContent=who+' gets a 20% shield!';
+    else if(s.gift==='Banana')line.textContent=who+' gets +10% attack!';
+    else if(s.counter)line.textContent=roster[duel.f[1-s.side].id].name+' loses '+s.amount+' HP!';
+    else line.textContent=who+' gets +'+s.amount+' HP!';
+    updateHUD();play(s.counter?'blast':'coin',1.24)
+  }
+}
 function onDuelEvent(type,data){
   const {side,turn,step,f}=duel;
   const a=roster[f[side].id];
+  if(type==='round'){roundIntro();return}
+  if(type==='cut'||type==='mom'||type==='assist'||type==='back'){
+    cutEvent(type,data);return
+  }
   if(type==='turn'){
     $('arena').classList.remove('intro');
-    $('turn').innerHTML='<small>TURN</small>'+String(step).padStart(2,'0');
+
     $('announce').innerHTML='<small>'+a.name+'</small><span style="color:'+(turn.kind==='special'?a.color:turn.item?'#ffe26c':side?'#ff9894':'#86ffff')+'">'+(turn.item?'Lucky pickup!':turn.label)+'</span>';
     updateHUD();
     if(turn.kind==='special')play('coin',1.24)
@@ -1470,12 +2061,17 @@ function onDuelEvent(type,data){
     if(turn.giant)play('hit',.7,.55);
     updateHUD()
   }else if(type==='finish'){
-    $('announce').textContent='K.O.!';play('coin',.94)
+    const w=duel.winner;
+    $('announce').innerHTML='<small>Round '+duel.round+'</small><span class="lucky">'+roster[f[w].id].name+' wins!</span>';
+    updateHUD();play('coin',.94)
   }else if(type==='results'){
-    $('won').textContent=a.name+' wins!';
+    releaseScreen();
+    const champ=f[duel.winner];
+    $('won').textContent=roster[champ.id].name+' wins!';
+    $('finalScore').textContent=roster[f[0].id].name+'  '+f[0].wins+' – '+f[1].wins+'  '+roster[f[1].id].name;
     function count(n,label){return n+' '+label+(n===1?'':'s')}
-    $('record').textContent=[count(step,'turn'),count(f[side].skills,'special'),count(f[side].throws,'throw')].join(' · ');
-    $('winner').showModal();play('coin',1.24);
+    $('record').textContent=[count(duel.total,'turn'),count(champ.skills,'special'),count(champ.throws,'throw')].join(' · ');
+    $('winner').showModal();play('coin',1.24)
   }
 }
 let previous=0;
@@ -1484,7 +2080,7 @@ function draw(now){
   if(!paused&&!document.hidden){
     clock+=dt;
     if(duel){
-      if(duel.stage==='intro'&&duel.t>1&&$('announce').textContent!=='Fight!'){$('announce').textContent='Fight!';play('hit',1)}
+      if(duel.stage==='intro'&&duel.t>1.28&&$('announce').textContent!=='Fight!'){$('announce').textContent='Fight!';play('hit',1)}
       let remain=dt*speed;
       while(remain>0){const step=min(.016,remain);duel.tick(step);remain-=step}
     }

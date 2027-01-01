@@ -4,11 +4,15 @@ A touch-friendly collection of HTML5 games. The site uses static files and relat
 
 ## Fiesta Clash
 
-[Play Fiesta Clash](https://leosterb.github.io/Game-Collections/games/fiesta-clash/) or open the [standalone HTML file](games/fiesta-clash/index.html). Pick two portraits or roll the dice, then press **Fight!** The computer takes alternating turns until one fighter runs out of HP. Use **1x** to switch to double speed, or pause to take a break. On a keyboard, use **1** through **8** to pick fighters, **Enter** to start from the initial screen and **P** to pause.
+[Play Fiesta Clash](https://leosterb.github.io/Game-Collections/games/fiesta-clash/) or open the [standalone HTML file](games/fiesta-clash/index.html). Pick two portraits or roll the dice, then press **Fight!** The computer plays both sides. The first fighter to win **two rounds** wins the match. The opening turn alternates between rounds. Each match and rematch starts at **1x** speed. Tap the speed button for **2x**. On a keyboard, use **1** through **8** to pick fighters, **Enter** to start from the initial screen and **P** to pause.
 
-Each match starts at random in El Nido, Palawan, Banaue, Ifugao, or by Mayon Volcano in Albay. **Rematch** keeps the fighters and picks a different location.
+Rounds take place in a random order in El Nido (Palawan), Banaue (Ifugao) and at Mayon Volcano (Albay). A 1–1 score takes the fighters to the third arena. Each round restores both fighters to 100 HP and resets their energy. A full yellow meter triggers a special on the fighter’s next turn.
 
-Each fighter starts with 100 HP. A normal attack deals 7–10 damage before blocks, dodges or other effects. Spaghetti weakens and slows the next attack. Cola knocks a fighter back. A throw deals 12–17 base damage, with a 16% chance per pickup of a giant version worth 26–30 instead. A full yellow meter triggers a special on the fighter’s next turn.
+- **Attacks.** Normal attacks deal 7–10 base damage. A throw deals 12–17. Spaghetti weakens and slows the next attack. Cola knocks a fighter back.
+- **Rare pickups.** Spaghetti, cola, burgers, fries, lumpia and halo-halo each have a 16% chance per pickup of turning giant. A cutscene introduces the giant item before the throw, which deals 26–30 base damage.
+- **Call Mom.** A fighter hit by a giant item has a 45% chance to call their mom. She heals 16 HP or counters with a star worth 12 base damage. If the hit took the child to zero, a successful call always heals before the round ends.
+- **Lola’s gifts.** Lola visits a random fighter between turns. An apple restores up to 20 HP. A cookie reduces damage by 20% for the rest of this round and the next. A banana boosts the next two attacks by 10%, carrying across rounds. The icons below the health bars count remaining rounds or attacks. All gifts reset for a new match.
+- **Screen wake lock.** During a visible match the game requests a screen wake lock on supported browsers. Pausing, leaving or finishing releases it. Resuming requests it again. Device settings such as battery saver can override it.
 
 | Fighter | Special | Effect |
 | --- | --- | --- |
